@@ -16,7 +16,8 @@ export async function extractPages(file: File): Promise<{ pages: string[]; mime:
     return { pages: text, mime: "application/pdf" };
   }
   if (TEXT_TYPES.includes(file.type) || /\.(txt|md|markdown|csv|json|tex|py|ts|js)$/.test(name)) {
-    return { pages: paginateText(new TextDecoder().decode(buf)), mime: file.type || "text/plain" };
+    const mime = /\.(md|markdown)$/.test(name) ? "text/markdown" : file.type && file.type !== "application/octet-stream" ? file.type : "text/plain";
+    return { pages: paginateText(new TextDecoder().decode(buf)), mime };
   }
   throw new Error("Unsupported file type. Upload a PDF, Markdown, or plain-text file.");
 }
@@ -35,7 +36,7 @@ export async function ingestDocument(userId: string, file: File) {
     .insert(schema.documents)
     .values({
       userId,
-      title: file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "),
+      title: guessTitle(file.name, pages[0] ?? ""),
       filename: file.name,
       mime,
       size: file.size,
@@ -92,4 +93,11 @@ export async function searchDocuments(userId: string, query: string, documentIds
 export async function deleteDocument(userId: string, id: number) {
   const db = await getDb();
   await db.delete(schema.documents).where(and(eq(schema.documents.userId, userId), eq(schema.documents.id, id)));
+}
+
+/** A Markdown heading or a short first line beats the file name. */
+export function guessTitle(filename: string, firstPage: string): string {
+  const heading = firstPage.match(/^\s*#\s+(.{3,120})$/m);
+  if (heading) return heading[1].trim();
+  return filename.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Untitled document";
 }

@@ -5,6 +5,7 @@ import { templatesFor } from "@/content/lessons";
 import { CONCEPT_BY_ID } from "@/content/graph";
 import { problemPayload } from "@/lib/practice/payload";
 import { randomSeed } from "@/lib/practice/rng";
+import { instantiateById } from "@/lib/practice/generate";
 
 export const GET = route(async (_req, { userId }) => {
   const db = await getDb();
@@ -21,7 +22,8 @@ export const POST = route(async (req, { userId }) => {
   const used = new Set<string>();
   for (let i = 0; items.length < n && i < n * 6; i++) {
     const conceptId = pool[i % pool.length];
-    const ts = templatesFor(conceptId).filter((t) => !used.has(t.id));
+    // Exams are auto-marked, so self-assessed free-response items are left out.
+    const ts = templatesFor(conceptId).filter((t) => !used.has(t.id) && instantiateById(t.id, 1)?.answer.type !== "free");
     if (!ts.length) continue;
     // Bias toward harder and transfer items: exams test independent, flexible use.
     const t = ts.sort((a, b) => b.difficulty + (b.kind === "transfer" ? 1 : 0) - (a.difficulty + (a.kind === "transfer" ? 1 : 0)) + (Math.random() - 0.5) * 2)[0];

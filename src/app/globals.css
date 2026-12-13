@@ -188,6 +188,28 @@
     outline: none;
     border-color: var(--color-fg-3);
   }
+  select.field {
+    appearance: none;
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-fg-3) 50%),
+      linear-gradient(135deg, var(--color-fg-3) 50%, transparent 50%);
+    background-position:
+      calc(100% - 15px) 55%,
+      calc(100% - 10px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2rem;
+  }
+  select.field:disabled,
+  .field:disabled {
+    color: var(--color-fg-4);
+    cursor: not-allowed;
+  }
+  select.field option {
+    background: var(--color-bg-2);
+    color: var(--color-fg);
+  }
 
   .chip {
     display: inline-flex;

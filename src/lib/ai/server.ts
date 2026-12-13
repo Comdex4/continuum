@@ -309,3 +309,44 @@ function friendlyError(e: unknown, fallback: string): string {
   if (e instanceof OpenAI.APIError) return `Provider error (${e.status}): ${e.message}`;
   return fallback;
 }
+
+/**
+ * Check a provider's credentials with a tiny request (a few dozen tokens).
+ * Usage is logged like any other request so the cost is visible.
+ */
+export async function testProvider(userId: string, provider: ProviderId, model: string): Promise<{ ok: boolean; message: string; latencyMs: number }> {
+  const creds = await credentialsFor(userId, provider);
+  if (!creds) return { ok: false, message: "No key or base URL configured for this provider.", latencyMs: 0 };
+  const r: Resolved = { provider, model, ...creds, effort: "low", maxTokens: 300 };
+  const req: ChatRequest = { task: "plan", system: "Reply with the single word: ready", messages: [{ role: "user", content: "Status?" }] };
+  const t0 = Date.now();
+  try {
+    const gen = provider === "anthropic" ? streamAnthropic(r, req) : streamOpenAICompatible(r, req);
+    let text = "";
+    let usage = { input: 0, output: 0, cached: 0, model };
+    while (true) {
+      const step = await gen.next();
+      if (step.done) {
+        usage = step.value;
+        break;
+      }
+      if (step.value.type === "text") text += step.value.text;
+    }
+    const db = await getDb();
+    const cost = provider === "ollama" ? 0 : estimateCost(usage.model, usage.input, usage.output, usage.cached);
+    await db.insert(schema.aiUsage).values({ userId, provider, model: usage.model, task: "plan", inputTokens: usage.input, outputTokens: usage.output, costUsd: cost ?? 0 });
+    return { ok: true, message: `Connected to ${usage.model}${text.trim() ? `: “${text.trim().slice(0, 40)}”` : ""}`, latencyMs: Date.now() - t0 };
+  } catch (e) {
+    return { ok: false, message: friendlyProviderError(e), latencyMs: Date.now() - t0 };
+  }
+}
+
+function friendlyProviderError(e: unknown): string {
+  const status = (e as { status?: number })?.status;
+  if (status === 401 || status === 403) return "The provider rejected the key (401/403). Check it was copied completely and has API access.";
+  if (status === 404) return "Model not found for this key. Check the model id.";
+  if (status === 429) return "Rate limited or out of credit (429). Check billing on the provider's console.";
+  const msg = e instanceof Error ? e.message : String(e);
+  if (/ECONNREFUSED|fetch failed/i.test(msg)) return "Couldn't reach the provider. For Ollama, check it's running and the base URL is right.";
+  return msg.slice(0, 200);
+}

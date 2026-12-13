@@ -15,15 +15,20 @@ export function chunkPages(pages: string[]): Chunk[] {
   pages.forEach((raw, p) => {
     const text = raw.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
     if (!text) return;
-    const paras = text.split(/\n\s*\n|(?<=[.!?])\s+(?=[A-Z])/);
+    // Pieces are paragraphs, or sentences of an over-long paragraph; paragraph breaks survive in the stored text.
+    const pieces: { text: string; sep: string }[] = [];
+    for (const para of text.split(/\n\s*\n/)) {
+      const sentences = para.length > TARGET ? para.split(/(?<=[.!?])\s+(?=[A-Z])/) : [para];
+      sentences.forEach((t, i) => pieces.push({ text: t, sep: i === 0 ? "\n\n" : " " }));
+    }
     let buf = "";
     let idx = 0;
-    for (const para of paras) {
-      if (buf && buf.length + para.length > TARGET) {
+    for (const piece of pieces) {
+      if (buf && buf.length + piece.text.length > TARGET) {
         out.push({ page: p + 1, idx: idx++, text: buf.trim() });
         buf = "";
       }
-      buf += (buf ? " " : "") + para;
+      buf += (buf ? piece.sep : "") + piece.text;
     }
     if (buf.trim()) out.push({ page: p + 1, idx: idx++, text: buf.trim() });
   });

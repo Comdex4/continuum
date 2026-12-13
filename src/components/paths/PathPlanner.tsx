@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { api, ApiError } from "@/lib/client/api";
 import type { PathPreview } from "@/lib/server/paths";
@@ -34,10 +34,20 @@ const EXAMPLES = [
 
 const PACE = [15, 30, 45, 60, 90];
 
-export function PathPlanner({ ai, existing, catalogue }: { ai: boolean; existing: Existing[]; catalogue: CatalogueItem[] }) {
+export function PathPlanner({
+  ai,
+  existing,
+  catalogue,
+  initial,
+}: {
+  ai: boolean;
+  existing: Existing[];
+  catalogue: CatalogueItem[];
+  initial: { goal: string; targets: string[] } | null;
+}) {
   const router = useRouter();
   const byId = useMemo(() => Object.fromEntries(catalogue.map((c) => [c.id, c])), [catalogue]);
-  const [goal, setGoal] = useState("");
+  const [goal, setGoal] = useState(initial?.goal ?? "");
   const [minutes, setMinutes] = useState(45);
   const [deadline, setDeadline] = useState("");
   const [useAi, setUseAi] = useState(ai);
@@ -106,6 +116,19 @@ export function PathPlanner({ ai, existing, catalogue }: { ai: boolean; existing
       setBusy(null);
     }
   };
+
+  // Arriving with explicit destinations (e.g. from a document): preview straight away.
+  const prefilled = useRef(false);
+  useEffect(() => {
+    if (prefilled.current || !initial?.targets.length) return;
+    prefilled.current = true;
+    const ts = initial.targets.filter((t) => byId[t]);
+    const m = { plannedBy: "graph" as const, rationale: "Built from the concepts detected in a document in your library." };
+    setTargets(ts);
+    setMeta(m);
+    runPreview(ts, m);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const addable = adding.trim()
     ? catalogue.filter((c) => !targets?.includes(c.id) && (c.title.toLowerCase().includes(adding.toLowerCase()) || c.course.toLowerCase().includes(adding.toLowerCase()))).slice(0, 6)

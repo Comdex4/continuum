@@ -23,7 +23,11 @@ export default async function PracticeIndex() {
         eyebrow="Practice"
         title="Problems, generated fresh"
         lede="Every problem is generated from a template with new numbers and checked exactly: numbers with units and tolerance, expressions symbolically. Difficulty adapts to your recent accuracy; mistakes are classified so practice can target them."
-      />
+      >
+        <Link href="/exams" className="btn">
+          Practice exams →
+        </Link>
+      </PageHeader>
 
       <section className="mt-10 grid gap-px border border-line bg-line md:grid-cols-[1.2fr_1fr]">
         <div className="bg-bg p-7">

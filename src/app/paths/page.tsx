@@ -8,7 +8,8 @@ import { PathPlanner } from "@/components/paths/PathPlanner";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Paths" };
 
-export default async function PathsPage() {
+export default async function PathsPage({ searchParams }: { searchParams: Promise<{ goal?: string; targets?: string }> }) {
+  const sp = await searchParams;
   const userId = await currentUserId();
   const [paths, ai] = await Promise.all([listPaths(userId), isAiAvailable(userId)]);
   const existing = await Promise.all(
@@ -22,6 +23,7 @@ export default async function PathsPage() {
   return (
     <PathPlanner
       ai={ai}
+      initial={sp.goal ? { goal: sp.goal, targets: (sp.targets ?? "").split(",").filter(Boolean) } : null}
       existing={existing}
       catalogue={CONCEPTS.map((c) => ({ id: c.id, title: c.title, course: COURSE_BY_ID[c.course].name, minutes: c.minutes }))}
     />

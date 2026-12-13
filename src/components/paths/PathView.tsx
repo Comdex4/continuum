@@ -10,6 +10,7 @@ import type { Probe } from "@/lib/server/paths";
 import type { ScheduleDay } from "@/lib/learning/curriculum";
 import { MasteryGlyph } from "@/components/MasteryGlyph";
 import { Markdown } from "@/components/Markdown";
+import { Tex } from "@/components/Tex";
 
 interface ConceptInfo {
   id: string;
@@ -340,7 +341,7 @@ function Placement({ pathId, titles, onClose }: { pathId: number; titles: Record
                     </div>
                   ) : (
                     <div className="flex items-center gap-3">
-                      {probe.kind === "problem" && probe.answerLabel && <span className="mono text-[13px] text-fg-3">{probe.answerLabel} =</span>}
+                      {probe.kind === "problem" && probe.answerLabel && <Tex className="shrink-0 text-fg-2">{probe.answerLabel}</Tex>}
                       <input
                         className="field flex-1"
                         autoFocus
