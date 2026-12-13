@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum · Endless, interconnected learning</title>
+<meta name="description" content="An open-source learning environment for difficult technical subjects: a live map of what you know, verified practice, spaced review, simulations and an AI tutor that works with your own key.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Continuum · Endless, interconnected learning">
+<meta property="og:description" content="A live map of what you know, how it connects, and what you are starting to forget.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='%23f2f1ee'/%3E%3Cellipse cx='12' cy='12' rx='10.5' ry='4.2' fill='none' stroke='%23f2f1ee' stroke-width='0.9' opacity='0.7' transform='rotate(-24 12 12)'/%3E%3Ccircle cx='21.2' cy='8.1' r='0.9' fill='%23f2f1ee'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Continuum home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.7" transform="rotate(-24 12 12)"/><circle cx="21.2" cy="8.1" r="0.9" fill="currentColor"/></svg>
+      <span>CONTINUUM</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#universe">Universe</a>
+      <a href="#learn">Learn</a>
+      <a href="#retain">Retain</a>
+      <a href="#instruments">Instruments</a>
+      <a href="#science">Science</a>
+      <a href="#ai">AI</a>
+      <a href="#start">Start</a>
+    </nav>
+    <a class="btn btn-sm" href="https://github.com/Comdex4/continuum">GitHub ↗</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <canvas id="galaxy" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="label kicker">Open source · Runs on your machine</p>
+    <h1 class="display">Endless, <em>interconnected</em> learning.</h1>
+    <p class="lede">Continuum is a learning environment for difficult technical subjects. It takes you from secondary-school mathematics, one verified step at a time, toward graduate-level understanding, and keeps a live map of what you know, how it connects, and what you are starting to forget.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#start">Run it locally</a>
+      <a class="btn" href="https://github.com/Comdex4/continuum">View the source ↗</a>
+    </div>
+    <div class="stats">
+      <div><b>72</b><span class="label">Concepts in the graph</span></div>
+      <div><b>9</b><span class="label">Authored lessons</span></div>
+      <div><b>42</b><span class="label">Problem templates</span></div>
+      <div><b>9</b><span class="label">Instruments</span></div>
+      <div><b>0</b><span class="label">Keys needed to start</span></div>
+    </div>
+    <figure class="shot hero-shot reveal">
+      <img src="screenshots/universe.webp" width="2880" height="1800" alt="The knowledge universe: a dark galaxy of concepts in which bright stars are mastered, faint stars are unseen, amber stars are due for review, and the active learning path is drawn as a curve.">
+      <figcaption><span class="label">Knowledge universe</span><span class="label">Brightness is mastery · amber is due</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="universe">
+  <div class="wrap">
+    <p class="label kicker">01 · The map</p>
+    <h2>See what you know.<br>And what you are losing.</h2>
+    <p class="intro">Every concept is a star. Brightness comes from evidence of mastery, stars dim as predicted recall fades, and anything due for review glows amber. Prerequisite lines appear when you hover, and your active path is drawn through the field.</p>
+
+    <div class="feature reveal">
+      <div class="copy">
+        <p class="label num">Concept panel</p>
+        <h3>Every star opens onto its evidence.</h3>
+        <p>Select a concept to see its mastery state, when it is next due, what it depends on and what it unlocks. From there you can start the lesson, practise, or open the plain list view if you would rather not fly through a galaxy.</p>
+        <ul class="points">
+          <li><span><b>Six mastery states</b>, from unseen to mastered, computed from evidence rather than from clicks.</span></li>
+          <li><span><b>Keyboard control</b>, search and subject filters.</span></li>
+          <li><span><b>A list view</b> at <code class="mono">/concepts</code> for every star.</span></li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/universe-concept.webp" width="2880" height="1800" loading="lazy" alt="A concept selected in the universe, with a side panel showing its mastery state, review date, prerequisites and the concepts it unlocks.">
+        <figcaption><span class="label">Bernoulli's equation · selected</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="copy">
+        <p class="label num">Today</p>
+        <h3>A plan sized to the time you have.</h3>
+        <p>The dashboard turns the map into a day's work: reviews that are due, the next lessons on your path and targeted practice where you have been struggling, fitted to your minutes per day. It shows what you are likely to forget next, where your errors cluster and a fourteen-day review forecast.</p>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/today.webp" width="2880" height="1800" loading="lazy" alt="The Today dashboard with a time-budgeted plan of reviews, lessons and practice, a list of concepts at risk of being forgotten, and a review forecast.">
+        <figcaption><span class="label">Today</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="wrap">
+    <p class="label kicker">02 · Learn</p>
+    <h2>Ten stages. Prediction first.<br>Checked by code.</h2>
+    <p class="intro">Lessons move from a hook and an intuition, through a simulation you must predict before you touch, to worked examples, guided and independent problems, an explanation in your own words, an application and a mastery check. Finishing a lesson does not mark a concept mastered.</p>
+
+    <div class="grid2 reveal">
+      <figure class="shot">
+        <img src="screenshots/lesson.webp" width="2880" height="1800" loading="lazy" alt="A lesson page on Bernoulli's equation, with a stage rail on the left and the lesson text with rendered equations.">
+        <figcaption><span class="label">Lesson · Bernoulli's equation</span><span class="label">Stage rail</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/lesson-sim.webp" width="2880" height="1800" loading="lazy" alt="The prediction stage of a lesson: the learner commits to a prediction before the simulation controls unlock.">
+        <figcaption><span class="label">Predict, then explore</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="feature reveal">
+      <div class="copy">
+        <p class="label num">Practice</p>
+        <h3>Problems that cannot run out, answers that are never sent to you.</h3>
+        <p>Every problem is generated from a template and a seed, so there is always a fresh one and any one can be reproduced exactly. The server checks your answer: numbers with units and tolerance, algebra by randomized evaluation, and multiple choice with shuffled options.</p>
+        <ul class="points">
+          <li><span><b>Misconception matching.</b> Wrong answers are compared with known mistakes and classified as unit, sign, magnitude or conceptual errors.</span></li>
+          <li><span><b>Interleaved practice</b> mixes concepts, because sorting problems is part of the skill.</span></li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/practice.webp" width="2880" height="1800" loading="lazy" alt="A practice problem with a numeric answer field, units, and feedback naming the type of error.">
+        <figcaption><span class="label">Practice · verified</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="copy">
+        <p class="label num">Paths</p>
+        <h3>Say where you want to go.</h3>
+        <p>Describe a goal in plain language. Continuum finds the destination concepts, walks the prerequisite graph back to what you already know, runs a short placement diagnostic so you skip what you have mastered, and schedules the route against your time. It works without AI; a connected model interprets goals better.</p>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/paths.webp" width="2880" height="1800" loading="lazy" alt="A learning path toward understanding how wings generate lift, with completed, current and upcoming concepts and a schedule.">
+        <figcaption><span class="label">Path · how wings generate lift</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="feature reveal">
+      <div class="copy">
+        <p class="label num">Practice exams</p>
+        <h3>Timed, verified, and followed by a diagnosis.</h3>
+        <p>Exams are drawn from the same verified templates across the concepts you choose. Results come with error analysis, worked solutions and links back to the lessons that will fix what went wrong.</p>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/exam.webp" width="2880" height="1800" loading="lazy" alt="Practice exam results with a score, a breakdown of errors by type and links to remediation.">
+        <figcaption><span class="label">Exam results</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="retain">
+  <div class="wrap">
+    <p class="label kicker">03 · Retain</p>
+    <h2>Remember it next year,<br>not just next week.</h2>
+    <p class="intro">FSRS schedules every concept and every flashcard against a target retention you choose. A review shows a new problem, not the one you saw before, so you recall the idea rather than the answer. Mastered means correct recall at least three days later; a failed review drops the state back.</p>
+
+    <div class="grid3 reveal">
+      <figure class="shot">
+        <img src="screenshots/review.webp" width="2880" height="1800" loading="lazy" alt="The review queue with concepts and flashcards due, each showing predicted recall.">
+        <figcaption><span class="label">Review</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/notes.webp" width="2880" height="1800" loading="lazy" alt="A Markdown note with LaTeX, links to concepts, backlinks and cloze flashcards.">
+        <figcaption><span class="label">Notes</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/library.webp" width="2880" height="1800" loading="lazy" alt="An uploaded PDF in the library reader, with page navigation and linked concepts.">
+        <figcaption><span class="label">Library</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="split reveal">
+      <div>
+        <p class="label">Notes</p>
+        <h3>Your own words, in the queue.</h3>
+        <p>Markdown with LaTeX, links to concepts and other notes, backlinks, tags, autosave and version history. Write <span class="mono">{{cloze}}</span> or <span class="mono">Q:</span>/<span class="mono">A:</span> and the card joins your reviews. Everything exports as Markdown.</p>
+      </div>
+      <div>
+        <p class="label">Library</p>
+        <h3>Bring the textbook.</h3>
+        <p>Upload PDF, Markdown or text. Pages are extracted, reflowed, indexed and linked to concepts. Search across documents, ask the tutor about a page with citations, or build a path to understand the document itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instruments">
+  <div class="wrap">
+    <p class="label kicker">04 · Instruments</p>
+    <h2>Nine simulations.<br>Each states its assumptions.</h2>
+    <p class="intro">A Venturi meter, Reynolds' pipe experiment, an airfoil in potential flow, Couette shear, a hydrostatic tank, kinetic gas pressure, a tangent line, partial-derivative slices and a two-body orbit. Inside a lesson each one waits for your prediction; on its own page it is free to explore. Every instrument says which model it uses and where that model breaks.</p>
+
+    <div class="feature wide reveal">
+      <figure class="shot">
+        <img src="screenshots/airfoil.webp" width="2880" height="1800" loading="lazy" alt="The airfoil instrument: streamlines and pressure around an airfoil in potential flow, with angle-of-attack and camber controls and the lift coefficient.">
+        <figcaption><span class="label">Airfoil in potential flow</span><span class="label">Streamlines · pressure · lift coefficient</span></figcaption>
+      </figure>
+    </div>
+    <div class="grid2 reveal">
+      <figure class="shot">
+        <img src="screenshots/venturi.webp" width="2880" height="1800" loading="lazy" alt="The Venturi meter instrument with pressure taps showing the drop in pressure at the throat.">
+        <figcaption><span class="label">Venturi meter</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/reynolds.webp" width="2880" height="1800" loading="lazy" alt="Reynolds' experiment: dye in a pipe flow changing from laminar to turbulent as the Reynolds number rises.">
+        <figcaption><span class="label">Reynolds' experiment</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="science">
+  <div class="wrap">
+    <p class="label kicker">05 · Learning science</p>
+    <h2>Built from the evidence,<br>one mechanic per finding.</h2>
+    <p class="intro">Each feature exists because a body of research says it helps people learn hard material. The full reasoning, the references and what we deliberately avoid are in <a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/RESEARCH.md">RESEARCH.md</a>.</p>
+    <div class="panel reveal" style="margin-top:48px">
+      <table>
+        <thead><tr><th>Principle</th><th>Where it lives in Continuum</th></tr></thead>
+        <tbody>
+          <tr><td>Retrieval practice</td><td>Every stage after the intuition asks you to produce an answer, not recognise one.</td></tr>
+          <tr><td>Spaced repetition</td><td>FSRS scheduling per concept and per card, with an adjustable target retention.</td></tr>
+          <tr><td>Interleaving</td><td>Mixed practice and exams draw across concepts, so choosing the method is part of the task.</td></tr>
+          <tr><td>Worked examples and fading</td><td>Worked example, then guided problem with hints, then independent practice.</td></tr>
+          <tr><td>Cognitive load</td><td>One idea per stage, equations beside the diagram they describe, a monochrome interface.</td></tr>
+          <tr><td>Mastery learning</td><td>Six evidence-based states; proficient needs independent, transfer and explanation evidence.</td></tr>
+          <tr><td>Desirable difficulties</td><td>Reviews show new problems; mastered requires recall after a delay.</td></tr>
+          <tr><td>Self-explanation and teach-back</td><td>An explain-it-back stage, and a tutor mode where you teach and it asks.</td></tr>
+          <tr><td>Deliberate practice</td><td>Targeted practice on the error types you actually make.</td></tr>
+          <tr><td>Feedback</td><td>Immediate verdicts with a classified error; worked solutions after exams.</td></tr>
+          <tr><td>Dual coding</td><td>Instruments, the universe and rendered mathematics alongside text.</td></tr>
+          <tr><td>Socratic tutoring</td><td>The default tutor mode asks questions instead of handing over answers.</td></tr>
+          <tr><td>Transfer</td><td>An application stage and transfer problems are required for proficiency.</td></tr>
+          <tr><td>Calibration</td><td>Confidence ratings are recorded and compared with results.</td></tr>
+          <tr><td>Productive failure and prediction</td><td>Simulations in lessons stay locked until you commit to a prediction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="honest">
+  <div class="wrap">
+    <p class="label kicker">06 · Honest by design</p>
+    <h2>It says what it is.</h2>
+    <div class="split reveal">
+      <div>
+        <p class="label">Demonstration content vs. capability</p>
+        <p>The fluid-dynamics course, from algebra and calculus to aerodynamics and CFD, is hand-written demonstration content: 72 concepts, 9 lessons, 42 templates. Scheduling, mastery, verification, paths, notes, documents, exams, the universe and the AI layer are general machinery that works for any subject.</p>
+      </div>
+      <div>
+        <p class="label">AI output is labelled</p>
+        <p>Concepts without an authored lesson can be taught by an AI-generated lesson when a model is connected, and those lessons say so. Answers are always checked by code, never by a model's opinion, and completing a lesson never counts as mastery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <p class="label kicker">07 · AI, on your terms</p>
+    <h2>Bring your own key.<br>See what it costs.</h2>
+    <p class="intro">The core works with no AI at all. Connect a provider and you get a tutor with nine modes, explanations of any selected text, generated lessons for unauthored concepts, graded explanations and questions about your documents with page citations. Claude (<span class="mono">claude-opus-5-5</span>) is the default; OpenAI, Gemini, OpenRouter and local Ollama also work, routed per task.</p>
+
+    <div class="feature reveal">
+      <div class="copy">
+        <p class="label num">Subscriptions are not API access</p>
+        <h3>You pay the provider, per token. Continuum charges nothing.</h3>
+        <p>A Claude, ChatGPT or Gemini subscription pays for those companies' own apps; none of them includes API access for other software. Continuum uses API keys, stored encrypted, and shows every request's cost against a monthly budget you set.</p>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/settings.webp" width="2880" height="1800" loading="lazy" alt="AI settings with provider keys, per-task model routing, a monthly budget and a log of usage and cost.">
+        <figcaption><span class="label">Settings · providers, routing, costs</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="panel reveal" style="margin-top:56px">
+      <table>
+        <thead><tr><th>Typical action</th><th class="num">Tokens in / out</th><th class="num">Opus 5.5</th><th class="num">Sonnet 5.5</th><th class="num">Haiku 5.5</th></tr></thead>
+        <tbody>
+          <tr><td>Explain a selection</td><td class="num">1.5k / 0.5k</td><td class="num">$0.016</td><td class="num">$0.008</td><td class="num">$0.0004</td></tr>
+          <tr><td>One tutor turn</td><td class="num">3.5k / 0.7k</td><td class="num">$0.028</td><td class="num">$0.014</td><td class="num">$0.0007</td></tr>
+          <tr><td>Grade a written explanation</td><td class="num">1.2k / 0.25k</td><td class="num">$0.010</td><td class="num">$0.005</td><td class="num">$0.0002</td></tr>
+          <tr><td>Interpret a goal</td><td class="num">2.5k / 0.4k</td><td class="num">$0.018</td><td class="num">$0.009</td><td class="num">$0.0004</td></tr>
+          <tr><td>Generate a full lesson</td><td class="num">3k / 7k</td><td class="num">$0.15</td><td class="num">$0.08</td><td class="num">$0.004</td></tr>
+        </tbody>
+      </table>
+      <p class="label" style="margin:18px 0 0">Estimates from list prices; actual usage depends on context length and reasoning. Details in <a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/AI_PROVIDERS.md">AI_PROVIDERS.md</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <p class="label kicker">08 · Start</p>
+    <h2>Three commands.<br>No account, no key.</h2>
+    <p class="intro">Node.js 20.9 or newer is all you need. The database is embedded Postgres stored in a local folder; set <span class="mono">DATABASE_URL</span> to use a server instead.</p>
+    <div class="grid2" style="align-items:start">
+<pre><span class="p">$ </span>git clone https://github.com/Comdex4/continuum.git
+<span class="p">$ </span>cd continuum &amp;&amp; npm install
+<span class="p">$ </span>npm run dev
+<span class="c"># open http://localhost:3000</span></pre>
+      <div class="panel">
+        <p class="label">Documentation</p>
+        <table style="margin-top:12px">
+          <tbody>
+            <tr><td><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/ARCHITECTURE.md">Architecture</a></td><td>How the engines fit together</td></tr>
+            <tr><td><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/CONTENT_AUTHORING.md">Content authoring</a></td><td>Write concepts, lessons and templates</td></tr>
+            <tr><td><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/AI_PROVIDERS.md">AI providers</a></td><td>Keys, routing and costs</td></tr>
+            <tr><td><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/DEPLOYMENT.md">Deployment</a></td><td>Docker, Postgres, hosting</td></tr>
+            <tr><td><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/DESIGN_SYSTEM.md">Design system</a></td><td>The tokens this page uses</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.7" transform="rotate(-24 12 12)"/><circle cx="21.2" cy="8.1" r="0.9" fill="currentColor"/></svg>
+        <span>CONTINUUM</span>
+      </a>
+      <p>Screenshots show a demonstration learner profile, created by scripting the app's own API: a path, some practice, a few notes, an uploaded primer and one exam. Nothing in them is mocked up.</p>
+    </div>
+    <div>
+      <p class="label">Project</p>
+      <ul>
+        <li><a href="https://github.com/Comdex4/continuum">Source on GitHub</a></li>
+        <li><a href="https://github.com/Comdex4/continuum/blob/HEAD/README.md">README</a></li>
+        <li><a href="https://github.com/Comdex4/continuum/blob/HEAD/CONTRIBUTING.md">Contributing</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">Read more</p>
+      <ul>
+        <li><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/RESEARCH.md">Learning research</a></li>
+        <li><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/PROJECT.md">Product and roadmap</a></li>
+        <li><a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/API.md">HTTP API</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""></div>
+<script src="main.js" defer></script>
+</body>
+</html>

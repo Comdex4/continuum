@@ -1,10 +1,71 @@
-# Continuum
+<p align="center">
+  <img src="site/screenshots/universe.webp" alt="The Continuum knowledge universe: a galaxy of concepts where brightness is mastery, amber marks reviews that are due, and the active learning path is drawn as a curve." width="100%">
+</p>
 
-**Endless, interconnected learning.** Continuum is a learning environment for difficult technical subjects. It takes someone with secondary-school mathematics, one verified step at a time, toward graduate-level understanding, and keeps a live map of what they know, how it connects, and what they are starting to forget.
+<h1 align="center">Continuum</h1>
+
+<p align="center"><b>Endless, interconnected learning.</b></p>
+
+<p align="center">
+  <a href="https://comdex4.github.io/continuum/">Showcase site</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/RESEARCH.md">Learning science</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/AI_PROVIDERS.md">AI and costs</a>
+</p>
+
+Continuum is a learning environment for difficult technical subjects. It takes someone with secondary-school mathematics, one verified step at a time, toward graduate-level understanding, and keeps a live map of what they know, how it connects, and what they are starting to forget.
 
 It ships with a demonstration course that runs from algebra and calculus through fluid mechanics, aerodynamics and computational fluid dynamics: 72 concepts in a prerequisite graph, with 9 fully authored lessons, 42 parametric problem templates and 9 interactive simulations.
 
 > **Demonstration content vs. capability.** The concept graph, the nine authored lessons and their problem templates are hand-written demonstration content. Everything else (scheduling, mastery tracking, verification, paths, notes, documents, exams, the universe, the AI layer) is general machinery that works for any content. Concepts without an authored lesson can be taught by an AI-generated lesson when a model is connected; these are labelled as AI-generated in the interface.
+
+## A tour
+
+<table>
+  <tr>
+    <td width="50%"><img src="site/screenshots/today.webp" alt="The Today dashboard with a time-budgeted plan, concepts at risk of being forgotten and a review forecast."></td>
+    <td width="50%"><img src="site/screenshots/universe-concept.webp" alt="A concept selected in the universe, with its mastery state, prerequisites and what it unlocks."></td>
+  </tr>
+  <tr>
+    <td><b>Today.</b> Reviews, the next lessons on your path and targeted practice, sized to your minutes per day.</td>
+    <td><b>Concept panel.</b> Every star opens onto its evidence: mastery state, next review, prerequisites and what it unlocks.</td>
+  </tr>
+  <tr>
+    <td><img src="site/screenshots/lesson.webp" alt="A lesson on Bernoulli's equation with a ten-stage rail and rendered equations."></td>
+    <td><img src="site/screenshots/lesson-sim.webp" alt="A lesson's prediction stage: the learner commits to a prediction before the Venturi simulation unlocks."></td>
+  </tr>
+  <tr>
+    <td><b>Lessons.</b> Ten stages, from hook and intuition to a mastery check. Finishing one does not mark a concept mastered.</td>
+    <td><b>Predict first.</b> Inside a lesson, a simulation's controls stay locked until you commit to a prediction.</td>
+  </tr>
+  <tr>
+    <td><img src="site/screenshots/practice.webp" alt="A practice problem with a numeric answer, units and classified feedback."></td>
+    <td><img src="site/screenshots/paths.webp" alt="A learning path toward understanding how wings generate lift."></td>
+  </tr>
+  <tr>
+    <td><b>Verified practice.</b> Generated from a template and a seed, checked on the server; wrong answers are matched to known misconceptions.</td>
+    <td><b>Paths.</b> State a goal in plain language; a placement diagnostic skips what you know and the route is scheduled against your time.</td>
+  </tr>
+  <tr>
+    <td><img src="site/screenshots/airfoil.webp" alt="The airfoil instrument: streamlines, pressure coefficient and lift around a Joukowski airfoil."></td>
+    <td><img src="site/screenshots/exam.webp" alt="Practice exam results with a score, error types and remediation links."></td>
+  </tr>
+  <tr>
+    <td><b>Instruments.</b> Nine simulations, each stating its model and assumptions.</td>
+    <td><b>Practice exams.</b> Timed, drawn from verified templates, followed by error analysis and worked solutions.</td>
+  </tr>
+  <tr>
+    <td><img src="site/screenshots/notes.webp" alt="A Markdown note with LaTeX, concept links, backlinks and cloze flashcards."></td>
+    <td><img src="site/screenshots/library.webp" alt="An uploaded PDF in the library reader with page navigation and linked concepts."></td>
+  </tr>
+  <tr>
+    <td><b>Notes.</b> Markdown and LaTeX with links, backlinks and history; cloze and Q/A cards join your reviews.</td>
+    <td><b>Library.</b> Upload PDFs and text; search, read, ask the tutor with page citations, or build a path from a document.</td>
+  </tr>
+</table>
+
+<sub>Screenshots show a demonstration learner profile created by scripting the app's own API (a path, some practice, a few notes, an uploaded primer and one exam). Nothing in them is mocked up. More on the <a href="https://comdex4.github.io/continuum/">showcase site</a>.</sub>
 
 ## What it does
 
@@ -55,7 +116,7 @@ Everything except the AI features works with no key and no account. To turn AI o
 | `npm run build` / `npm start` | Production build and server |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | End-to-end tests (Playwright; starts the dev server) |
+| `npm run test:e2e` | End-to-end tests (Playwright; builds and serves the app on port 3100) |
 | `npm run db:generate` | Generate a migration after changing `src/lib/db/schema.ts` |
 
 ## Documentation
@@ -72,6 +133,7 @@ Everything except the AI features works with no key and no account. To turn AI o
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running in production, Postgres, secrets, backups |
 | [docs/PROJECT.md](docs/PROJECT.md) | Progress, roadmap and known limitations |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development workflow and conventions |
+| [site/](site/) | The showcase site, published to GitHub Pages |
 
 ## Stack
 

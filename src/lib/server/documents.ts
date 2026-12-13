@@ -1,7 +1,7 @@
 import "server-only";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
-import { chunkPages, detectConcepts, paginateText, rankChunks } from "@/lib/documents/text";
+import { chunkPages, detectConcepts, guessTitle, paginateText, rankChunks, reflowPdfText } from "@/lib/documents/text";
 
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 const TEXT_TYPES = ["text/plain", "text/markdown", "text/x-markdown", "text/csv", "application/json"];
@@ -13,7 +13,7 @@ export async function extractPages(file: File): Promise<{ pages: string[]; mime:
     const { extractText, getDocumentProxy } = await import("unpdf");
     const pdf = await getDocumentProxy(buf);
     const { text } = await extractText(pdf, { mergePages: false });
-    return { pages: text, mime: "application/pdf" };
+    return { pages: text.map(reflowPdfText), mime: "application/pdf" };
   }
   if (TEXT_TYPES.includes(file.type) || /\.(txt|md|markdown|csv|json|tex|py|ts|js)$/.test(name)) {
     const mime = /\.(md|markdown)$/.test(name) ? "text/markdown" : file.type && file.type !== "application/octet-stream" ? file.type : "text/plain";
@@ -96,8 +96,3 @@ export async function deleteDocument(userId: string, id: number) {
 }
 
 /** A Markdown heading or a short first line beats the file name. */
-export function guessTitle(filename: string, firstPage: string): string {
-  const heading = firstPage.match(/^\s*#\s+(.{3,120})$/m);
-  if (heading) return heading[1].trim();
-  return filename.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Untitled document";
-}

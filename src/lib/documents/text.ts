@@ -10,6 +10,44 @@ export interface Chunk {
 
 const TARGET = 1100;
 
+/**
+ * Reflow text extracted from a PDF page. Extraction yields one line per
+ * printed line, so sentences break wherever the page wrapped. A line is joined
+ * to the previous one when the previous line runs (nearly) the full measure
+ * without ending a sentence, or when it starts in lower case; everything else
+ * starts a new paragraph. Hyphenated line breaks are repaired.
+ */
+export function reflowPdfText(text: string): string {
+  const lines = text.split("\n").map((l) => l.trim()).filter((l, i, a) => l.length > 0 || (i > 0 && a[i - 1].length > 0));
+  const lengths = lines.filter(Boolean).map((l) => l.length).sort((a, b) => a - b);
+  if (lengths.length < 3) return text.trim();
+  const measure = lengths[Math.floor(lengths.length * 0.9)];
+  const paragraphs: string[] = [];
+  let cur = "";
+  let prev = "";
+  for (const line of lines) {
+    if (!line) {
+      if (cur) paragraphs.push(cur);
+      cur = prev = "";
+      continue;
+    }
+    const continues =
+      !!prev &&
+      (/^[a-z(,;]/.test(line) || (prev.length >= measure * 0.72 && !/[.!?:"”)]$/.test(prev)));
+    if (!continues) {
+      if (cur) paragraphs.push(cur);
+      cur = line;
+    } else if (/[a-z]-$/.test(prev) && /^[a-z]/.test(line)) {
+      cur += line; // "skin-" + "friction"
+    } else {
+      cur += " " + line;
+    }
+    prev = line;
+  }
+  if (cur) paragraphs.push(cur);
+  return paragraphs.join("\n\n");
+}
+
 export function chunkPages(pages: string[]): Chunk[] {
   const out: Chunk[] = [];
   pages.forEach((raw, p) => {
@@ -126,4 +164,14 @@ export function excerpt(text: string, query: string, len = 240): string {
   const start = Math.max(0, at - len / 3);
   const s = text.slice(start, start + len).trim();
   return (start > 0 ? "…" : "") + s + (start + len < text.length ? "…" : "");
+}
+
+/** A document title: a Markdown heading, else a title-like first line, else the file name. */
+export function guessTitle(filename: string, firstPage: string): string {
+  const heading = firstPage.match(/^\s*#\s+(.{3,120})$/m);
+  if (heading) return heading[1].trim();
+  // A short first line that reads like a title (as PDFs usually begin).
+  const first = firstPage.trim().split("\n")[0]?.trim() ?? "";
+  if (first.length >= 4 && first.length <= 90 && !/[.,;]$/.test(first) && /[A-Za-z]/.test(first)) return first;
+  return filename.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Untitled document";
 }

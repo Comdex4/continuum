@@ -190,7 +190,7 @@ export function UniverseClient({ data }: { data: UniverseData }) {
       </div>
 
       {/* Top-right: view controls */}
-      <div className="absolute top-5 right-5 flex items-center gap-1.5">
+      <div className={clsx("absolute top-5 flex items-center gap-1.5 transition-[right] duration-300", sel ? "right-[420px] max-sm:hidden" : "right-5")}>
         <div className="flex border border-line-2">
           <span className="mono bg-white/[0.06] px-3 py-1.5 text-[10.5px] tracking-[0.14em] text-fg uppercase">Universe</span>
           <Link href="/concepts" className="mono px-3 py-1.5 text-[10.5px] tracking-[0.14em] text-fg-3 uppercase hover:text-fg-2">
@@ -219,14 +219,16 @@ export function UniverseClient({ data }: { data: UniverseData }) {
             <div className="mt-3 h-px bg-line-2">
               <div className="h-px bg-fg" style={{ width: `${data.path.progress * 100}%` }} />
             </div>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <span className="mono text-[11px] text-fg-3">{Math.round(data.path.progress * 100)}% · {data.path.order.length} stars</span>
-              {data.path.next[0] && (
-                <button className="link text-[12px]" onClick={() => choose(data.path!.next[0])}>
-                  Next: {byId[data.path.next[0]]?.title} →
-                </button>
-              )}
-            </div>
+            <p className="mono mt-3 text-[11px] text-fg-3">
+              {Math.round(data.path.progress * 100)}% · {data.path.order.length} stars
+            </p>
+            {data.path.next[0] && (
+              <button className="mt-2 flex w-full items-baseline gap-2 text-left text-[12.5px] text-fg-2 hover:text-fg" onClick={() => choose(data.path!.next[0])}>
+                <span className="label text-accent">Next</span>
+                <span className="link truncate">{byId[data.path.next[0]]?.title}</span>
+                <span aria-hidden>→</span>
+              </button>
+            )}
           </div>
         ) : (
           <div className="pointer-events-auto w-[320px] border border-line bg-black/60 p-4 backdrop-blur">

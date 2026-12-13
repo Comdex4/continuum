@@ -18,7 +18,7 @@ export const templates: ProblemTemplate[] = [
       const v1 = rng.pick([0.8, 1.2, 1.5, 2, 2.5]);
       const v2 = v1 * (d1 / d2) ** 2;
       return {
-        prompt: md`Water flows through a ${setting} of inner diameter $${d1}$ mm at $${v1}$ m/s. The pipe narrows to $${d2}$ mm. Assuming steady, incompressible flow, what is the speed in the narrow section?`,
+        prompt: md`Water flows through ${/^[aeiou]/.test(setting) ? "an" : "a"} ${setting} of inner diameter $${d1}$ mm at $${v1}$ m/s. The pipe narrows to $${d2}$ mm. Assuming steady, incompressible flow, what is the speed in the narrow section?`,
         answerLabel: "v₂ =",
         answer: { type: "numeric", value: v2, unit: "m/s", relTol: 0.01 },
         hints: [

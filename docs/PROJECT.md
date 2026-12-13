@@ -29,6 +29,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Dashboard | Done | Today's plan, forgetting, struggles, learned, goal progress, forecasts |
 | Settings and data | Done | Keys, routing, costs, budget, learning preferences, export, reset |
 | Tests | Unit: engines and content. E2E: main flows | See `tests/` |
+| Showcase site | Done | Static page in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml` |
 | Coding workspace | Not started | Planned: Pyodide in a Web Worker |
 | Accounts | Not started | Data model is multi-user ready |
 
@@ -86,3 +87,4 @@ Additional subjects using the same engines; offline PWA; spaced-review notificat
 | Dec 2026 | Claude `claude-opus-5-5` as default for all AI tasks, effort per task | Best quality; per-task routing lets learners trade cost for quality |
 | Dec 2026 | Server-side refusal fallbacks on by default for Claude 5 models | A declined request is retried on a fallback model instead of failing the learner's turn |
 | Dec 2026 | Keys encrypted with a server secret | Keys never reach the browser; safe at rest |
+| Dec 2026 | Static showcase site, no build step | Same tokens and fonts as the app; screenshots come from a scripted demo profile, not mock-ups |
