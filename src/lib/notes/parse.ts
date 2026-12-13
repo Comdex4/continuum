@@ -95,7 +95,7 @@ export function parseCards(body: string): ParsedCard[] {
 /** Replace note syntax with Markdown the renderer understands. */
 export function noteToMarkdown(body: string): string {
   return body
-    .replace(CLOZE_RE, (_, __, answer: string) => `==${answer}==`)
+    .replace(CLOZE_RE, (_, __, answer: string) => `**${answer}**`)
     .replace(LINK_RE, (_, target: string, label?: string) => {
       const t = target.trim();
       if (CONCEPT_BY_ID[t]) return `[${(label ?? CONCEPT_BY_ID[t].title).trim()}](#concept:${t})`;

@@ -1,0 +1,23 @@
+import type { ModelKind } from "./SimFrame";
+
+export interface SimMeta {
+  id: string;
+  title: string;
+  subject: "Mathematics" | "Physics" | "Fluid dynamics" | "Aerospace";
+  conceptId: string;
+  model: ModelKind;
+  description: string;
+}
+
+/** Instrument catalogue (server-safe; components are registered in registry.tsx). */
+export const SIM_LIST: SimMeta[] = [
+  { id: "tangent", title: "Secant → tangent", subject: "Mathematics", conceptId: "derivative", model: "exact", description: "Shrink h and watch the difference quotient converge to the derivative." },
+  { id: "slice", title: "Partial-derivative slices", subject: "Mathematics", conceptId: "partial-derivative", model: "exact", description: "Contours of f(x, y), slices along each axis, and the gradient." },
+  { id: "molecules", title: "Kinetic gas pressure", subject: "Physics", conceptId: "fluid-density-pressure", model: "numerical", description: "Pressure as the momentum flux of molecular impacts." },
+  { id: "pressure-tank", title: "Hydrostatic tank", subject: "Fluid dynamics", conceptId: "hydrostatic-pressure", model: "exact", description: "Pressure grows linearly with depth, whatever the container's shape." },
+  { id: "venturi", title: "Venturi meter", subject: "Fluid dynamics", conceptId: "bernoulli", model: "exact", description: "Continuity and Bernoulli in a contracting pipe, with piezometers and cavitation." },
+  { id: "couette", title: "Shear between plates", subject: "Fluid dynamics", conceptId: "viscosity", model: "exact", description: "Couette–Poiseuille flow: velocity profile, dye lines and wall shear stress." },
+  { id: "reynolds", title: "Reynolds' experiment", subject: "Fluid dynamics", conceptId: "reynolds-number", model: "illustrative", description: "Laminar, transitional and turbulent pipe flow, with velocity profiles." },
+  { id: "airfoil", title: "Airfoil in potential flow", subject: "Aerospace", conceptId: "airfoil-lift", model: "exact", description: "Joukowski airfoil with the Kutta condition: streamlines, Cp and lift." },
+  { id: "orbit", title: "Two-body orbit", subject: "Aerospace", conceptId: "orbital-mechanics", model: "numerical", description: "Change the periapsis speed: circle, ellipse, escape." },
+];
