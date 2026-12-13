@@ -1,0 +1,20 @@
+# Optional: a local Postgres server instead of the embedded PGlite database.
+#   docker compose up -d
+#   DATABASE_URL=postgres://continuum:continuum@localhost:5432/continuum npm run dev
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: continuum
+      POSTGRES_PASSWORD: continuum
+      POSTGRES_DB: continuum
+    ports:
+      - "5432:5432"
+    volumes:
+      - continuum-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U continuum"]
+      interval: 5s
+      retries: 10
+volumes:
+  continuum-pg:

@@ -31,7 +31,25 @@ export function instantiate(template: ProblemTemplate, seed: number): ProblemIns
       }
     }
   }
-  return { ...p, misconceptions: kept };
+  let answer = p.answer;
+  if (spec.type === "choice" && !spec.ordered && spec.options.length > 1) {
+    // Deterministic per seed, so the client's display and the server's check agree.
+    const rng = createRng((seed ^ 0x9e3779b9) >>> 0);
+    const order = spec.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = rng.int(0, i);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const permute = <T,>(xs: T[] | undefined) => (xs ? order.map((k) => xs[k]) : undefined);
+    answer = {
+      ...spec,
+      options: order.map((k) => spec.options[k]),
+      correctIndex: order.indexOf(spec.correctIndex),
+      optionFeedback: permute(spec.optionFeedback),
+      optionErrorTypes: permute(spec.optionErrorTypes),
+    };
+  }
+  return { ...p, answer, misconceptions: kept };
 }
 
 export function instantiateById(templateId: string, seed: number): ProblemInstance | null {

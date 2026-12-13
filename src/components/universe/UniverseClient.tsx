@@ -113,7 +113,7 @@ export function UniverseClient({ data }: { data: UniverseData }) {
     }
     return { ...c, due };
   }, [data.concepts]);
-  const learned = counts.familiar + counts.proficient + counts.mastered;
+  const lit = data.concepts.length - counts.unseen;
 
   const sel = selected ? byId[selected] : null;
   const hov = hovered && hovered !== selected ? byId[hovered] : null;
@@ -140,7 +140,7 @@ export function UniverseClient({ data }: { data: UniverseData }) {
         <div className="pointer-events-auto">
           <p className="label">Knowledge universe</p>
           <h1 className="display mt-2 text-4xl leading-none">
-            {data.concepts.length} concepts, <span className="text-fg-3 italic">{learned} lit</span>
+            {data.concepts.length} concepts, <span className="text-fg-3 italic">{lit} lit</span>
           </h1>
         </div>
         <div className="pointer-events-auto relative">

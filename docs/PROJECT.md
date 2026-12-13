@@ -1,0 +1,88 @@
+# Project status
+
+The persistent progress record for Continuum: what exists, what is demonstration content, what is missing, and what comes next. Update it with every significant change.
+
+*Last updated: 13 December 2026.*
+
+## Status by area
+
+| Area | Status | Notes |
+|---|---|---|
+| Learning science basis | Done | [RESEARCH.md](RESEARCH.md) maps each principle to features |
+| Concept graph | Done (demo content) | 72 concepts, 27 courses, 5 subjects, from algebra to CFD and turbulence modelling |
+| Authored lessons | 9 of 72 | Derivative, partial derivative, density and pressure, hydrostatics, continuity, Bernoulli, viscosity, Reynolds number, airfoil lift. Each has 10 stages, problem templates with misconceptions, and an instrument. |
+| Problem engine and verification | Done | Seeded templates; numeric with units, expressions, choice; misconception matching; error classification |
+| Mastery model | Done | Six states from evidence; delayed-recall requirement for *mastered*; lapse on failed review |
+| FSRS scheduling | Done | Concepts and flashcards; adjustable target retention |
+| Knowledge universe | Done | three.js scene, search, filters, path curve, keyboard control, list view |
+| Lesson player | Done | Ten stage types, inline checks, prediction-gated simulations, explain-back |
+| Infinite depth | Done | Concept peeks with breadcrumbs; selection menu with ten AI explanation actions |
+| Practice | Done | Adaptive single-concept and interleaved mixed sets |
+| Review | Done | Fresh problems for concepts, check/recall fallback, flashcards with keyboard rating |
+| Paths | Done | Goal interpretation (graph or AI), preview, placement diagnostic, schedule, multiple paths |
+| Simulations | 9 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
+| Notes | Done | Links, backlinks, tags, autosave, versions, cloze and Q/A cards, Markdown export |
+| Library | Done | PDF/Markdown/text upload, BM25 search, reader, page-cited tutor answers, path from document |
+| Practice exams | Done | Timed, auto-marked, results with error analysis and remediation |
+| AI tutor | Done | Nine modes, streaming, context from lesson, mastery, notes and documents |
+| AI providers | Done | Claude (default), OpenAI, Gemini, OpenRouter, Ollama; routing, caching, metering, budget, connection test |
+| Dashboard | Done | Today's plan, forgetting, struggles, learned, goal progress, forecasts |
+| Settings and data | Done | Keys, routing, costs, budget, learning preferences, export, reset |
+| Tests | Unit: engines and content. E2E: main flows | See `tests/` |
+| Coding workspace | Not started | Planned: Pyodide in a Web Worker |
+| Accounts | Not started | Data model is multi-user ready |
+
+## Demonstration content vs. capability
+
+Demonstration content: the concept graph, the nine authored lessons, their problem templates and the nine simulations. They exist to show the system end to end in one connected domain.
+
+Capability: everything that operates on content (verification, scheduling, mastery, planning, universe layout, notes, documents, exams, tutoring, provider management) is general and works with any concept graph authored in the same format.
+
+Concepts without an authored lesson show their summary, prerequisites and position in the graph, can be practised through review check questions where provided, and can be taught by an AI-generated lesson when a provider is configured. The interface labels which is which.
+
+## Known limitations
+
+1. **No authentication.** Single local user. Do not expose a deployment publicly without an authenticating proxy (see [DEPLOYMENT.md](DEPLOYMENT.md)).
+2. **63 concepts lack authored lessons and templates.** Their practice relies on AI-generated lessons and check questions; AI-generated items are not machine-verified.
+3. **No code execution yet.** The coding workspace and CFD notebooks are planned, not built. When built, user code will run only in a browser Web Worker sandbox (Pyodide) with time and memory limits, never on the server.
+4. **Expression checking is numerical**, by random evaluation. It is robust for algebraic equivalence but does not check form (for example "simplified") and can be fooled by expressions that agree only on the sampled domain.
+5. **PDF extraction is text-only.** Equations in PDFs often extract poorly; scanned PDFs without a text layer are not OCR'd.
+6. **Document search is lexical (BM25)**, not semantic. Synonyms and paraphrases can be missed.
+7. **Cost tracking knows Claude prices only.** Other models record tokens and count as $0 toward the monthly limit.
+8. **The universe needs WebGL.** Without it, the list view at `/concepts` is shown instead.
+9. **Dark theme only.**
+10. **Mobile layout is functional but not tuned**; the universe and notes workspace are best on a laptop or larger.
+11. **Simulations are 2D and analytical or simple numerical models**, each with stated assumptions; none is a CFD solver.
+
+## Roadmap
+
+### Next (Phase 3)
+
+1. Authored lessons for the next section: dimensional analysis, boundary layers, Navier–Stokes derivation, drag.
+2. Coding workspace: Pyodide in a sandboxed Web Worker with NumPy and Matplotlib, CFD exercises (1D diffusion, lid-driven cavity) with test-based checking.
+3. AI-generated problems with a machine-checkable answer spec, verified before they are shown.
+4. Semantic search over documents with embeddings, alongside BM25.
+5. Light theme; mobile refinement.
+
+### Then (Phase 4: multi-user)
+
+1. Authentication (Auth.js or Supabase Auth); `currentUserId()` becomes session-based. Row-level security on Postgres.
+2. Per-user encryption keys for stored credentials.
+3. Shared and community courses; a course import format.
+4. Instructor views: cohort mastery and common errors.
+
+### Later
+
+Additional subjects using the same engines; offline PWA; spaced-review notifications; formal-proof and symbolic-integration checking behind the verification interface.
+
+## Decision log
+
+| Date | Decision | Reason |
+|---|---|---|
+| Dec 2026 | Single Next.js app, no Python service | One deployable; verification in mathjs; Python in the browser later |
+| Dec 2026 | PGlite locally, Postgres in production | Zero-setup local use with the same schema |
+| Dec 2026 | Content as TypeScript | Templates need functions; type-checked and testable |
+| Dec 2026 | Vanilla three.js | One bespoke scene with custom shaders |
+| Dec 2026 | Claude `claude-opus-5-5` as default for all AI tasks, effort per task | Best quality; per-task routing lets learners trade cost for quality |
+| Dec 2026 | Server-side refusal fallbacks on by default for Claude 5 models | A declined request is retried on a fallback model instead of failing the learner's turn |
+| Dec 2026 | Keys encrypted with a server secret | Keys never reach the browser; safe at rest |

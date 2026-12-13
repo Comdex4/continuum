@@ -130,6 +130,12 @@ export type AnswerSpec =
       correctIndex: number;
       optionFeedback?: (string | undefined)[];
       optionErrorTypes?: (ErrorType | undefined)[];
+      /**
+       * Options have a natural order (e.g. laminar → transitional → turbulent)
+       * and are shown as written. Otherwise they are shuffled per seed, so
+       * authors can always write the correct option first.
+       */
+      ordered?: boolean;
     }
   | {
       type: "free";

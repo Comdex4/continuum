@@ -114,8 +114,15 @@ export function ReviewSession({ concepts, cards, forecast }: { concepts: ReviewI
                       <span className="text-fg">{cards.length}</span> flashcard{cards.length > 1 ? "s" : ""}
                     </>
                   )}{" "}
-                  are due, about {estimate} minutes. Each concept comes back as a <em>new</em> problem, not the one you saw before, so you’re testing understanding rather than
-                  recognising an answer. Concepts most at risk of being forgotten come first.
+                  {concepts.length + cards.length === 1 ? "is" : "are"} due, about {estimate} minute{estimate === 1 ? "" : "s"}.{" "}
+                  {concepts.length > 0 ? (
+                    <>
+                      Each concept comes back as a <em>new</em> problem, not the one you saw before, so you’re testing understanding rather than recognising an answer. Concepts
+                      most at risk of being forgotten come first.
+                    </>
+                  ) : (
+                    <>Try to answer each card in your head before revealing it, then rate honestly; the rating sets when you’ll see it next.</>
+                  )}
                 </p>
                 {concepts.length > 0 && (
                   <ul className="mt-6 border-t border-line">

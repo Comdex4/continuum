@@ -92,7 +92,9 @@ export async function resolveRoute(userId: string, task: AiTask): Promise<Resolv
   if (route) order.push({ provider: route.provider as ProviderId, model: route.model });
   order.push({ provider: "anthropic", model: defaults.model });
   for (const p of PROVIDERS) {
-    const fallbackModel = settings.ai?.routes && Object.values(settings.ai.routes).find((r) => r?.provider === p.id)?.model;
+    // A model the learner already chose for this provider elsewhere, else the provider's suggested default.
+    const chosen = settings.ai?.routes && Object.values(settings.ai.routes).find((r) => r?.provider === p.id)?.model;
+    const fallbackModel = chosen || p.modelExamples[0];
     if (fallbackModel) order.push({ provider: p.id, model: fallbackModel });
   }
   for (const o of order) {

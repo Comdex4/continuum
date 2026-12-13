@@ -169,7 +169,7 @@ export function TutorPanel({ open, onClose }: { open: TutorOpenOptions | null; o
           )}
           {messages.length === 0 && aiAvailable && (
             <div className="text-fg-3 text-sm">
-              <p>Ask anything{concept ? ` about ${concept.title}` : ""}. The tutor sees what you're studying, your recent mistakes and your notes on this concept.</p>
+              <p>Ask anything{concept ? ` about ${concept.title}` : ""}. The tutor sees what you’re studying, your recent mistakes and your notes on this concept.</p>
               <div className="mt-4 flex flex-col items-start gap-1.5">
                 {(concept
                   ? [`What's the intuition behind ${concept.title.toLowerCase()}?`, "Give me a problem to try.", "What do people usually get wrong here?"]

@@ -60,6 +60,7 @@ export const templates: ProblemTemplate[] = [
         answer: {
           type: "choice",
           options,
+          ordered: true,
           correctIndex: idx,
           optionFeedback: options.map((_, i) => (i === idx ? `Right: Re ≈ ${Math.round(c.re).toLocaleString("en")}.` : `Compute Re = VD/ν first: it's about ${Math.round(c.re).toLocaleString("en")}.`)),
           optionErrorTypes: options.map((_, i) => (i === idx ? undefined : "arithmetic")),

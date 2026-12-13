@@ -72,3 +72,23 @@ describe("expression equivalence", () => {
     expect(r.correct).toBe(false);
   });
 });
+
+describe("choice options", () => {
+  it("are shuffled per seed, consistently, and the correct answer moves", async () => {
+    const { TEMPLATES } = await import("@/content/lessons");
+    const { instantiate } = await import("@/lib/practice/generate");
+    const choice = TEMPLATES.filter((t) => instantiate(t, 1).answer.type === "choice");
+    expect(choice.length).toBeGreaterThan(0);
+    const positions = new Set<number>();
+    for (const t of choice) {
+      for (let seed = 1; seed <= 40; seed++) {
+        const a = instantiate(t, seed).answer;
+        const b = instantiate(t, seed).answer;
+        expect(a).toEqual(b);
+        if (a.type === "choice" && !a.ordered) positions.add(a.correctIndex);
+      }
+    }
+    // Authors write the correct option first; learners must not see it there every time.
+    expect(positions.size).toBeGreaterThan(2);
+  });
+});

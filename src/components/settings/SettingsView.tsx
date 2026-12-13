@@ -222,10 +222,24 @@ export function SettingsView({ initialSettings, initialProviders, secretConfigur
               falls back to Claude, then to any provider you have set up. Claude 5 models have server-side refusal fallbacks enabled, so a declined request is retried on a fallback model
               rather than failing.
             </p>
+            <UseEverywhere
+              providers={providers.filter((p) => p.configured).map((p) => p.id)}
+              needsModel={providers.filter(
+                (p) =>
+                  p.configured &&
+                  !PROVIDERS.find((x) => x.id === p.id)?.modelExamples.length &&
+                  !Object.values(settings.ai?.routes ?? {}).some((r) => r?.provider === p.id),
+              ).map((p) => p.id)}
+              anthropicReady={providers.some((p) => p.id === "anthropic" && p.configured)}
+              onApply={(provider, model) => {
+                const routes = Object.fromEntries((Object.keys(TASK_LABELS) as AiTask[]).map((t) => [t, { provider, model }]));
+                patch({ ai: { ...settings.ai, routes } }, `All tasks → ${model}`).then(refresh);
+              }}
+            />
             <ul className="mt-5 border-t border-line">
               {(Object.keys(TASK_LABELS) as AiTask[]).map((t) => (
                 <RouteRow
-                  key={t}
+                  key={`${t}:${JSON.stringify(settings.ai?.routes?.[t] ?? null)}`}
                   task={t}
                   value={settings.ai?.routes?.[t]}
                   providers={providers.filter((p) => p.configured).map((p) => p.id)}
@@ -558,6 +572,53 @@ function BudgetInput({ value, onSave, spent }: { value?: number; onSave: (v: num
       ) : (
         <p className="mt-2 text-[11.5px] text-fg-4">AI features pause when the month’s estimated spend reaches the limit.</p>
       )}
+    </div>
+  );
+}
+
+function UseEverywhere({
+  providers,
+  needsModel,
+  anthropicReady,
+  onApply,
+}: {
+  providers: ProviderId[];
+  needsModel: ProviderId[];
+  anthropicReady: boolean;
+  onApply: (provider: ProviderId, model: string) => void;
+}) {
+  const [provider, setProvider] = useState<ProviderId | "">(needsModel[0] ?? providers[0] ?? "");
+  const [model, setModel] = useState("");
+  if (!providers.length) return null;
+  const warn = !anthropicReady && needsModel.length > 0;
+  return (
+    <div className={clsx("mt-5 border p-4", warn ? "border-accent/50" : "border-line")}>
+      {warn && (
+        <p className="mb-3 text-[13px] leading-relaxed text-accent">
+          {needsModel.map((id) => PROVIDERS.find((p) => p.id === id)?.name).join(" and ")} {needsModel.length > 1 ? "are" : "is"} connected, but no model is chosen yet. Enter the model id
+          you want, exactly as the provider names it, to turn AI features on.
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="label mr-2">Use one model for every task</span>
+        <select className="field w-44 text-[12px]" value={provider} onChange={(e) => setProvider(e.target.value as ProviderId)} aria-label="Provider for all tasks">
+          {providers.map((p) => (
+            <option key={p} value={p}>
+              {PROVIDERS.find((x) => x.id === p)?.name}
+            </option>
+          ))}
+        </select>
+        <input
+          className="field mono min-w-48 flex-1 text-[12px]"
+          placeholder={PROVIDERS.find((x) => x.id === provider)?.modelExamples[0] ?? "model id"}
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          aria-label="Model for all tasks"
+        />
+        <button className="btn btn-sm" disabled={!provider || !model.trim()} onClick={() => provider && onApply(provider, model.trim())}>
+          Apply to all
+        </button>
+      </div>
     </div>
   );
 }
