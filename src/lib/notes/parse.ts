@@ -100,7 +100,17 @@ export function noteToMarkdown(body: string): string {
       const t = target.trim();
       if (CONCEPT_BY_ID[t]) return `[${(label ?? CONCEPT_BY_ID[t].title).trim()}](#concept:${t})`;
       return `[${(label ?? t).trim()}](#note:${encodeURIComponent(t)})`;
-    });
+    })
+    // Q:/A: flashcard lines render as a small labelled pair.
+    .replace(/^Q:\s*(.*)$/gm, "**Q** $1  ")
+    .replace(/^A:\s*(.*)$/gm, "**A** $1");
+}
+
+/** Plain-text preview of a card side (links and emphasis flattened). */
+export function cardText(s: string): string {
+  return s
+    .replace(LINK_RE, (_, target: string, label?: string) => (label ?? CONCEPT_BY_ID[target.trim()]?.title ?? target).trim())
+    .replace(/\*\*/g, "");
 }
 
 /** Concept links in authored content: same [[id|label]] syntax. */
