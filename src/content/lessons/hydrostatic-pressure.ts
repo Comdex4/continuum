@@ -48,7 +48,7 @@ export const templates: ProblemTemplate[] = [
             : { value: gauge + PATM, errorType: "assumption", message: "That's absolute pressure. Gauge pressure excludes the atmosphere." },
           { value: place.liquid.rho * place.h, errorType: "conceptual", message: "ρh has units of kg/m². Multiply by g to turn mass per area into weight per area, i.e. pressure." },
           { value: (absolute ? PATM : 0) + 1000 * g * place.h, errorType: "assumption", message: `That uses the density of fresh water; this liquid is ${place.liquid.name}.` },
-        ].filter((m) => Math.abs(m.value - value) / value > 0.005),
+        ],
       };
     },
   },

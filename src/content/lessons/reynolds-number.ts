@@ -121,7 +121,7 @@ export const templates: ProblemTemplate[] = [
         misconceptions: [
           { value: Vfull / scale, errorType: "conceptual", message: "A smaller model needs a HIGHER speed (or lower ν) to keep VL/ν the same." },
           { value: Vfull * scale, errorType: water ? "assumption" : "unknown", message: "Account for the change of fluid: the kinematic viscosities differ." },
-        ].filter((m) => Math.abs(m.value - Vm) / Vm > 0.01),
+        ],
       };
     },
   },

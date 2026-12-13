@@ -57,7 +57,7 @@ export const templates: ProblemTemplate[] = [
           { value, errorType: "conceptual", message: "That's the value of f at the point, not its slope. The derivative measures how fast f changes there." },
           { value: a * x0 + b, errorType: "algebraic", message: "The derivative of x² is 2x, not x: the exponent comes down as a factor." },
           { value: 2 * a * x0, errorType: "arithmetic", message: "You dropped the linear term: the derivative of bx is b, which contributes to the slope." },
-        ].filter((m) => Math.abs(m.value - slope) > 1e-9),
+        ],
       };
     },
   },

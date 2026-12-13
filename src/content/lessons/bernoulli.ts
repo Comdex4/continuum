@@ -69,7 +69,7 @@ export const templates: ProblemTemplate[] = [
           { value: (2 * dp) / rho, errorType: "algebraic", message: "Take the square root: Δp = ½ρV² is quadratic in V." },
           { value: Math.sqrt((2 * dp) / 1000), errorType: "assumption", message: "That uses the density of water. The fluid here is air." },
           { value: Math.sqrt((2 * dp) / 1.225), errorType: "assumption", message: "Use the density at the aircraft's altitude, not sea level. That difference is why indicated and true airspeed differ." },
-        ].filter((m) => Math.abs(m.value - v) / v > 0.005),
+        ],
       };
     },
   },

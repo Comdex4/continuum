@@ -44,7 +44,7 @@ export const templates: ProblemTemplate[] = [
           },
           { value: wrt === "x" ? fy : fx, errorType: "conceptual", message: `That's the partial derivative with respect to the OTHER variable.` },
           { value: wrt === "x" ? 2 * a * x0 + c : fy, errorType: "algebraic", message: "Keep y as a factor: ∂(x²y)/∂x = 2xy, not 2x." },
-        ].filter((m) => Math.abs(m.value - value) > 1e-9),
+        ],
       };
     },
   },
