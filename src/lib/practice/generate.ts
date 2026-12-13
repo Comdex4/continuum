@@ -62,7 +62,7 @@ export function selectProblem(
   const pool = templatesFor(conceptId);
   if (!pool.length) return null;
   const acc = opts.accuracy ?? 0.5;
-  const targetDifficulty = acc < 0.5 ? 2 : acc < 0.8 ? 3 : 4;
+  const targetDifficulty = opts.accuracy == null ? 2 : acc < 0.5 ? 2 : acc < 0.8 ? 3 : 4;
   const recent = opts.recentTemplateIds ?? [];
   let best: ProblemTemplate | null = null;
   let bestScore = -Infinity;
@@ -71,6 +71,8 @@ export function selectProblem(
     const lastIdx = recent.lastIndexOf(t.id);
     if (lastIdx >= 0) score -= 3 - Math.min(2, recent.length - 1 - lastIdx); // avoid repeats
     if (opts.preferKinds?.includes(t.kind)) score += 1.5;
+    // Transfer problems come after routine success, not first.
+    else if (t.kind === "transfer" && (opts.accuracy == null || acc < 0.6)) score -= 1.5;
     if (opts.weakErrorTypes?.length) {
       // Templates that model the learner's frequent errors give targeted feedback.
       const sample = instantiate(t, 1);
