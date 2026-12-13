@@ -1,0 +1,35 @@
+import type { Lesson, ProblemTemplate } from "../types";
+import * as derivative from "./derivative";
+import * as partialDerivative from "./partial-derivative";
+import * as densityPressure from "./fluid-density-pressure";
+import * as hydrostatic from "./hydrostatic-pressure";
+import * as continuity from "./continuity-equation";
+import * as bernoulli from "./bernoulli";
+import * as viscosity from "./viscosity";
+import * as reynolds from "./reynolds-number";
+import * as lift from "./airfoil-lift";
+
+/**
+ * Authored lessons: the fully developed section of the demonstration course.
+ * Every concept here has a 10-stage lesson, problem templates with
+ * misconception models, and an interactive instrument.
+ */
+const MODULES = [derivative, partialDerivative, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
+
+export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
+
+export const TEMPLATES: ProblemTemplate[] = MODULES.flatMap((m) => m.templates);
+
+export const TEMPLATE_BY_ID: Record<string, ProblemTemplate> = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
+
+export function templatesFor(conceptId: string): ProblemTemplate[] {
+  return TEMPLATES.filter((t) => t.conceptId === conceptId);
+}
+
+export function hasLesson(conceptId: string): boolean {
+  return conceptId in LESSONS;
+}
+
+export function lessonMinutes(): Record<string, number> {
+  return Object.fromEntries(Object.values(LESSONS).map((l) => [l.conceptId, l.minutes]));
+}
