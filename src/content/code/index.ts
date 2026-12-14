@@ -3,11 +3,14 @@ import type { ClassExercise, CodeExercise, CodeLesson, FunctionExercise } from "
 import * as foundations from "./python/foundations";
 import * as data from "./python/data";
 import * as practice from "./python/practice";
+import * as algoCore from "./algorithms/core";
+import * as algoStructures from "./algorithms/structures";
+import * as algoAdvanced from "./algorithms/advanced";
 
 /**
  * Index of coding content. Each module exports `lessons` and `exercises`.
  */
-const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice];
+const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice, algoCore, algoStructures, algoAdvanced];
 
 export const CODE_LESSONS: Record<string, CodeLesson> = Object.fromEntries(MODULES.flatMap((m) => m.lessons).map((l) => [l.conceptId, l]));
 
