@@ -132,6 +132,8 @@ export interface FunctionExercise extends ExerciseBase {
   forbid?: Forbid[];
   /** Reference solutions. Python is required; JS is required when JS is offered. */
   solutions: Partial<Record<CodeLanguage, string>>;
+  /** A correct but too slow solution; CI checks that the efficiency check rejects it. */
+  naive?: Partial<Record<CodeLanguage, string>>;
   complexity?: { time: string; space: string };
 }
 
@@ -148,6 +150,7 @@ export interface ClassExercise extends ExerciseBase {
   tests: { ops: string[]; args: unknown[][]; expected: unknown[]; hidden?: boolean; note?: string }[];
   perf?: PerfSpec;
   solutions: Partial<Record<CodeLanguage, string>>;
+  naive?: Partial<Record<CodeLanguage, string>>;
   complexity?: { time: string; space: string };
 }
 

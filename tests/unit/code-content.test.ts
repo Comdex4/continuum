@@ -5,7 +5,7 @@ import type { CodeExercise } from "@/content/code/types";
 import { judge, type Runner } from "@/lib/code/judge";
 import { normalizeOutput } from "@/lib/code/compare";
 import { splitRunnable, defaultStdin } from "@/lib/code/segments";
-import { classStarter, languagesOf, starterFor } from "@/lib/code/starter";
+import { initialCode, languagesOf } from "@/lib/code/starter";
 import { nodeRunner, pythonEngine } from "./helpers/code-runner";
 
 /**
@@ -87,9 +87,16 @@ describe("every exercise runs as authored", () => {
         expect(failed, `${ex.id} [${lang}] reference failed: ${JSON.stringify(failed.slice(0, 2))} ${v.error?.text ?? ""}`).toEqual([]);
         if (v.perf) expect(v.perf.pass, `${ex.id} [${lang}] reference too slow: ${v.perf.message} ${JSON.stringify(v.perf.times)}`).toBe(true);
         expect(v.pass, `${ex.id} [${lang}] ${v.summary}`).toBe(true);
-        const starter = ex.type === "function" ? starterFor(ex, lang) : ex.type === "class" ? classStarter(ex, lang) : ex.starter;
-        const s = await judge(ex, lang, starter, runner, { mode: "submit", skipPerf: true });
+        // Starters must not pass. (A "make it fast" starter may be correct but must fail the efficiency check.)
+        const s = await judge(ex, lang, initialCode(ex, lang), runner, { mode: "submit", skipPerf: !("perf" in ex && ex.perf) });
         expect(s.pass, `${ex.id} [${lang}] the starter code already passes`).toBe(false);
+        // A correct brute-force solution must be caught by the efficiency check.
+        const naive = ex.type === "program" ? undefined : lang === "typescript" ? (ex.naive?.typescript ?? ex.naive?.javascript) : ex.naive?.[lang];
+        if (naive) {
+          const n = await judge(ex, lang, naive, runner, { mode: "submit" });
+          expect(n.passed, `${ex.id} [${lang}] naive solution should be correct`).toBe(n.total);
+          expect(n.perf?.pass, `${ex.id} [${lang}] naive solution passed the efficiency check: ${n.perf?.message} ${JSON.stringify(n.perf?.times)}`).toBe(false);
+        }
       }
     }, 60_000);
   }

@@ -1,4 +1,4 @@
-import type { ClassExercise, CodeLanguage, FunctionExercise, Signature, ValueType } from "@/content/code/types";
+import type { ClassExercise, CodeLanguage, FunctionExercise, ProgramExercise, Signature, ValueType } from "@/content/code/types";
 import type { Entry } from "./engine";
 
 export function camel(s: string): string {
@@ -118,4 +118,17 @@ export function opsFor(ex: ClassExercise, lang: CodeLanguage, ops: string[]): st
 export function languagesOf(ex: { type: string; languages?: CodeLanguage[] }): CodeLanguage[] {
   if (ex.type === "function" || ex.type === "class") return ex.languages ?? ["python"];
   return ["python"];
+}
+
+/** The code a learner starts from: the authored starter (e.g. buggy code to fix) or one generated from the signature. */
+export function initialCode(ex: FunctionExercise | ClassExercise | ProgramExercise, lang: CodeLanguage): string {
+  if (ex.type === "program") return ex.starter;
+  if (ex.type === "class") return classStarter(ex, lang);
+  return ex.starter?.[lang] ?? starterFor(ex, lang);
+}
+
+/** Reference solution in a language (TypeScript falls back to the JavaScript one, which is valid TypeScript). */
+export function referenceSolution(ex: FunctionExercise | ClassExercise | ProgramExercise, lang: CodeLanguage): string | undefined {
+  if (ex.type === "program") return ex.solution;
+  return ex.solutions[lang] ?? (lang === "typescript" ? ex.solutions.javascript : undefined);
 }

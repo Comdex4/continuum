@@ -1,11 +1,13 @@
 import { CONCEPT_BY_ID, COURSE_BY_ID } from "../graph";
 import type { ClassExercise, CodeExercise, CodeLesson, FunctionExercise } from "./types";
 import * as foundations from "./python/foundations";
+import * as data from "./python/data";
+import * as practice from "./python/practice";
 
 /**
  * Index of coding content. Each module exports `lessons` and `exercises`.
  */
-const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations];
+const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice];
 
 export const CODE_LESSONS: Record<string, CodeLesson> = Object.fromEntries(MODULES.flatMap((m) => m.lessons).map((l) => [l.conceptId, l]));
 

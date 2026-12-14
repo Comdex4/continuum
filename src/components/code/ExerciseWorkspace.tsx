@@ -9,7 +9,7 @@ import { api } from "@/lib/client/api";
 import { browserRunner, warmUp } from "@/lib/code/client";
 import { judge, type TestOutcome, type Verdict } from "@/lib/code/judge";
 import { show } from "@/lib/code/compare";
-import { classStarter, languagesOf, starterFor } from "@/lib/code/starter";
+import { initialCode, languagesOf, referenceSolution } from "@/lib/code/starter";
 import { loadDraft, saveDraft, usePreferredLanguage } from "@/lib/code/prefs";
 import { Markdown } from "../Markdown";
 import { useApp } from "../shell/AppProvider";
@@ -27,16 +27,6 @@ export interface VerdictEvent {
   sawSolution: boolean;
 }
 
-export function starterIn(ex: RunnableExercise, lang: CodeLanguage): string {
-  if (ex.type === "program") return ex.starter;
-  if (ex.type === "class") return classStarter(ex, lang);
-  return ex.starter?.[lang] ?? starterFor(ex, lang);
-}
-
-export function solutionIn(ex: RunnableExercise, lang: CodeLanguage): string | undefined {
-  if (ex.type === "program") return ex.solution;
-  return ex.solutions[lang] ?? (lang === "typescript" ? ex.solutions.javascript : undefined);
-}
 
 function useLanguageFor(ex: RunnableExercise): [CodeLanguage, (l: CodeLanguage) => void, CodeLanguage[]] {
   const langs = languagesOf(ex);
@@ -85,7 +75,7 @@ export function ExerciseWorkspace({
 }) {
   const { openTutor, refresh } = useApp();
   const [lang, setLang, langs] = useLanguageFor(ex);
-  const [code, setCode] = useState(() => starterIn(ex, lang));
+  const [code, setCode] = useState(() => initialCode(ex, lang));
   const [verdict, setVerdict] = useState<(Verdict & { mode: "run" | "submit" }) | null>(null);
   const [running, setRunning] = useState<"run" | "submit" | null>(null);
   const [hints, setHints] = useState(0);
@@ -104,14 +94,14 @@ export function ExerciseWorkspace({
     const key = `${ex.id}:${lang}`;
     if (loadedFor.current === key) return;
     loadedFor.current = key;
-    setCode(loadDraft(ex.id, lang) ?? starterIn(ex, lang));
+    setCode(loadDraft(ex.id, lang) ?? initialCode(ex, lang));
     setVerdict(null);
     warmUp(lang);
   }, [ex, lang]);
 
   useEffect(() => {
     if (loadedFor.current !== `${ex.id}:${lang}`) return;
-    const t = setTimeout(() => saveDraft(ex.id, lang, code === starterIn(ex, lang) ? null : code), 400);
+    const t = setTimeout(() => saveDraft(ex.id, lang, code === initialCode(ex, lang) ? null : code), 400);
     return () => clearTimeout(t);
   }, [code, ex, lang]);
 
@@ -157,7 +147,7 @@ export function ExerciseWorkspace({
   );
 
   const solutionUnlocked = solved || failed >= 3 || ((checkpoint || firstOnly) && submits > 0);
-  const solution = solutionIn(ex, lang);
+  const solution = referenceSolution(ex, lang);
   const errorLine = verdict?.error?.line ?? null;
   const fixNote = ex.type === "function" && ex.fix;
 
@@ -255,8 +245,8 @@ export function ExerciseWorkspace({
           <button
             className="btn btn-ghost btn-sm"
             onClick={() => {
-              if (code === starterIn(ex, lang) || window.confirm("Reset to the starter code? Your changes will be lost.")) {
-                setCode(starterIn(ex, lang));
+              if (code === initialCode(ex, lang) || window.confirm("Reset to the starter code? Your changes will be lost.")) {
+                setCode(initialCode(ex, lang));
                 setVerdict(null);
               }
             }}
