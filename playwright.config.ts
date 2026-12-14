@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: external
     ? undefined
     : {
-        command: `npx next build && npx next start --port ${port}`,
+        command: `node scripts/copy-runtimes.mjs && npx next build && npx next start --port ${port}`,
         url: `${baseURL}/api/state`,
         env: { PGLITE_DIR: ".data/e2e" },
         reuseExistingServer: !process.env.CI,

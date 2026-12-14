@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CONCEPTS, COURSES, SUBJECTS } from "@/content/graph";
 import { LESSONS } from "@/content/lessons";
+import { CODE_LESSONS } from "@/content/code";
 import { currentUserId } from "@/lib/server/user";
 import { allProgress } from "@/lib/server/progress";
 import { activePath, pathStatus } from "@/lib/server/paths";
@@ -31,7 +32,7 @@ export default async function UniversePage({ searchParams }: { searchParams: Pro
         prereqs: c.prereqs,
         level: c.level,
         minutes: c.minutes,
-        authored: !!LESSONS[c.id],
+        authored: !!LESSONS[c.id] || !!CODE_LESSONS[c.id],
         state: p?.state ?? "unseen",
         testedOut: p?.testedOut ?? false,
         due: !!p?.due && new Date(p.due).getTime() <= now,

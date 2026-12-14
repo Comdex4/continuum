@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/lib/db/client";
 import { CONCEPTS, CONCEPT_BY_ID, COURSE_BY_ID } from "@/content/graph";
 import { LESSONS } from "@/content/lessons";
+import { CODE_LESSONS } from "@/content/code";
 import { ERROR_LABELS, type ErrorType } from "@/content/types";
 import { MASTERY_LABELS } from "@/lib/learning/mastery";
 import { completeChat, extractJson, streamChat, type ChatMessage } from "@/lib/ai/server";
@@ -81,7 +82,7 @@ async function learnerContext(userId: string, conceptId?: string | null): Promis
   const course = COURSE_BY_ID[c.course];
   parts.push(`Current concept: ${c.title} [[${c.id}]] (course: ${course.name}). ${c.summary}`);
   if (c.prereqs.length) parts.push(`Prerequisites: ${c.prereqs.map((p) => `${CONCEPT_BY_ID[p].title} [[${p}]]`).join(", ")}.`);
-  const lesson = LESSONS[c.id];
+  const lesson = LESSONS[c.id] ?? CODE_LESSONS[c.id];
   if (lesson) parts.push(`Lesson objective: ${lesson.objective}`);
   const p = await getProgress(userId, c.id);
   if (p) {

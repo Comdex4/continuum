@@ -23,6 +23,7 @@ const SUBJECT_TINT: Record<string, [number, number, number]> = {
   fluids: [0.9, 0.96, 1.0],
   computation: [0.95, 1.0, 0.95],
   aerospace: [1.0, 0.94, 0.9],
+  programming: [0.94, 0.93, 1.0],
 };
 const AMBER = new THREE.Color("#e8b47e");
 

@@ -83,7 +83,46 @@ export function computeLayout(): UniverseLayout {
     subjects[s.id] = { angle: mid, labelAt: { x: Math.cos(mid) * labelR, y: 0, z: Math.sin(mid) * labelR } };
     angle += span + gap;
   }
+  separate(concepts, 1.3);
   return { concepts, courses, subjects, maxRadius };
+}
+
+/**
+ * Clusters from neighbouring courses can overlap. Push any two stars closer
+ * than `min` apart along the line between them (deterministic, a few passes),
+ * so every star stays clickable.
+ */
+function separate(points: Record<string, Vec3>, min: number) {
+  const ids = Object.keys(points).sort();
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const a = points[ids[i]];
+        const b = points[ids[j]];
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let dz = b.z - a.z;
+        let d = Math.hypot(dx, dy, dz);
+        if (d >= min) continue;
+        if (d < 1e-6) {
+          dx = 1;
+          dy = 0;
+          dz = 0;
+          d = 1;
+        }
+        const push = (min - d) / 2 / d;
+        a.x -= dx * push;
+        a.y -= dy * push;
+        a.z -= dz * push;
+        b.x += dx * push;
+        b.y += dy * push;
+        b.z += dz * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
 }
 
 function courseSubject(courseId: string) {

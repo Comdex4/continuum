@@ -24,6 +24,9 @@ export default async function PracticeIndex() {
         title="Problems, generated fresh"
         lede="Every problem is generated from a template with new numbers and checked exactly: numbers with units and tolerance, expressions symbolically. Difficulty adapts to your recent accuracy; mistakes are classified so practice can target them."
       >
+        <Link href="/code#problems" className="btn">
+          Coding problems →
+        </Link>
         <Link href="/exams" className="btn">
           Practice exams →
         </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CONCEPTS, COURSES, SUBJECTS } from "@/content/graph";
 import { LESSONS } from "@/content/lessons";
+import { CODE_LESSONS } from "@/content/code";
 import { SIM_LIST } from "@/components/sims/meta";
 import { currentUserId } from "@/lib/server/user";
 import { allProgress } from "@/lib/server/progress";
@@ -23,7 +24,7 @@ export default async function ConceptsPage() {
       level: c.level,
       minutes: c.minutes,
       prereqs: c.prereqs.length,
-      authored: !!LESSONS[c.id],
+      authored: !!LESSONS[c.id] || !!CODE_LESSONS[c.id],
       instrument: SIM_LIST.some((s) => s.conceptId === c.id),
       state: p?.state ?? "unseen",
       testedOut: p?.testedOut ?? false,

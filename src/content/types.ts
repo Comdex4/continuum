@@ -6,7 +6,7 @@
  * Everything a learner sees is reproducible from (templateId, seed).
  */
 
-export type SubjectId = "mathematics" | "physics" | "fluids" | "computation" | "aerospace";
+export type SubjectId = "mathematics" | "physics" | "fluids" | "computation" | "aerospace" | "programming";
 
 /** A galaxy in the knowledge universe. */
 export interface Subject {
@@ -88,6 +88,10 @@ export type ErrorType =
   | "rounding"
   | "prerequisite"
   | "strategy"
+  | "syntax"
+  | "runtime"
+  | "logic"
+  | "efficiency"
   | "unknown";
 
 export const ERROR_LABELS: Record<ErrorType, string> = {
@@ -101,6 +105,10 @@ export const ERROR_LABELS: Record<ErrorType, string> = {
   rounding: "Precision / rounding",
   prerequisite: "Missing prerequisite",
   strategy: "Problem-solving strategy",
+  syntax: "Code syntax",
+  runtime: "Code crashed or hung",
+  logic: "Wrong result from code",
+  efficiency: "Too slow on large inputs",
   unknown: "Unclassified",
 };
 

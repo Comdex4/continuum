@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import clsx from "clsx";
 import { api } from "@/lib/client/api";
 import type { ProblemPayload } from "@/lib/practice/payload";
+import { EXERCISE_BY_ID } from "@/content/code";
+import { ExerciseWorkspace, type RunnableExercise } from "../code/ExerciseWorkspace";
 import type { ReviewItem } from "@/lib/server/progress";
 import { ProblemCard } from "@/components/practice/ProblemCard";
 import { Markdown } from "@/components/Markdown";
@@ -23,7 +25,8 @@ type Next =
   | { remaining: 0 }
   | { remaining: number; item: ReviewItem; problem: ProblemPayload }
   | { remaining: number; item: ReviewItem; check: { prompt: string; options: { text: string; index: number }[] } }
-  | { remaining: number; item: ReviewItem; recallOnly: true };
+  | { remaining: number; item: ReviewItem; recallOnly: true }
+  | { remaining: number; item: ReviewItem; codeExercise: { id: string } };
 
 const RATINGS = [
   { v: 1, label: "Again", hint: "Forgot" },
@@ -193,6 +196,7 @@ export function ReviewSession({ concepts, cards, forecast }: { concepts: ReviewI
               />
             </div>
           )}
+          {next && "codeExercise" in next && <CodeReview key={next.item.conceptId} item={next.item} exerciseId={next.codeExercise.id} onDone={(ok) => loadNext(finishConcept(ok) ?? [])} />}
           {next && "check" in next && <CheckReview key={next.item.conceptId} item={next.item} check={next.check} onDone={(ok) => loadNext(finishConcept(ok) ?? [])} />}
           {next && "recallOnly" in next && <RecallReview key={next.item.conceptId} item={next.item} onDone={(ok) => loadNext(finishConcept(ok) ?? [])} />}
         </div>
@@ -237,6 +241,30 @@ export function ReviewSession({ concepts, cards, forecast }: { concepts: ReviewI
               </Link>
             </div>
           </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CodeReview({ item, exerciseId, onDone }: { item: ReviewItem; exerciseId: string; onDone: (ok: boolean) => void }) {
+  const [result, setResult] = useState<boolean | null>(null);
+  const ex = EXERCISE_BY_ID[exerciseId] as RunnableExercise;
+  return (
+    <div>
+      <p className="label mb-3">
+        <Link href={`/learn/${item.conceptId}`} className="hover:text-fg-2">
+          {item.title}
+        </Link>{" "}
+        · {ex.title}
+      </p>
+      <ExerciseWorkspace exercise={ex} context="review" firstOnly onVerdict={(e) => e.first && setResult(e.verdict.pass && e.hintsUsed === 0)} />
+      {result !== null && (
+        <div className="mt-6 flex items-center gap-4">
+          <button className="btn btn-primary" onClick={() => onDone(result)} data-testid="review-next">
+            Next
+          </button>
+          <p className="text-xs text-fg-3">{result ? "Recalled: the next review will be further out." : "Scheduled sooner. Keep working on it here if you like; only the first submission counted."}</p>
         </div>
       )}
     </div>

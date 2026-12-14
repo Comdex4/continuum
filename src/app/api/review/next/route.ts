@@ -4,6 +4,7 @@ import { selectProblem } from "@/lib/practice/generate";
 import { problemPayload } from "@/lib/practice/payload";
 import { CONCEPT_BY_ID } from "@/content/graph";
 import { normalizeChoice } from "@/content/types";
+import { practiceExercisesFor } from "@/content/code";
 
 /**
  * Next review item: the most-at-risk due concept, as a fresh problem
@@ -21,6 +22,14 @@ export const POST = route(async (req, { userId }) => {
       recentTemplateIds: recent.map((r) => r.templateId).filter(Boolean).reverse() as string[],
     });
     if (ref) return { remaining: queue.length, item, problem: problemPayload(ref.templateId, ref.seed) };
+    // Code concepts: the exercise attempted least recently (unseen ones first), so a review is never the problem just solved.
+    const code = practiceExercisesFor(item.conceptId);
+    if (code.length) {
+      const seen = recent.map((r) => r.templateId); // newest first
+      const age = (id: string) => (seen.includes(`code:${id}`) ? seen.indexOf(`code:${id}`) : Infinity);
+      const pick = [...code].sort((a, b) => age(b.id) - age(a.id) || a.difficulty - b.difficulty)[0];
+      return { remaining: queue.length, item, codeExercise: { id: pick.id } };
+    }
     const c = CONCEPT_BY_ID[item.conceptId];
     if (c.check) {
       const { options } = normalizeChoice(c.check);

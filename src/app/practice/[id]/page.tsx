@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { isCodeConcept, practiceExercisesFor } from "@/content/code";
 import type { Metadata } from "next";
 import { CONCEPT_BY_ID } from "@/content/graph";
 import { templatesFor } from "@/content/lessons";
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PracticePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ c?: string; n?: string }> }) {
   const { id } = await params;
   const { c, n } = await searchParams;
+  if (id !== "mix" && isCodeConcept(id) && practiceExercisesFor(id).length) redirect(`/code/practice/${id}`);
   const ids = id === "mix" ? (c ?? "").split(",").filter((x) => CONCEPT_BY_ID[x] && templatesFor(x).length) : [id];
   if (!ids.length || (id !== "mix" && !CONCEPT_BY_ID[id])) notFound();
   const userId = await currentUserId();

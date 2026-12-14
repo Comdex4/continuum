@@ -7,6 +7,8 @@ import { allProgress } from "@/lib/server/progress";
 import { getGeneratedLesson } from "@/lib/server/ai-features";
 import { LessonPlayer } from "@/components/lesson/LessonPlayer";
 import { GeneratedLessonView } from "@/components/lesson/GeneratedLessonView";
+import { CodeLessonPlayer } from "@/components/code/CodeLessonPlayer";
+import { CODE_LESSONS } from "@/content/code";
 import { SIM_LIST } from "@/components/sims/meta";
 import type { MasteryState } from "@/lib/learning/mastery";
 
@@ -34,6 +36,8 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
     trail: (from ?? "").split(",").filter((x) => CONCEPT_BY_ID[x]).map((x) => ({ id: x, title: CONCEPT_BY_ID[x].title })),
     instruments: SIM_LIST.filter((s) => s.conceptId === id),
   };
+  const codeLesson = CODE_LESSONS[id];
+  if (codeLesson) return <CodeLessonPlayer lesson={codeLesson} {...ctx} />;
   const lesson = LESSONS[id];
   if (lesson) return <LessonPlayer lesson={lesson} {...ctx} />;
   const generated = await getGeneratedLesson(userId, id);

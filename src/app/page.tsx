@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import clsx from "clsx";
 import { CONCEPTS, CONCEPT_BY_ID, COURSE_BY_ID } from "@/content/graph";
 import { LESSONS } from "@/content/lessons";
+import { CODE_LESSONS } from "@/content/code";
 import { ERROR_LABELS, type ErrorType } from "@/content/types";
 import { DEPTH, isKnown } from "@/lib/learning/curriculum";
 import { MASTERY_LABELS, MASTERY_ORDER, type MasteryState } from "@/lib/learning/mastery";
@@ -90,7 +91,7 @@ export default async function Today() {
   }
   if (!status) {
     const ready = CONCEPTS.filter((c) => !isKnown(c.id, map) && (progress[c.id]?.state ?? "unseen") === "unseen" && c.prereqs.every((p) => isKnown(p, map)))
-      .sort((a, b) => Number(!!LESSONS[b.id]) - Number(!!LESSONS[a.id]) || (DEPTH[a.id] ?? 0) - (DEPTH[b.id] ?? 0))
+      .sort((a, b) => Number(!!(LESSONS[b.id] ?? CODE_LESSONS[b.id])) - Number(!!(LESSONS[a.id] ?? CODE_LESSONS[a.id])) || (DEPTH[a.id] ?? 0) - (DEPTH[b.id] ?? 0))
       .slice(0, plan.length ? 1 : 2);
     for (const c of ready)
       plan.push({

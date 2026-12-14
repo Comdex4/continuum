@@ -17,9 +17,9 @@ describe("concept graph", () => {
   it("is acyclic", () => {
     expect(findCycle()).toBeNull();
   });
-  it("covers all 27 syllabus topics", () => {
+  it("gives every course at least one concept", () => {
     const used = new Set(CONCEPTS.map((c) => c.course));
-    expect(used.size).toBe(27);
+    expect(used.size).toBe(COURSES.length);
   });
   it("has unique ids", () => {
     expect(new Set(CONCEPTS.map((c) => c.id)).size).toBe(CONCEPTS.length);

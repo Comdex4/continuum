@@ -1,0 +1,36 @@
+import { CONCEPT_BY_ID, COURSE_BY_ID } from "../graph";
+import type { ClassExercise, CodeExercise, CodeLesson, FunctionExercise } from "./types";
+import * as foundations from "./python/foundations";
+
+/**
+ * Index of coding content. Each module exports `lessons` and `exercises`.
+ */
+const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations];
+
+export const CODE_LESSONS: Record<string, CodeLesson> = Object.fromEntries(MODULES.flatMap((m) => m.lessons).map((l) => [l.conceptId, l]));
+
+export const CODE_EXERCISES: CodeExercise[] = MODULES.flatMap((m) => m.exercises);
+
+export const EXERCISE_BY_ID: Record<string, CodeExercise> = Object.fromEntries(CODE_EXERCISES.map((e) => [e.id, e]));
+
+const PROGRAMMING_COURSES = new Set(["py-foundations", "py-data", "py-practice", "algorithms"]);
+
+/** Concepts taught in the coding workspace rather than the maths/physics lesson player. */
+export function isCodeConcept(conceptId: string): boolean {
+  const c = CONCEPT_BY_ID[conceptId];
+  return !!c && PROGRAMMING_COURSES.has(c.course) && COURSE_BY_ID[c.course]?.subject === "programming";
+}
+
+export function exercisesFor(conceptId: string): CodeExercise[] {
+  return CODE_EXERCISES.filter((e) => e.conceptId === conceptId);
+}
+
+/** Exercises that count as practice for a concept: anything you write code for. */
+export function practiceExercisesFor(conceptId: string): CodeExercise[] {
+  return exercisesFor(conceptId).filter((e) => e.type === "function" || e.type === "class" || e.type === "program");
+}
+
+/** The problem set: algorithm problems, solvable in several languages. */
+export const PROBLEM_SET: (FunctionExercise | ClassExercise)[] = CODE_EXERCISES.filter(
+  (e): e is FunctionExercise | ClassExercise => (e.type === "function" || e.type === "class") && CONCEPT_BY_ID[e.conceptId]?.course === "algorithms",
+);

@@ -1,4 +1,5 @@
 import type { Concept, Course, Subject } from "./types";
+import { PROGRAMMING_CONCEPTS, PROGRAMMING_COURSES, PROGRAMMING_SUBJECT } from "./code/graph";
 
 /**
  * The demonstration knowledge graph:
@@ -37,6 +38,7 @@ export const SUBJECTS: Subject[] = [
     name: "Aerospace",
     description: "Applying fluid dynamics to wings, aircraft and high-speed flow.",
   },
+  PROGRAMMING_SUBJECT,
 ];
 
 export const COURSES: Course[] = [
@@ -67,6 +69,7 @@ export const COURSES: Course[] = [
   { id: "numerical-methods", subject: "computation", order: 25, name: "Numerical Methods", description: "Turning continuous equations into computations." },
   { id: "cfd", subject: "computation", order: 26, name: "Computational Fluid Dynamics", description: "Solving the flow equations on a computer." },
   { id: "applied-aero", subject: "aerospace", order: 27, name: "Applied Aerospace", description: "Lift, drag, compressibility and stability." },
+  ...PROGRAMMING_COURSES,
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -844,8 +847,8 @@ export const CONCEPTS: Concept[] = [
     title: "Python for Numerical Work",
     course: "numerical-methods",
     level: 1,
-    summary: "Variables, loops, functions and NumPy arrays: enough Python to implement numerical methods.",
-    prereqs: ["algebraic-manipulation"],
+    summary: "NumPy arrays and vectorised arithmetic on top of core Python: enough to implement numerical methods.",
+    prereqs: ["algebraic-manipulation", "py-functions", "py-lists"],
     minutes: 60,
     keywords: ["python", "numpy", "programming", "code", "arrays", "matplotlib"],
   },
@@ -963,6 +966,7 @@ export const CONCEPTS: Concept[] = [
     minutes: 45,
     keywords: ["stability", "static margin", "neutral point", "pitch", "trim", "aircraft dynamics"],
   },
+  ...PROGRAMMING_CONCEPTS,
 ];
 
 // ---------------------------------------------------------------------------

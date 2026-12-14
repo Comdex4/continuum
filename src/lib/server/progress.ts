@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, inArray, lte } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, like, lte } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
 import { CONCEPT_BY_ID } from "@/content/graph";
 import { TEMPLATE_BY_ID, templatesFor } from "@/content/lessons";
@@ -10,6 +10,8 @@ import type { ProgressMap } from "@/lib/learning/curriculum";
 import { instantiate } from "@/lib/practice/generate";
 import { verify, type LearnerResponse, type VerifyResult } from "@/lib/practice/verify";
 import { getSettings } from "./user";
+import { EXERCISE_BY_ID, exercisesFor } from "@/content/code";
+import { sameOutput } from "@/lib/code/compare";
 
 /**
  * Progress services: the only code that writes learning evidence. Every
@@ -103,7 +105,7 @@ export async function recompute(userId: string, conceptId: string, patch: Partia
     card: row.card,
     lessonStarted: !!row.lessonStartedAt,
     lessonCompleted: !!row.lessonCompletedAt,
-    hasTransfer: templatesFor(conceptId).some((t) => t.kind === "transfer"),
+    hasTransfer: templatesFor(conceptId).some((t) => t.kind === "transfer") || exercisesFor(conceptId).some((x) => x.kind === "transfer"),
     testedOut: row.testedOut,
     retention: settings.desiredRetention,
   });
@@ -189,29 +191,92 @@ export async function submitAttempt(userId: string, input: SubmitInput): Promise
     await db.insert(schema.activity).values({ userId, kind: input.context, conceptId: template.conceptId, durationMs: Math.min(input.timeMs, 15 * 60_000) });
   }
 
-  // Spaced repetition: a review attempt (or practice on a due concept) is an
-  // FSRS review graded from performance, not from self-report.
-  let card = row.card;
-  const now = new Date();
-  const isDue = card && new Date(card.due) <= now;
-  if (input.context === "review" || ((input.context === "practice" || input.context === "exam") && isDue)) {
-    const grade = gradeFromPerformance({
-      correct: result.correct,
-      hintsUsed,
-      timeMs: input.timeMs,
-      expectedMs: template.difficulty * 45_000,
-      confidence: input.confidence,
-    });
-    card = await scheduleCard(userId, row, grade);
-  } else if (!card && result.correct && hintsUsed === 0 && (input.context === "practice" || input.context === "lesson-independent")) {
-    // First independent success: start the forgetting clock.
-    card = await scheduleCard(userId, row, 3);
-  }
+  const card = await maybeSchedule(userId, row, { context: input.context, correct: result.correct, hintsUsed, timeMs: input.timeMs, expectedMs: template.difficulty * 45_000, confidence: input.confidence });
   const progress = await recompute(userId, template.conceptId, { card });
   return { result, solution: instance.solution, progress, previousState };
 }
 
 /** Non-problem evidence: recall prompts, teach-back, inline lesson checks. */
+/**
+ * Spaced repetition: a review attempt (or practice on a due concept) is an
+ * FSRS review graded from performance, not from self-report. A first
+ * unaided success in practice starts the forgetting clock.
+ */
+async function maybeSchedule(
+  userId: string,
+  row: Row,
+  a: { context: AttemptContext; correct: boolean; hintsUsed: number; timeMs?: number; expectedMs: number; confidence?: number | null },
+): Promise<StoredCard | null> {
+  let card = row.card;
+  const isDue = card && new Date(card.due) <= new Date();
+  if (a.context === "review" || ((a.context === "practice" || a.context === "exam") && isDue)) {
+    const grade = gradeFromPerformance({ correct: a.correct, hintsUsed: a.hintsUsed, timeMs: a.timeMs, expectedMs: a.expectedMs, confidence: a.confidence });
+    card = await scheduleCard(userId, row, grade);
+  } else if (!card && a.correct && a.hintsUsed === 0 && (a.context === "practice" || a.context === "lesson-independent")) {
+    card = await scheduleCard(userId, row, 3);
+  }
+  return card;
+}
+
+export interface CodeAttemptInput {
+  exerciseId: string;
+  context: AttemptContext;
+  language: string;
+  /** The learner's code (or, for predict exercises, their predicted output). */
+  code: string;
+  correct: boolean;
+  /** Fraction of tests passed. */
+  score: number;
+  errorType?: string | null;
+  hintsUsed?: number;
+  timeMs?: number;
+  confidence?: number;
+}
+
+const CODE_CONTEXTS: AttemptContext[] = ["lesson-check", "lesson-guided", "lesson-independent", "lesson-mastery", "practice", "review"];
+
+/**
+ * Record an attempt at a code exercise. Code runs (and is judged) in the
+ * learner's own browser sandbox, so for programs the verdict comes from the
+ * client: Continuum is single-user and self-hosted, and running submitted code
+ * on the server would need a second sandbox. Predictions are re-checked here.
+ */
+export async function recordCodeAttempt(userId: string, input: CodeAttemptInput) {
+  const ex = EXERCISE_BY_ID[input.exerciseId];
+  if (!ex) throw new Error(`Unknown exercise: ${input.exerciseId}`);
+  if (!CODE_CONTEXTS.includes(input.context)) throw new Error("Unsupported context");
+  let correct = !!input.correct;
+  let score = Math.max(0, Math.min(1, Number(input.score) || 0));
+  if (ex.type === "predict") {
+    correct = sameOutput(String(input.code ?? ""), ex.output);
+    score = correct ? 1 : 0;
+  }
+  const db = await getDb();
+  const row = await ensureRow(userId, ex.conceptId);
+  const previousState = row.state;
+  const hintsUsed = Math.max(0, Math.floor(input.hintsUsed ?? 0));
+  const timeMs = input.timeMs ? Math.max(0, Math.floor(input.timeMs)) : undefined;
+  await db.insert(schema.attempts).values({
+    userId,
+    conceptId: ex.conceptId,
+    templateId: `code:${ex.id}`,
+    context: input.context,
+    kind: ex.kind ?? "standard",
+    difficulty: ex.difficulty,
+    correct,
+    score,
+    errorType: correct ? null : (input.errorType ?? null),
+    response: { language: input.language, code: String(input.code ?? "").slice(0, 20_000) },
+    hintsUsed,
+    timeMs: timeMs ?? null,
+    confidence: input.confidence ?? null,
+  });
+  if (timeMs) await db.insert(schema.activity).values({ userId, kind: input.context, conceptId: ex.conceptId, durationMs: Math.min(timeMs, 15 * 60_000) });
+  const card = await maybeSchedule(userId, row, { context: input.context, correct, hintsUsed, timeMs, expectedMs: ex.difficulty * 4 * 60_000, confidence: input.confidence });
+  const progress = await recompute(userId, ex.conceptId, { card });
+  return { correct, progress, previousState };
+}
+
 export async function recordEvidence(
   userId: string,
   conceptId: string,
@@ -390,4 +455,22 @@ export async function reviewConceptDirect(userId: string, conceptId: string, inp
   });
   const card = await scheduleCard(userId, row, input.rating);
   return recompute(userId, conceptId, { card });
+}
+
+/** Per code exercise: attempted, solved, and solved in a review or practice without hints. */
+export async function codeExerciseStatus(userId: string): Promise<Record<string, { attempts: number; solved: boolean; lastAt: string }>> {
+  const db = await getDb();
+  const rows = await db
+    .select({ templateId: schema.attempts.templateId, correct: schema.attempts.correct, createdAt: schema.attempts.createdAt })
+    .from(schema.attempts)
+    .where(and(eq(schema.attempts.userId, userId), like(schema.attempts.templateId, "code:%")));
+  const out: Record<string, { attempts: number; solved: boolean; lastAt: string }> = {};
+  for (const r of rows) {
+    const id = r.templateId!.slice(5);
+    const o = (out[id] ??= { attempts: 0, solved: false, lastAt: r.createdAt.toISOString() });
+    o.attempts++;
+    o.solved ||= r.correct;
+    if (r.createdAt.toISOString() > o.lastAt) o.lastAt = r.createdAt.toISOString();
+  }
+  return out;
 }
