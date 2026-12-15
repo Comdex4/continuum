@@ -47,6 +47,8 @@ const UNIT_ALIASES: [RegExp, string][] = [
   [/\bm2\b/g, "m^2"],
   [/\bm3\b/g, "m^3"],
   [/\bkg\/m3\b/g, "kg/m^3"],
+  // "25 1/s" would otherwise read as two juxtaposed numbers.
+  [/(\d|\))\s+1\s*\/\s*(?=[a-zA-Z])/g, "$1 / "],
   [/\bdeg\b/g, "deg"],
   [/°/g, " deg"],
 ];

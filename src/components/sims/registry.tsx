@@ -20,6 +20,7 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   matrix: dynamic(() => import("./MatrixSim"), { ssr: false, loading }),
   "slope-field": dynamic(() => import("./SlopeFieldSim"), { ssr: false, loading }),
   pde1d: dynamic(() => import("./PdeSim"), { ssr: false, loading }),
+  "vector-field": dynamic(() => import("./VectorFieldSim"), { ssr: false, loading }),
   slice: dynamic(() => import("./SliceSim"), { ssr: false, loading }),
   oscillator: dynamic(() => import("./OscillatorSim"), { ssr: false, loading }),
   molecules: dynamic(() => import("./MoleculesSim"), { ssr: false, loading }),

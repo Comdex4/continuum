@@ -18,6 +18,9 @@ describe("numeric verification", () => {
     // "min" is also a mathjs function; as a unit it must not be read as a call.
     expect(parseQuantity("8.5 min", "minute").value).toBeCloseTo(8.5, 6);
     expect(parseQuantity("2 hr", "minute").value).toBeCloseTo(120, 6);
+    expect(parseQuantity("25 1/s", "s^-1").value).toBeCloseTo(25, 6);
+    expect(parseQuantity("25/s", "s^-1").value).toBeCloseTo(25, 6);
+    expect(parseQuantity("3 Hz", "s^-1").value).toBeCloseTo(3, 6);
     expect(parseQuantity("90 s", "minute").value).toBeCloseTo(1.5, 6);
   });
 

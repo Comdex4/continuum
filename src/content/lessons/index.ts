@@ -34,13 +34,20 @@ import * as ode2 from "./second-order-odes";
 import * as pdeIntro from "./pde-intro";
 import * as diffusion from "./diffusion-equation";
 import * as advection from "./advection-equation";
+import * as divergence from "./divergence";
+import * as curl from "./curl";
+import * as laplacian from "./laplacian";
+import * as divTheorem from "./divergence-theorem";
+import * as velocityField from "./velocity-field";
+import * as materialDerivative from "./material-derivative";
+import * as continuityDiff from "./continuity-differential";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, densityPressure, hydrostatic, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, viscosity, reynolds, lift];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 
