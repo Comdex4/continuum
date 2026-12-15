@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { LANGUAGES, type ClassExercise, type CodeLanguage, type FunctionExercise, type ProgramExercise } from "@/content/code/types";
+import { FILE_EXT, LANGUAGES, type ClassExercise, type CodeLanguage, type FunctionExercise, type ProgramExercise } from "@/content/code/types";
 import { ERROR_LABELS } from "@/content/types";
 import type { AttemptContext } from "@/lib/learning/mastery";
 import { api } from "@/lib/client/api";
@@ -214,7 +214,7 @@ export function ExerciseWorkspace({
             <div className="fade-up">
               <p className="label">Reference solution · {LANGUAGES[lang].name}</p>
               <div className="mt-2 border border-line">
-                <CodeEditor value={solution} language={ex.type === "program" ? "python" : lang} readOnly minLines={2} />
+                <CodeEditor value={solution} language={ex.type === "program" ? "python" : lang} readOnly minLines={2} filename={`reference.${FILE_EXT[ex.type === "program" ? "python" : lang]}`} />
               </div>
               {"complexity" in ex && ex.complexity && (
                 <p className="mt-2 text-xs text-fg-3">
@@ -256,7 +256,7 @@ export function ExerciseWorkspace({
         </div>
       </div>
       <div className="border border-line">
-        <CodeEditor value={code} onChange={setCode} language={ex.type === "program" ? "python" : lang} onRun={() => exec("run")} onSubmit={() => exec("submit")} errorLine={errorLine} minLines={layout === "split" ? 14 : 6} maxHeight={layout === "split" ? 560 : 460} label={`${ex.title} solution`} />
+        <CodeEditor value={code} onChange={setCode} language={ex.type === "program" ? "python" : lang} onRun={() => exec("run")} onSubmit={() => exec("submit")} errorLine={errorLine} minLines={layout === "split" ? 14 : 6} maxHeight={layout === "split" ? 560 : 460} label={`${ex.title} solution`} filename={ex.type === "program" ? "main.py" : `solution.${FILE_EXT[lang]}`} />
       </div>
       {LANGUAGES[lang].note && langs.length > 1 && <p className="mt-1 text-[11px] text-fg-4">{LANGUAGES[lang].note}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">

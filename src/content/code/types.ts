@@ -214,3 +214,6 @@ export interface CodeLesson {
   objective: string;
   stages: CodeStage[];
 }
+
+/** File extension used for editor tab names. */
+export const FILE_EXT: Record<CodeLanguage, string> = { python: "py", javascript: "js", typescript: "ts" };

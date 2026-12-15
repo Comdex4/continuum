@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LANGUAGES, type CodeLanguage } from "@/content/code/types";
+import { FILE_EXT, LANGUAGES, type CodeLanguage } from "@/content/code/types";
 import type { CodeError, TraceResult } from "@/lib/code/engine";
 import { browserRunner, warmUp } from "@/lib/code/client";
 import { loadDraft, saveDraft, usePreferredLanguage } from "@/lib/code/prefs";
@@ -106,7 +106,7 @@ export function Playground() {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <div className="border border-line">
-              <CodeEditor value={code} onChange={setCode} language={lang} onRun={run} errorLine={out?.error?.line ?? null} minLines={18} maxHeight={640} label="Playground code" />
+              <CodeEditor value={code} onChange={setCode} language={lang} onRun={run} errorLine={out?.error?.line ?? null} minLines={18} maxHeight={640} label="Playground code" filename={`main.${FILE_EXT[lang]}`} />
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button className="btn btn-primary" onClick={run} disabled={running} data-testid="playground-run">

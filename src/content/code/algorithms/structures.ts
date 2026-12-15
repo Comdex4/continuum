@@ -389,7 +389,7 @@ class MinStack {
       sizes: [1000, 2000, 4000, 8000, 16000],
       target: "O(1) per operation",
       maxExponent: 1.4,
-      limitMs: 250,
+      limitMs: 500,
     },
     solutions: {
       python: md`

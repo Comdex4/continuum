@@ -101,6 +101,15 @@ Use it from a lesson's `visualize` stage with `simId` and optional starting `par
 
 Concepts without an authored lesson can get one generated on demand (`/api/ai/lesson/:id`) when a provider is configured. Generated lessons are stored, labelled as AI-generated, use self-check questions rather than verified templates, and never replace authored content. Authoring a lesson for a concept supersedes its generated one.
 
+## 6. Coding lessons and exercises
+
+Coding content lives in `src/content/code/`: courses and concept ids in `graph.ts`, Python modules in `python/`, the algorithms course in `algorithms/`, and each module is registered in `index.ts`. Types are in `types.ts`.
+
+1. **Lessons** are short steps of prose with runnable examples. Write prose with the `md` tag from `md.ts` (´ stands for a backtick). Fenced ```python blocks run and must succeed; use ```text for output or pseudo-code.
+2. **Exercises** are one of `function`, `class`, `program`, `predict` or `parsons`. Give a starter that fails, a reference solution, hints and tests. Function and class exercises can list `languages` and per-language starters and solutions; ops are camelCased for JavaScript automatically.
+3. **Efficiency checks.** Add `perf` (an input generator, sizes, target complexity, a time limit) when a naive answer should fail. `linearPerf()` in `algorithms/shared.ts` covers the O(n) case.
+4. **Tests enforce all of this.** `tests/unit/code-content.test.ts` runs every reference solution in every language, checks that every starter fails, that a naive solution passes the tests but fails `perf`, that predict outputs match a real run, and that every lesson example runs. Run it with `npx vitest run tests/unit/code-content.test.ts`.
+
 ## Checklist before opening a PR
 
 `npm run typecheck`, `npm test`, open the lesson at `/learn/<id>`, work through every stage, answer one problem correctly and one with each misconception, and look at the concept in the universe.

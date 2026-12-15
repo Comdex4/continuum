@@ -137,4 +137,4 @@ Responses stream to the browser as NDJSON (`{"type":"text"}`, `{"type":"done"}`,
 
 ## Security
 
-API keys are encrypted with AES-256-GCM using `CONTINUUM_SECRET` (or a generated local secret) and are never returned to the browser; the UI sees only the last four characters. Answers are verified server-side. Uploaded documents are parsed as text only. User-written code execution (the planned Pyodide workspace) will run in a browser Web Worker sandbox with time limits, never on the server.
+API keys are encrypted with AES-256-GCM using `CONTINUUM_SECRET` (or a generated local secret) and are never returned to the browser; the UI sees only the last four characters. Answers are verified server-side. Uploaded documents are parsed as text only. User-written code runs only in the browser, in a dedicated Web Worker per language (Pyodide for Python; plain JavaScript, and TypeScript after sucrase strips types). Workers have network APIs removed, run under a wall-clock limit and are terminated and recreated when it is exceeded. Tests, the timing (complexity) check and grading also run client-side; see `src/lib/code/`.

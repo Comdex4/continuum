@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { api, ApiError, formatCost } from "@/lib/client/api";
-import { DEFAULT_ROUTES, PRICING, PROVIDERS, TASK_LABELS, estimateCost, type AiTask, type ProviderId } from "@/lib/ai/providers";
+import { DEFAULT_ROUTES, PRICING, PROVIDERS, TASK_LABELS, TYPICAL_ACTIONS, estimateCost, type AiTask, type ProviderId } from "@/lib/ai/providers";
+import { PlanComparison } from "./PlanComparison";
 import type { UserSettings } from "@/lib/db/schema";
 import { PageHeader } from "@/components/ui";
 import { useApp } from "@/components/shell/AppProvider";
@@ -25,14 +26,7 @@ interface Usage {
   recent: { id: number; createdAt: string; provider: string; model: string; task: string; inputTokens: number; outputTokens: number; costUsd: number; fromCache: boolean }[];
 }
 
-/** Typical token sizes per action, used for the cost table (estimates, not quotes). */
-const TYPICAL: { task: AiTask; label: string; input: number; output: number }[] = [
-  { task: "explain", label: "Explain a selection", input: 1500, output: 500 },
-  { task: "tutor", label: "One tutor turn", input: 3500, output: 700 },
-  { task: "grade", label: "Grade a written explanation", input: 1200, output: 250 },
-  { task: "plan", label: "Interpret a goal", input: 2500, output: 400 },
-  { task: "generate", label: "Generate a full lesson", input: 3000, output: 7000 },
-];
+const TYPICAL = TYPICAL_ACTIONS;
 
 const SECTIONS = [
   { id: "ai", label: "AI models" },
@@ -212,6 +206,7 @@ export function SettingsView({ initialSettings, initialProviders, secretConfigur
                 </details>
               </div>
             )}
+            <PlanComparison />
           </section>
 
           {/* ---------------- Routing ---------------- */}

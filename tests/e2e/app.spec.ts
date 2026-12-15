@@ -164,3 +164,49 @@ test.describe("API", () => {
     expect(lines.at(-1).message).toMatch(/No AI provider/);
   });
 });
+
+test.describe("coding", () => {
+  test("the editor offers completions, themes and a status bar", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/code/problems/algo-max-profit");
+    const win = page.getByTestId("code-window");
+    await expect(win).toBeVisible();
+    await expect(page.getByTestId("status-bar")).toContainText("Python");
+
+    await win.locator(".cm-content").click();
+    await page.keyboard.press("Control+End");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("heapq.hea", { delay: 20 });
+    await expect(page.locator(".cm-tooltip-autocomplete")).toContainText("heappush");
+    await page.keyboard.press("Escape");
+
+    await page.getByTestId("editor-settings").click();
+    await page.getByTestId("theme-dark-plus").click();
+    await expect(page.getByTestId("code-editor")).toHaveAttribute("data-theme", "dark-plus");
+
+    // The choice is shared by every editor and survives navigation.
+    await page.goto("/code/playground");
+    await expect(page.getByTestId("code-editor").first()).toHaveAttribute("data-theme", "dark-plus");
+    expect(errors).toEqual([]);
+  });
+
+  test("a correct Python solution passes every test, including the timing check", async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.goto("/code/problems/algo-max-profit");
+    const content = page.getByTestId("code-window").locator(".cm-content");
+    await content.click();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.insertText(
+      ["def max_profit(prices: list[int]) -> int:", "    best, low = 0, float('inf')", "    for p in prices:", "        low = min(low, p)", "        best = max(best, p - low)", "    return best", ""].join("\n"),
+    );
+    await page.getByTestId("submit").click();
+    await expect(page.getByTestId("verdict")).toHaveAttribute("data-pass", "true", { timeout: 150_000 });
+  });
+
+  test("settings shows what a subscription's worth of API usage buys", async ({ page }) => {
+    await page.goto("/settings");
+    const plans = page.getByTestId("plan-comparison");
+    await expect(plans).toContainText("Claude Pro");
+    await expect(plans.getByTestId("sessions-claude-sonnet-5-5")).toHaveText(/\d/);
+  });
+});

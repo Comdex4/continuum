@@ -84,6 +84,7 @@ It ships with a demonstration course that runs from algebra and calculus through
 | **Practice exams** | Timed exams drawn from verified templates across chosen concepts, with results, error analysis, worked solutions and remediation links. |
 | **AI tutor** | Nine modes (Socratic, explain, deep dive, intuition, practice, exam coach, research, check my understanding, teach-back). Streams; sees the current lesson, your mastery and recent errors; cites document pages. |
 | **Dashboard** | Today's plan (reviews, next path lessons, targeted practice) sized to your time budget; what you're likely to forget; where you're struggling and why; what you've learned; goal progress; a 14-day review forecast. |
+| **Coding** | A Python track from first program to LeetCode-style problems: 37 hands-on lessons where you predict, run and fix code, 237 exercises (functions, classes, whole programs, predict-the-output, Parsons puzzles) and a 74-problem set. Algorithm problems accept Python, JavaScript or TypeScript and are timed on growing inputs, so an O(n²) answer to an O(n) problem fails with a measured growth rate. A VS Code-style editor with autocomplete, snippets, find and replace, multiple cursors, seven themes and a playground. Code runs in a sandboxed Web Worker in your browser. |
 | **AI providers** | Anthropic Claude (default, `claude-opus-5-5`), OpenAI, Google Gemini, OpenRouter and local Ollama. Bring your own key, per-task model routing, usage and cost tracking, monthly budget, response caching, streaming. |
 
 ## Quick start

@@ -60,6 +60,19 @@ Typical actions on the default model (estimates; actual usage depends on context
 
 A study session with ten tutor turns and a few explanations typically costs well under a dollar on Opus 5.5. Generated lessons are cached, so each concept's lesson is paid for once.
 
+### What a subscription's worth of API usage buys
+
+Claude Pro, ChatGPT Plus and Google AI Pro each cost about $20 a month in the US (December 2026: Claude Pro $20, or $17 a month billed yearly; ChatGPT Plus $20; Google AI Pro $19.99). None of them includes API access, so none can power Continuum. For comparison, here is roughly what the same $20 a month buys as API usage, at list prices and without prompt caching. A "study session" here means 10 tutor turns, 5 explanations and 2 graded answers.
+
+| $20 a month buys about | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|---|
+| Study sessions (≈ $0.38 / $0.19 / $0.01 each) | 52 | 105 | 2,100 |
+| Tutor turns | 714 | 1,428 | 29,000 |
+| Explanations of a selection | 1,250 | 2,500 | 50,000 |
+| Full generated lessons | 131 | 263 | 5,260 |
+
+Each row assumes the whole budget goes to that one action. Settings → Costs & budget shows the same table live: pick a plan or enter any amount, and add another vendor's model by entering its per-million-token prices. OpenAI and Gemini prices are not built in because they change often; check the vendor's pricing page. Everything that is not AI (lessons, coding exercises, practice, review, exams) costs nothing.
+
 ### Controlling spend
 
 1. **Monthly limit** (Settings → Costs & budget). When the month's estimated spend reaches it, AI requests are refused with a clear message until you raise it.

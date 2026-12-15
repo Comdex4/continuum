@@ -117,3 +117,38 @@ export function estimateCost(model: string, input: number, output: number, cache
   const uncached = Math.max(0, input - cachedInput);
   return (uncached * p.input + cachedInput * (p.cacheRead ?? p.input) + output * p.output) / 1e6;
 }
+
+/**
+ * Entry-level paid consumer plans, for comparison only. None of them includes
+ * API access usable by Continuum; the comparison shows what the same monthly
+ * amount buys when spent on API calls instead. US list prices, checked
+ * December 2026; they change, so the UI says when they were checked.
+ */
+export const CONSUMER_PLANS: { id: string; name: string; vendor: string; monthlyUsd: number; note: string }[] = [
+  { id: "claude-pro", name: "Claude Pro", vendor: "Anthropic", monthlyUsd: 20, note: "$17/month if paid yearly. Covers claude.ai, the desktop and mobile apps and Claude Code; not API keys." },
+  { id: "chatgpt-plus", name: "ChatGPT Plus", vendor: "OpenAI", monthlyUsd: 20, note: "Covers the ChatGPT apps; API use is billed separately on the OpenAI Platform." },
+  { id: "google-ai-pro", name: "Google AI Pro", vendor: "Google", monthlyUsd: 19.99, note: "Covers the Gemini app and Google One extras; Gemini API use is billed through AI Studio or Google Cloud." },
+];
+
+export const PLAN_PRICES_CHECKED = "December 2026";
+
+/** Typical token sizes per action (estimates, not quotes). Shared by the cost table and the plan comparison. */
+export const TYPICAL_ACTIONS: { task: AiTask; label: string; plural: string; input: number; output: number }[] = [
+  { task: "explain", label: "Explain a selection", plural: "Explanations of a selection", input: 1500, output: 500 },
+  { task: "tutor", label: "One tutor turn", plural: "Tutor turns", input: 3500, output: 700 },
+  { task: "grade", label: "Grade a written explanation", plural: "Graded written answers", input: 1200, output: 250 },
+  { task: "plan", label: "Interpret a goal", plural: "Goals turned into paths", input: 2500, output: 400 },
+  { task: "generate", label: "Generate a full lesson", plural: "Full generated lessons", input: 3000, output: 7000 },
+];
+
+/** A typical AI-assisted study session: 10 tutor turns, 5 explanations, 2 graded answers. */
+export const STUDY_SESSION: Partial<Record<AiTask, number>> = { tutor: 10, explain: 5, grade: 2 };
+
+/** Cost of one action at a given price (USD per million tokens), without prompt caching. */
+export function actionCost(price: { input: number; output: number }, input: number, output: number): number {
+  return (input * price.input + output * price.output) / 1e6;
+}
+
+export function sessionCost(price: { input: number; output: number }): number {
+  return TYPICAL_ACTIONS.reduce((s, a) => s + (STUDY_SESSION[a.task] ?? 0) * actionCost(price, a.input, a.output), 0);
+}

@@ -50,3 +50,64 @@ export function saveDraft(id: string, lang: CodeLanguage, code: string | null) {
     else window.localStorage.setItem(draftKey(id, lang), code);
   } catch {}
 }
+
+// ---------------------------------------------------------------------------
+// Editor preferences: theme, font size, autocomplete, word wrap.
+// ---------------------------------------------------------------------------
+
+export interface EditorPrefs {
+  theme: string;
+  fontSize: number;
+  autocomplete: boolean;
+  wordWrap: boolean;
+}
+
+export const DEFAULT_EDITOR_PREFS: EditorPrefs = { theme: "continuum", fontSize: 13.5, autocomplete: true, wordWrap: false };
+const EDITOR_KEY = "continuum.code.editor";
+const editorListeners = new Set<() => void>();
+let cachedRaw: string | null | undefined;
+let cachedPrefs: EditorPrefs = DEFAULT_EDITOR_PREFS;
+
+export function getEditorPrefs(): EditorPrefs {
+  if (typeof window === "undefined") return DEFAULT_EDITOR_PREFS;
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(EDITOR_KEY);
+  } catch {}
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    try {
+      cachedPrefs = { ...DEFAULT_EDITOR_PREFS, ...(raw ? (JSON.parse(raw) as Partial<EditorPrefs>) : {}) };
+    } catch {
+      cachedPrefs = DEFAULT_EDITOR_PREFS;
+    }
+  }
+  return cachedPrefs;
+}
+
+export function setEditorPrefs(patch: Partial<EditorPrefs>) {
+  const next = { ...getEditorPrefs(), ...patch };
+  next.fontSize = Math.min(22, Math.max(11, next.fontSize));
+  try {
+    window.localStorage.setItem(EDITOR_KEY, JSON.stringify(next));
+  } catch {}
+  editorListeners.forEach((fn) => fn());
+}
+
+/** Editor preferences shared by every editor on the page, remembered across visits. */
+export function useEditorPrefs(): [EditorPrefs, (p: Partial<EditorPrefs>) => void] {
+  const prefs = useSyncExternalStore(
+    (cb) => {
+      editorListeners.add(cb);
+      const onStorage = (e: StorageEvent) => e.key === EDITOR_KEY && cb();
+      window.addEventListener("storage", onStorage);
+      return () => {
+        editorListeners.delete(cb);
+        window.removeEventListener("storage", onStorage);
+      };
+    },
+    getEditorPrefs,
+    () => DEFAULT_EDITOR_PREFS,
+  );
+  return [prefs, setEditorPrefs];
+}

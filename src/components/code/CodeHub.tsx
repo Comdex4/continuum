@@ -178,7 +178,7 @@ function ProblemSet({ problems, titleOf }: { problems: HubProblem[]; titleOf: Re
         <span className="label">{problems.length} problems</span>
       </div>
       {problems.length === 0 ? (
-        <p className="mt-6 text-sm text-fg-3">The algorithms course and its problems are being written.</p>
+        <p className="mt-6 text-sm text-fg-3">No problems yet.</p>
       ) : (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -205,6 +205,11 @@ function ProblemSet({ problems, titleOf }: { problems: HubProblem[]; titleOf: Re
                 </button>
               ))}
             </div>
+            {shown.find((p) => p.status !== "solved") && (
+              <Link href={`/code/problems/${shown.find((p) => p.status !== "solved")!.id}`} className="btn ml-auto" data-testid="next-unsolved">
+                Next unsolved →
+              </Link>
+            )}
           </div>
           <table className="mt-5 w-full text-left text-sm" data-testid="problem-table">
             <thead>

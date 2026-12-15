@@ -45,7 +45,7 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 
 1. **No authentication.** Single local user. Do not expose a deployment publicly without an authenticating proxy (see [DEPLOYMENT.md](DEPLOYMENT.md)).
 2. **63 concepts lack authored lessons and templates.** Their practice relies on AI-generated lessons and check questions; AI-generated items are not machine-verified.
-3. **No code execution yet.** The coding workspace and CFD notebooks are planned, not built. When built, user code will run only in a browser Web Worker sandbox (Pyodide) with time and memory limits, never on the server.
+3. **Code runs and is graded in the browser.** Python (Pyodide), JavaScript and TypeScript run in a Web Worker per language with the network blocked and a time limit that terminates the worker; nothing runs on the server. Because grading is client-side, a determined learner can fake a pass on their own machine. Memory is not hard-capped beyond the browser's own limits. CFD notebooks (NumPy, Matplotlib) are not built yet.
 4. **Expression checking is numerical**, by random evaluation. It is robust for algebraic equivalence but does not check form (for example "simplified") and can be fooled by expressions that agree only on the sampled domain.
 5. **PDF extraction is text-only.** Equations in PDFs often extract poorly; scanned PDFs without a text layer are not OCR'd.
 6. **Document search is lexical (BM25)**, not semantic. Synonyms and paraphrases can be missed.
@@ -54,13 +54,16 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 9. **Dark theme only.**
 10. **Mobile layout is functional but not tuned**; the universe and notes workspace are best on a laptop or larger.
 11. **Simulations are 2D and analytical or simple numerical models**, each with stated assumptions; none is a CFD solver.
+12. **TypeScript is not type-checked.** Types are stripped (sucrase) before running, so type errors are not reported.
+13. **Editor suggestions are by name, not by type.** After a dot the editor lists common methods for lists, strings, dicts and so on, plus real members of imported standard modules; it is not a language server.
+14. **Coding lessons are written in Python.** Exercises in the algorithms course and the problem set accept Python, JavaScript or TypeScript; the Python foundations lessons are Python only.
 
 ## Roadmap
 
 ### Next (Phase 3)
 
 1. Authored lessons for the next section: dimensional analysis, boundary layers, Navier–Stokes derivation, drag.
-2. Coding workspace: Pyodide in a sandboxed Web Worker with NumPy and Matplotlib, CFD exercises (1D diffusion, lid-driven cavity) with test-based checking.
+2. Scientific coding: NumPy and Matplotlib in the Pyodide worker, CFD exercises (1D diffusion, lid-driven cavity) with test-based checking.
 3. AI-generated problems with a machine-checkable answer spec, verified before they are shown.
 4. Semantic search over documents with embeddings, alongside BM25.
 5. Light theme; mobile refinement.
