@@ -50,10 +50,12 @@ export const COURSES: Course[] = [
   { id: "multivariable-calculus", subject: "mathematics", order: 6, name: "Multivariable Calculus", description: "Calculus of functions of several variables." },
   { id: "linear-algebra", subject: "mathematics", order: 7, name: "Linear Algebra", description: "Matrices, linear systems and eigenvalues." },
   { id: "probability-statistics", subject: "mathematics", order: 7.5, name: "Probability & Statistics", description: "Chance, distributions, uncertainty and fitting models to data." },
+  { id: "complex-fourier", subject: "mathematics", order: 7.8, name: "Complex Numbers & Fourier Analysis", description: "Rotations as multiplication, e^(iθ), and building signals from sines and cosines." },
   { id: "odes", subject: "mathematics", order: 8, name: "Ordinary Differential Equations", description: "Equations for how a quantity changes in time." },
   { id: "pdes", subject: "mathematics", order: 9, name: "Partial Differential Equations", description: "Equations for fields changing in space and time." },
   { id: "vector-calculus", subject: "mathematics", order: 10, name: "Vector Calculus", description: "Divergence, curl and the integral theorems." },
   { id: "classical-mechanics", subject: "physics", order: 11, name: "Classical Mechanics", description: "Motion, force, momentum and energy." },
+  { id: "oscillations-waves", subject: "physics", order: 11.5, name: "Oscillations & Waves", description: "Resonance, vibration and waves on strings and in air." },
   { id: "thermodynamics", subject: "physics", order: 12, name: "Thermodynamics", description: "Heat, work, temperature and gases." },
   { id: "fluid-properties", subject: "fluids", order: 13, name: "Fluid Properties", description: "What a fluid is, and how we describe one." },
   { id: "fluid-statics", subject: "fluids", order: 14, name: "Fluid Statics", description: "Pressure and forces in fluids at rest." },
@@ -470,6 +472,38 @@ export const CONCEPTS: Concept[] = [
     keywords: ["least squares", "regression", "linear regression", "curve fitting", "line of best fit", "data fitting", "residual", "r squared", "power law", "data analysis"],
   },
 
+  // ── 7¾. Complex numbers & Fourier analysis ───────────────────────────────
+  {
+    id: "complex-numbers",
+    title: "Complex Numbers",
+    course: "complex-fourier",
+    level: 2,
+    summary: "Numbers with a real and an imaginary part: arithmetic, the complex plane, modulus and argument, and multiplication as rotation.",
+    prereqs: ["trigonometry", "algebraic-manipulation"],
+    minutes: 40,
+    keywords: ["complex number", "imaginary", "argand", "complex plane", "modulus", "argument", "polar form", "conjugate"],
+  },
+  {
+    id: "complex-exponential",
+    title: "Euler's Formula & Phasors",
+    course: "complex-fourier",
+    level: 3,
+    summary: "e^(iθ) = cos θ + i sin θ: oscillations as rotating complex numbers, and why it turns calculus on sinusoids into algebra.",
+    prereqs: ["complex-numbers", "exponents-logarithms", "linear-approximation"],
+    minutes: 40,
+    keywords: ["euler's formula", "complex exponential", "phasor", "de moivre", "frequency domain", "ac circuit", "impedance"],
+  },
+  {
+    id: "fourier-series",
+    title: "Fourier Series",
+    course: "complex-fourier",
+    level: 3,
+    summary: "Any periodic signal as a sum of sines and cosines: coefficients by integration, spectra, convergence and the Gibbs phenomenon.",
+    prereqs: ["complex-exponential", "integration-techniques"],
+    minutes: 45,
+    keywords: ["fourier series", "fourier", "harmonics", "spectrum", "spectral", "gibbs", "signal processing", "fourier transform", "fft", "frequency analysis"],
+  },
+
   // ── 8. ODEs ──────────────────────────────────────────────────────────────
   {
     id: "first-order-odes",
@@ -487,9 +521,9 @@ export const CONCEPTS: Concept[] = [
     course: "odes",
     level: 3,
     summary: "Oscillators and damping: solutions built from exponentials, sines and cosines.",
-    prereqs: ["first-order-odes", "trigonometry"],
+    prereqs: ["first-order-odes", "trigonometry", "complex-numbers"],
     minutes: 45,
-    keywords: ["oscillation", "damping", "harmonic", "spring", "second order"],
+    keywords: ["oscillation", "damping", "harmonic", "spring", "second order", "simple harmonic motion"],
   },
 
   // ── 9. PDEs ──────────────────────────────────────────────────────────────
@@ -636,6 +670,28 @@ export const CONCEPTS: Concept[] = [
     prereqs: ["work-energy", "momentum"],
     minutes: 40,
     keywords: ["orbit", "gravity", "kepler", "satellite", "escape velocity"],
+  },
+
+  // ── 11½. Oscillations & waves ────────────────────────────────────────────
+  {
+    id: "forced-oscillations",
+    title: "Forced Oscillations & Resonance",
+    course: "oscillations-waves",
+    level: 3,
+    summary: "A driven, damped oscillator: steady-state amplitude and phase, the resonance peak, quality factor and vibration isolation.",
+    prereqs: ["second-order-odes", "complex-exponential", "newtons-laws"],
+    minutes: 45,
+    keywords: ["resonance", "forced oscillation", "driven oscillator", "frequency response", "vibration", "natural frequency", "quality factor", "vibration isolation", "flutter"],
+  },
+  {
+    id: "wave-equation",
+    title: "The Wave Equation",
+    course: "oscillations-waves",
+    level: 4,
+    summary: "u_tt = c²u_xx: travelling waves, standing waves and normal modes on a string, wave speed, and sound in air.",
+    prereqs: ["pde-intro", "second-order-odes", "fourier-series"],
+    minutes: 50,
+    keywords: ["wave equation", "waves", "standing wave", "wave speed", "vibrating string", "sound", "acoustics", "d'alembert", "normal modes", "travelling wave"],
   },
 
   // ── 12. Thermodynamics ───────────────────────────────────────────────────

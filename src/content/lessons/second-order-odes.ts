@@ -209,7 +209,8 @@ Underdamped: $x = Xe^{-\zeta\omega_nt}\cos(\omega_dt - \phi)$, with $A$, $B$ (or
       title: "Where this goes",
       body: md`- Coupled oscillators have several natural frequencies: the [[eigenvalues]] of the stiffness matrix.
 - The [[aircraft-stability|short-period and phugoid modes]] of an aircraft are damped oscillators.
-- The [[advection-equation|wave equation]] is the PDE cousin: every point of a string is an oscillator coupled to its neighbours.`,
+- Driving an oscillator at its natural frequency gives [[forced-oscillations|resonance]].
+- The [[wave-equation|wave equation]] is the PDE cousin: every point of a string is an oscillator coupled to its neighbours.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["so-period", "so-damping-ratio", "so-suspension"], count: 3, pass: 2 / 3 },
   ],

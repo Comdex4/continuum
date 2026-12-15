@@ -76,13 +76,18 @@ import * as randomVars from "./random-variables";
 import * as normalDist from "./normal-distribution";
 import * as uncertainty from "./measurement-uncertainty";
 import * as leastSquares from "./least-squares";
+import * as complexNums from "./complex-numbers";
+import * as complexExp from "./complex-exponential";
+import * as fourier from "./fourier-series";
+import * as forced from "./forced-oscillations";
+import * as waves from "./wave-equation";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, pyNumerics, finiteDiff, numOdes, stability, finiteVolume, pvCoupling, cfdWorkflow, lift, liftDrag, compressible, shocks, stabilityAero, probability, randomVars, normalDist, uncertainty, leastSquares];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, pyNumerics, finiteDiff, numOdes, stability, finiteVolume, pvCoupling, cfdWorkflow, lift, liftDrag, compressible, shocks, stabilityAero, probability, randomVars, normalDist, uncertainty, leastSquares, complexNums, complexExp, fourier, forced, waves];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 
