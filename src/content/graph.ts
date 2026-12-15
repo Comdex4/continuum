@@ -671,7 +671,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Torque, moment of inertia and angular momentum: Newton's second law for spinning bodies, rolling, and rotational kinetic energy.",
     prereqs: ["newtons-laws", "cross-product", "work-energy", "multiple-integrals"],
     minutes: 45,
-    keywords: ["torque", "moment of inertia", "angular momentum", "rotation", "angular velocity", "rolling", "flywheel", "gyroscope", "rigid body", "spin"],
+    keywords: ["torque", "moment of inertia", "angular momentum", "rotation", "angular velocity", "rolling", "flywheel", "gyroscope", "rigid body", "spin", "reaction wheel", "attitude control", "turbomachinery"],
   },
   {
     id: "orbital-mechanics",
@@ -757,7 +757,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Fourier's law q = −k∇T, steady conduction through walls and pipes, and adding thermal resistances in series and parallel.",
     prereqs: ["temperature-heat", "gradient", "first-order-odes"],
     minutes: 40,
-    keywords: ["conduction", "fourier's law", "thermal conductivity", "thermal resistance", "insulation", "heat flux", "composite wall", "heat transfer"],
+    keywords: ["conduction", "fourier's law", "thermal conductivity", "thermal resistance", "insulation", "heat flux", "composite wall", "heat transfer", "thermal protection", "heat shield", "thermal management"],
   },
   {
     id: "convective-heat-transfer",
@@ -767,7 +767,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Newton's law of cooling, the heat transfer coefficient, Nusselt-number correlations, and lumped-capacitance cooling with the Biot number.",
     prereqs: ["heat-conduction", "reynolds-number", "boundary-layer"],
     minutes: 50,
-    keywords: ["convection", "heat transfer coefficient", "newton's law of cooling", "nusselt number", "prandtl number", "biot number", "lumped capacitance", "cooling", "dittus-boelter", "thermal boundary layer", "heat exchanger"],
+    keywords: ["convection", "heat transfer coefficient", "newton's law of cooling", "nusselt number", "prandtl number", "biot number", "lumped capacitance", "cooling", "dittus-boelter", "thermal boundary layer", "heat exchanger", "heat sink", "liquid cooling", "electronics cooling", "thermal management"],
   },
   {
     id: "thermal-radiation",
@@ -777,7 +777,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Every surface glows: the Stefan–Boltzmann law, emissivity, Wien's peak, and radiative balance of spacecraft, planets and hot re-entry surfaces.",
     prereqs: ["heat-conduction", "exponents-logarithms"],
     minutes: 35,
-    keywords: ["radiation", "thermal radiation", "stefan-boltzmann", "blackbody", "emissivity", "wien's law", "radiator", "spacecraft thermal", "radiative equilibrium", "re-entry heating"],
+    keywords: ["radiation", "thermal radiation", "stefan-boltzmann", "blackbody", "emissivity", "wien's law", "radiator", "spacecraft thermal", "radiative equilibrium", "re-entry heating", "thermal protection", "heat shield"],
   },
 
   // ── 12¾. Electricity & magnetism ─────────────────────────────────────────
@@ -819,7 +819,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Charging and discharging a capacitor through a resistor, the time constant RC, and the RC low-pass filter.",
     prereqs: ["dc-circuits", "first-order-odes"],
     minutes: 35,
-    keywords: ["rc circuit", "time constant", "capacitor charging", "low-pass filter", "cutoff frequency", "transient", "filter", "signal conditioning"],
+    keywords: ["rc circuit", "time constant", "capacitor charging", "low-pass filter", "cutoff frequency", "transient", "filter", "signal conditioning", "noise", "signal processing", "data acquisition", "sensor"],
   },
   {
     id: "magnetism-induction",
@@ -1031,7 +1031,7 @@ export const CONCEPTS: Concept[] = [
     summary: "An adverse pressure gradient can stop the boundary layer and detach it, creating wakes, pressure drag and stall.",
     prereqs: ["boundary-layer", "bernoulli"],
     minutes: 35,
-    keywords: ["separation", "drag", "wake", "pressure drag", "stall", "adverse pressure gradient"],
+    keywords: ["separation", "drag", "wake", "pressure drag", "stall", "adverse pressure gradient", "vortex shedding", "strouhal", "bluff body"],
   },
 
   // ── 24. Turbulence ───────────────────────────────────────────────────────
@@ -1159,7 +1159,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Above roughly Mach 0.3 density changes matter; sound speed, isentropic relations and choked nozzles.",
     prereqs: ["energy-equation", "ideal-gas", "bernoulli"],
     minutes: 50,
-    keywords: ["compressible", "mach number", "speed of sound", "isentropic", "nozzle", "supersonic"],
+    keywords: ["compressible", "mach number", "speed of sound", "isentropic", "nozzle", "supersonic", "hypersonic", "rocket nozzle"],
   },
   {
     id: "shock-waves",
@@ -1169,7 +1169,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Near-discontinuous jumps in pressure, density and velocity in supersonic flow; normal and oblique shocks.",
     prereqs: ["compressible-flow", "advection-equation"],
     minutes: 45,
-    keywords: ["shock wave", "normal shock", "oblique shock", "supersonic", "sonic boom"],
+    keywords: ["shock wave", "normal shock", "oblique shock", "supersonic", "sonic boom", "hypersonic", "re-entry", "scramjet"],
   },
   {
     id: "aircraft-stability",

@@ -64,7 +64,8 @@ describe("paths", () => {
 
   it("reports subject terms the catalogue does not cover", () => {
     const a = analyzeGoal("heat transfer in a scramjet combustor");
-    expect(a.uncovered).toContain("scramjet");
+    expect(a.uncovered).toContain("combustor");
+    expect(a.uncovered).not.toContain("scramjet");
     expect(a.uncovered).not.toContain("heat");
     expect(uncoveredTerms("my research project on boundary layers")).toEqual([]);
   });

@@ -24,13 +24,14 @@ const STOP = new Set(
 /** Words common in goal descriptions that say nothing about the subject matter. */
 const GENERIC = new Set(
   (
-    "project projects research thesis dissertation paper papers study studies course class exam final finals test tests homework assignment " +
+    "project projects research researching researcher thesis dissertation paper papers study studies course class exam final finals test tests homework assignment " +
     "undergraduate graduate phd masters master degree school university college semester year week weeks month months day days " +
     "work working job career interview prepare preparing ready comfortable well better good able want wants goal goals plan " +
     "write writing build building create compare comparing comparison analyse analyze analysis model modelling modeling results result " +
     "theory theoretical experiment experimental investigate investigation explore understand understanding apply applying application applications " +
     "first second third new own simple simple real world problem problems question questions topic topics area areas field fields " +
-    "against between within without around under over based approach method methods technique techniques tool tools data value values"
+    "against between within without around under over based approach method methods technique techniques tool tools data value values " +
+    "design designing improve improving optimise optimize optimising optimizing efficient system systems use using learn learning"
   ).split(/\s+/),
 );
 
@@ -137,8 +138,10 @@ function scoreConcepts(goal: string): Scored[] {
       if (kl.length < 3 || STOP.has(kl)) continue;
       if (kl.includes(" ")) {
         if (hasPhrase(text, kl)) add(kl, 4);
-      } else if (goalStems.has(stem(kl)) && !GENERIC.has(kl)) {
-        add(goalStems.get(stem(kl))!, 3);
+      } else {
+        const g = goalStems.get(stem(kl));
+        // Both sides must be specific: "project" must not match "projection".
+        if (g && !GENERIC.has(kl) && !GENERIC.has(g)) add(g, 3);
       }
     }
     for (const t of contentWords(c.title)) {

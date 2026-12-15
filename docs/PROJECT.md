@@ -9,7 +9,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Area | Status | Notes |
 |---|---|---|
 | Learning science basis | Done | [RESEARCH.md](RESEARCH.md) maps each principle to features |
-| Concept graph | Done (demo content) | 92 concepts, 32 courses, 5 subjects, from algebra to CFD and turbulence modelling |
+| Concept graph | Done (demo content) | 92 concepts, 32 courses, 5 subjects, from algebra, statistics and Fourier analysis through mechanics, waves, thermodynamics, heat transfer and electromagnetism to CFD and turbulence modelling |
 | Authored lessons | 92 of 92 | Every concept has a 10-stage lesson, problem templates with misconceptions (476 in all, at least one transfer template per concept) and an instrument. |
 | Problem engine and verification | Done | Seeded templates; numeric with units, expressions, choice; misconception matching; error classification |
 | Mastery model | Done | Six states from evidence; delayed-recall requirement for *mastered*; lapse on failed review |
@@ -62,7 +62,7 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 
 ### Next (Phase 3)
 
-1. Authored lessons for the next section: dimensional analysis, boundary layers, Navier–Stokes derivation, drag.
+1. Content gaps still open: dimensional analysis and similarity (Buckingham Π), potential flow and complex potentials, Laplace transforms and feedback control, numerical linear algebra and optimisation, and modern physics (optics, quantum, relativity). The graph now runs through statistics, complex numbers and Fourier analysis, oscillations and waves, rotational dynamics, the second law, heat transfer, and electricity and magnetism.
 2. Scientific coding: NumPy and Matplotlib in the Pyodide worker, CFD exercises (1D diffusion, lid-driven cavity) with test-based checking.
 3. AI-generated problems with a machine-checkable answer spec, verified before they are shown.
 4. Semantic search over documents with embeddings, alongside BM25.

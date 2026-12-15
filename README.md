@@ -16,7 +16,7 @@
 
 Continuum is a learning environment for difficult technical subjects. It takes someone with secondary-school mathematics, one verified step at a time, toward graduate-level understanding, and keeps a live map of what they know, how it connects, and what they are starting to forget.
 
-It ships with a demonstration course that runs from algebra, calculus and statistics through fluid mechanics, aerodynamics and computational fluid dynamics: 92 concepts in a prerequisite graph, every one with a fully authored ten-stage lesson: 476 parametric problem templates and 60 interactive instruments.
+It ships with a demonstration course that runs from algebra, calculus, statistics and Fourier analysis through mechanics, waves, heat transfer, electromagnetism, fluid mechanics, aerodynamics and computational fluid dynamics: 92 concepts in a prerequisite graph, every one with a fully authored ten-stage lesson: 476 parametric problem templates and 60 interactive instruments.
 
 > **Demonstration content vs. capability.** The concept graph, the nine authored lessons and their problem templates are hand-written demonstration content. Everything else (scheduling, mastery tracking, verification, paths, notes, documents, exams, the universe, the AI layer) is general machinery that works for any content. Concepts without an authored lesson can be taught by an AI-generated lesson when a model is connected; these are labelled as AI-generated in the interface.
 
