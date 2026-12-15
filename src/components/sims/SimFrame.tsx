@@ -145,7 +145,7 @@ export function SimFrame({
   return (
     <div ref={wrap} className="ticks border border-line bg-bg" data-testid="sim">
       <div className="flex items-center gap-3 border-b border-line px-4 py-2">
-        <p className="label flex-1 text-fg-2">{title}</p>
+        <p className="label flex-1 text-fg-2"><Caps text={title} /></p>
         <span className="chip" title={MODEL_NOTE[model]}>
           <span className={clsx("h-1.5 w-1.5 rounded-full", model === "exact" ? "bg-good" : model === "numerical" ? "bg-cool" : "bg-fg-3")} />
           {MODEL_LABEL[model]}
@@ -192,7 +192,7 @@ export function SimFrame({
           <div className="grid grid-cols-2 border-b border-line md:grid-cols-1">
             {readouts.map((r) => (
               <div key={r.label} className="border-b border-line px-4 py-2 last:border-b-0 odd:border-r md:odd:border-r-0">
-                <p className="label">{r.label}</p>
+                <p className="label"><Caps text={r.label} /></p>
                 <p className={clsx("mono mt-0.5 text-sm tabular-nums", r.accent ? "text-accent" : "text-fg")}>{r.value}</p>
               </div>
             ))}
@@ -209,11 +209,37 @@ export function SimFrame({
   );
 }
 
+/**
+ * Labels are styled in small caps (CSS uppercase), which would corrupt
+ * symbols: τ → Τ, ζ → Ζ, ω → Ω, r → R. Plain words stay in the caps style;
+ * symbols, units in parentheses and mixed-case tokens keep their case.
+ */
+const PLAIN_WORD = /^\(?(?:[A-Z]?[a-z]{2,}|[A-Z]{2,}|[A-Z][a-z]+)(?:-[A-Za-z]+)*[):,.;]?$/;
+
+export function Caps({ text }: { text: string }) {
+  const parts = text.split(/(\s+)/);
+  return (
+    <>
+      {parts.map((t, i) => {
+        if (!t || /^\s+$/.test(t)) return t;
+        const unitGroup = /^\(.*\)[:,.]?$/.test(t);
+        return !unitGroup && PLAIN_WORD.test(t) ? (
+          t
+        ) : (
+          <span key={i} className="normal-case">
+            {t}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 function Control({ spec, value, onChange }: { spec: ParamSpec; value: number; onChange: (v: number) => void }) {
   if (spec.options) {
     return (
       <div>
-        <p className="label mb-1.5">{spec.label}</p>
+        <p className="label mb-1.5"><Caps text={spec.label} /></p>
         <div className="flex flex-wrap gap-1">
           {spec.options.map((o) => (
             <button
@@ -221,7 +247,7 @@ function Control({ spec, value, onChange }: { spec: ParamSpec; value: number; on
               onClick={() => onChange(o.value)}
               className={clsx("mono px-2 py-1 text-[10px] tracking-[0.06em] uppercase", value === o.value ? "bg-fg text-black" : "border border-line text-fg-3 hover:text-fg")}
             >
-              {o.label}
+              <Caps text={o.label} />
             </button>
           ))}
         </div>
@@ -232,7 +258,7 @@ function Control({ spec, value, onChange }: { spec: ParamSpec; value: number; on
   return (
     <label className="block">
       <span className="flex items-baseline justify-between">
-        <span className="label">{spec.label}</span>
+        <span className="label"><Caps text={spec.label} /></span>
         <span className="mono text-xs text-fg-2 tabular-nums">{shown}</span>
       </span>
       <input
