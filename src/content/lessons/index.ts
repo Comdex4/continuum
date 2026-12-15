@@ -41,13 +41,22 @@ import * as divTheorem from "./divergence-theorem";
 import * as velocityField from "./velocity-field";
 import * as materialDerivative from "./material-derivative";
 import * as continuityDiff from "./continuity-differential";
+import * as kinematics from "./kinematics";
+import * as newton from "./newtons-laws";
+import * as momentum from "./momentum";
+import * as workEnergy from "./work-energy";
+import * as orbits from "./orbital-mechanics";
+import * as heat from "./temperature-heat";
+import * as idealGas from "./ideal-gas";
+import * as firstLaw from "./first-law-thermo";
+import * as buoyancy from "./buoyancy";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, densityPressure, hydrostatic, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, viscosity, reynolds, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, viscosity, reynolds, lift];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 

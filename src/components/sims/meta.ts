@@ -32,5 +32,10 @@ export const SIM_LIST: SimMeta[] = [
   { id: "couette", title: "Shear between plates", subject: "Fluid dynamics", conceptId: "viscosity", model: "exact", description: "Couette–Poiseuille flow: velocity profile, dye lines and wall shear stress." },
   { id: "reynolds", title: "Reynolds' experiment", subject: "Fluid dynamics", conceptId: "reynolds-number", model: "illustrative", description: "Laminar, transitional and turbulent pipe flow, with velocity profiles." },
   { id: "airfoil", title: "Airfoil in potential flow", subject: "Aerospace", conceptId: "airfoil-lift", model: "exact", description: "Joukowski airfoil with the Kutta condition: streamlines, Cp and lift." },
+  { id: "projectile", title: "Projectile motion", subject: "Physics", conceptId: "kinematics", model: "exact", description: "Launch speed, angle, height and air drag: trajectory, velocity components and energy bars." },
+  { id: "incline", title: "Forces on an incline", subject: "Physics", conceptId: "newtons-laws", model: "exact", description: "A free-body diagram to scale: weight, normal force, static and kinetic friction, applied force." },
+  { id: "collision", title: "1D collisions", subject: "Physics", conceptId: "momentum", model: "exact", description: "Two carts, any masses and restitution: momentum is conserved, kinetic energy may not be." },
+  { id: "pv-diagram", title: "Ideal gas p–V diagram", subject: "Physics", conceptId: "first-law-thermo", model: "exact", description: "Isobaric, isochoric, isothermal and adiabatic processes with W, Q and ΔU." },
+  { id: "buoyancy", title: "Buoyancy", subject: "Fluid dynamics", conceptId: "buoyancy", model: "numerical", description: "Archimedes' principle: floating fraction, apparent weight and the pressure difference behind it." },
   { id: "orbit", title: "Two-body orbit", subject: "Aerospace", conceptId: "orbital-mechanics", model: "numerical", description: "Change the periapsis speed: circle, ellipse, escape." },
 ];
