@@ -8,13 +8,19 @@ import * as bernoulli from "./bernoulli";
 import * as viscosity from "./viscosity";
 import * as reynolds from "./reynolds-number";
 import * as lift from "./airfoil-lift";
+import * as algebra from "./algebraic-manipulation";
+import * as exponents from "./exponents-logarithms";
+import * as trig from "./trigonometry";
+import * as units from "./units-dimensions";
+import * as functions from "./functions-graphs";
+import * as rate from "./rate-of-change";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [derivative, partialDerivative, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, derivative, partialDerivative, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 

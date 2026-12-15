@@ -3,7 +3,7 @@ import type { ModelKind } from "./SimFrame";
 export interface SimMeta {
   id: string;
   title: string;
-  subject: "Mathematics" | "Physics" | "Fluid dynamics" | "Aerospace";
+  subject: "Mathematics" | "Physics" | "Fluid dynamics" | "Computation" | "Aerospace";
   conceptId: string;
   model: ModelKind;
   description: string;
@@ -12,7 +12,10 @@ export interface SimMeta {
 /** Instrument catalogue (server-safe; components are registered in registry.tsx). */
 export const SIM_LIST: SimMeta[] = [
   { id: "tangent", title: "Secant → tangent", subject: "Mathematics", conceptId: "derivative", model: "exact", description: "Shrink h and watch the difference quotient converge to the derivative." },
+  { id: "function", title: "Function explorer", subject: "Mathematics", conceptId: "functions-graphs", model: "exact", description: "Stretch and shift a function, solve f(x) = c graphically, and reflect it into its inverse." },
+  { id: "unit-circle", title: "Unit circle", subject: "Mathematics", conceptId: "trigonometry", model: "exact", description: "Sine and cosine as projections of a turning point, unrolled into a wave." },
   { id: "slice", title: "Partial-derivative slices", subject: "Mathematics", conceptId: "partial-derivative", model: "exact", description: "Contours of f(x, y), slices along each axis, and the gradient." },
+  { id: "oscillator", title: "Mass–spring–damper", subject: "Physics", conceptId: "second-order-odes", model: "exact", description: "Change mass, stiffness and damping; see the period and the damping regime." },
   { id: "molecules", title: "Kinetic gas pressure", subject: "Physics", conceptId: "fluid-density-pressure", model: "numerical", description: "Pressure as the momentum flux of molecular impacts." },
   { id: "pressure-tank", title: "Hydrostatic tank", subject: "Fluid dynamics", conceptId: "hydrostatic-pressure", model: "exact", description: "Pressure grows linearly with depth, whatever the container's shape." },
   { id: "venturi", title: "Venturi meter", subject: "Fluid dynamics", conceptId: "bernoulli", model: "exact", description: "Continuity and Bernoulli in a contracting pipe, with piezometers and cavitation." },

@@ -5,6 +5,8 @@ import { fmtPlain } from "@/lib/practice/rng";
 import { instantiate } from "@/lib/practice/generate";
 import { verify, type LearnerResponse } from "@/lib/practice/verify";
 import type { AnswerSpec } from "@/content/types";
+import { SIM_LIST } from "@/components/sims/meta";
+import { readFileSync } from "node:fs";
 
 const LINK = /\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]/g;
 
@@ -70,8 +72,19 @@ describe("lessons", () => {
         const ids = s.kind === "guided" ? [s.templateId] : s.kind === "independent" || s.kind === "mastery" ? s.templateIds : [];
         for (const id of ids) expect(TEMPLATE_BY_ID[id], `${lesson.conceptId} template ${id}`).toBeDefined();
       }
+      for (const s of lesson.stages) {
+        if (s.kind === "visualize") expect(SIM_LIST.some((m) => m.id === s.simId), `${lesson.conceptId} instrument ${s.simId}`).toBe(true);
+      }
       // A concept being taught should have a transfer template for proficiency.
       expect(TEMPLATES.some((t) => t.conceptId === lesson.conceptId && t.kind === "transfer"), `${lesson.conceptId} transfer`).toBe(true);
     });
   }
+});
+
+describe("instruments", () => {
+  it("every catalogued instrument has a component", () => {
+    const registry = readFileSync("src/components/sims/registry.tsx", "utf8");
+    for (const m of SIM_LIST) expect(registry, m.id).toMatch(new RegExp(`(^|\\s)"?${m.id}"?: dynamic`, "m"));
+    expect(new Set(SIM_LIST.map((m) => m.id)).size).toBe(SIM_LIST.length);
+  });
 });
