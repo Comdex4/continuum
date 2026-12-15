@@ -189,7 +189,7 @@ So if a formula says "speed = acceleration × distance", it's wrong without chec
 
 **Predicting formulas.** If a quantity $Q$ depends only on $a, b, c$, write $Q = C\,a^\alpha b^\beta c^\gamma$ and choose the exponents so the dimensions match. A pendulum's period $T$ can depend on length $L$, gravity $g$ and mass $m$: matching dimensions forces $T = C\sqrt{L/g}$, and the mass drops out entirely. The constant $C$ ($= 2\pi$) needs real physics.
 
-**Dimensionless groups** like the [[reynolds-number]] $\rho V D/\mu$ have no units at all; two flows with the same groups behave alike, which is why wind-tunnel models work. This is the Buckingham Π theorem.
+**Dimensionless groups** like the [[reynolds-number|Reynolds number]] $\rho V D/\mu$ have no units at all; two flows with the same groups behave alike, which is why wind-tunnel models work. This is the Buckingham Π theorem.
 
 **Conversions with powers:** $1\ \text{cm}^2 = 10^{-4}\ \text{m}^2$ and $1\ \text{cm}^3 = 10^{-6}\ \text{m}^3$: raise the conversion factor to the same power.`,
     },
@@ -236,9 +236,9 @@ So if a formula says "speed = acceleration × distance", it's wrong without chec
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- The [[reynolds-number]] is the most important dimensionless group in fluid mechanics: it decides between smooth and turbulent flow.
+      body: md`- The [[reynolds-number|Reynolds number]] is the most important dimensionless group in fluid mechanics: it decides between smooth and turbulent flow.
 - [[lift-drag-coefficients]] are dimensionless so a model in a wind tunnel predicts the full-size aircraft.
-- The [[ideal-gas]] law $p = \rho R T$ only balances if $R$ carries units J/(kg·K).
+- The [[ideal-gas|ideal gas law]] law $p = \rho R T$ only balances if $R$ carries units J/(kg·K).
 - In [[cfd-workflow|CFD]], equations are usually solved in non-dimensional form, so one simulation covers a whole family of real flows.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["units-area-pressure", "units-density", "units-scaling"], count: 3, pass: 2 / 3 },

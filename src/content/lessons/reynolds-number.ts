@@ -249,7 +249,7 @@ $V$ is a characteristic speed, $L$ a characteristic length (pipe **diameter**, c
     {
       kind: "application",
       title: "Aerospace: why Re matters for wings",
-      body: md`A small drone wing (chord 0.15 m at 10 m/s) operates at Re ≈ $10^5$; an airliner wing (chord 5 m at 250 m/s, thin air) at Re ≈ $5\times10^7$. At low Re the [[boundary-layer]] stays laminar longer and separates more easily, so small drones stall more abruptly and use different airfoil shapes than airliners.
+      body: md`A small drone wing (chord 0.15 m at 10 m/s) operates at Re ≈ $10^5$; an airliner wing (chord 5 m at 250 m/s, thin air) at Re ≈ $5\times10^7$. At low Re the [[boundary-layer|boundary layer]] stays laminar longer and separates more easily, so small drones stall more abruptly and use different airfoil shapes than airliners.
 
 On the way to the [[navier-stokes|Navier–Stokes equations]]: written in dimensionless form, $1/\mathrm{Re}$ appears in front of the viscous term. Re literally sets how much viscosity matters.`,
       question: {

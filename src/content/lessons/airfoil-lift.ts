@@ -258,7 +258,7 @@ where $\alpha_0$ is the zero-lift angle ($0$ for a symmetric airfoil, negative f
       title: "From here to engineering",
       body: md`Real aircraft design builds on this core:
 
-- **Drag** comes with lift: skin friction from the [[boundary-layer]], pressure drag from separation, and *induced drag* from the wingtip vortices that finite wings shed. See [[lift-drag-coefficients]].
+- **Drag** comes with lift: skin friction from the [[boundary-layer|boundary layer]], pressure drag from separation, and *induced drag* from the wingtip vortices that finite wings shed. See [[lift-drag-coefficients]].
 - At high speed, air's density changes and [[compressible-flow|compressibility]] alters the pressure distribution; near Mach 1, [[shock-waves]] form on the upper surface.
 - Whether the aircraft returns to steady flight after a gust is [[aircraft-stability]].
 

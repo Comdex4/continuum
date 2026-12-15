@@ -225,10 +225,10 @@ Note: $f^{-1}(x)$ is the inverse function, not $1/f(x)$.`,
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- The next step is measuring how fast a function changes: [[rate-of-change]], then the [[derivative]].
+      body: md`- The next step is measuring how fast a function changes: [[rate-of-change]], then the [[derivative|derivative]].
 - [[multivariable-functions|Functions of several variables]], like pressure $p(x, y, z, t)$, are the language of fluid fields.
 - [[exponents-logarithms|Exponentials and logarithms]] are a famous inverse pair.
-- A [[velocity-field]] is a function from points in space to velocity vectors.`,
+- A [[velocity-field|velocity field]] is a function from points in space to velocity vectors.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["fn-evaluate", "fn-inverse", "fn-gauge-slope"], count: 3, pass: 2 / 3 },
   ],

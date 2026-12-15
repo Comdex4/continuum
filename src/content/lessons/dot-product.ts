@@ -209,8 +209,8 @@ Algebra: commutative ($\mathbf a\cdot\mathbf b = \mathbf b\cdot\mathbf a$) and d
       title: "Where this goes",
       body: md`- [[work-energy|Work]] is $\mathbf F\cdot d\mathbf s$ summed along a path.
 - The rate of change of a field in a direction is the dot product of its [[gradient]] with that direction.
-- Mass flux $\rho\,\mathbf u\cdot\mathbf n$ across a surface is the core of the [[continuity-equation]] and the [[divergence-theorem]].
-- In the [[material-derivative]], $(\mathbf u\cdot\nabla)$ measures how fast a property changes as fluid carries you along.`,
+- Mass flux $\rho\,\mathbf u\cdot\mathbf n$ across a surface is the core of the [[continuity-equation|continuity equation]] and the [[divergence-theorem|divergence theorem]].
+- In the [[material-derivative|material derivative]], $(\mathbf u\cdot\nabla)$ measures how fast a property changes as fluid carries you along.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["dot-angle", "dot-perpendicular", "dot-work"], count: 3, pass: 2 / 3 },
   ],

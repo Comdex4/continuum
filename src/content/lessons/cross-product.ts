@@ -209,7 +209,7 @@ For vectors in the xy-plane only the z-component survives: $a_xb_y - a_yb_x$. It
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- The [[curl]] of a velocity field, $\nabla\times\mathbf u$, uses the cross-product pattern with derivatives; in fluids it's the [[vorticity]].
+      body: md`- The [[curl|curl]] of a velocity field, $\nabla\times\mathbf u$, uses the cross-product pattern with derivatives; in fluids it's the [[vorticity|vorticity]].
 - [[aircraft-stability]] depends on moments (torques) of lift and weight about the centre of gravity.
 - Angular momentum $\mathbf r\times m\mathbf v$ is conserved in [[orbital-mechanics|orbits]], which is why planets sweep equal areas in equal times.`,
     },

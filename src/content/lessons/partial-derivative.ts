@@ -160,7 +160,7 @@ Walk along the wing, wait in one place, or climb upward, and you get three diffe
       title: "Slice the surface",
       body: md`A function of two variables, $f(x, y)$, is a surface over the $xy$-plane, like terrain with height $f$.
 
-To ask how steep it is *in the $x$ direction*, slice the terrain with a vertical plane at fixed $y$. The slice is an ordinary curve, and you already know how to take the slope of a curve: that's a [[derivative]].
+To ask how steep it is *in the $x$ direction*, slice the terrain with a vertical plane at fixed $y$. The slice is an ordinary curve, and you already know how to take the slope of a curve: that's a [[derivative|derivative]].
 
 That slope is $\dfrac{\partial f}{\partial x}$: the rate of change in $x$ **with $y$ held constant**. Slice the other way for $\dfrac{\partial f}{\partial y}$. Each partial derivative is an ordinary derivative along one slice.`,
       question: {
@@ -183,7 +183,7 @@ $$f(x, y) = x^2 y + \sin y \quad\Longrightarrow\quad \frac{\partial f}{\partial 
 
 ($\sin y$ is a constant as far as $x$ is concerned, so it vanishes from $\partial f/\partial x$.)
 
-Other notations: $f_x$, $\partial_x f$. Collecting the partials into a vector gives the [[gradient]] $\nabla f = (f_x, f_y)$, the direction of steepest ascent.`,
+Other notations: $f_x$, $\partial_x f$. Collecting the partials into a vector gives the [[gradient|gradient]] $\nabla f = (f_x, f_y)$, the direction of steepest ascent.`,
       question: {
         type: "choice",
         prompt: "For $f(x, y) = 3xy^2$, $\\partial f/\\partial y = $",
@@ -238,7 +238,7 @@ $$\frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u}$$
 
 The first term, $\partial\mathbf{u}/\partial t$, is how velocity changes in time **at a fixed point**. The second is the change you see because the fluid **carries you to a new place** where the velocity is different. Together they form the [[material-derivative|material derivative]], the acceleration of a fluid particle.
 
-And the continuity equation for incompressible flow, $\dfrac{\partial u}{\partial x} + \dfrac{\partial v}{\partial y} + \dfrac{\partial w}{\partial z} = 0$, says that the velocity's partial derivatives must balance so that no fluid piles up. That combination is the [[divergence]].`,
+And the continuity equation for incompressible flow, $\dfrac{\partial u}{\partial x} + \dfrac{\partial v}{\partial y} + \dfrac{\partial w}{\partial z} = 0$, says that the velocity's partial derivatives must balance so that no fluid piles up. That combination is the [[divergence|divergence]].`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["pd-point", "pd-expression", "pd-ideal-gas"], count: 3, pass: 2 / 3 },
   ],

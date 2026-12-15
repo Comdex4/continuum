@@ -229,7 +229,7 @@ $$p_1 + \tfrac12\rho v_1^2 + \rho g z_1 = p_2 + \tfrac12\rho v_2^2 + \rho g z_2.
 
 **Check with $v = 0$:** it reduces to $p_1 + \rho g z_1 = p_2 + \rho g z_2$, the [[hydrostatic-pressure|hydrostatic equation]] ✓.
 
-**Where it comes from.** Newton's second law along a streamline for an inviscid parcel is $\rho\,v\,\frac{dv}{ds} = -\frac{dp}{ds} - \rho g\frac{dz}{ds}$. Integrating along $s$ gives Bernoulli. It's a consequence of the [[euler-equations]].
+**Where it comes from.** Newton's second law along a streamline for an inviscid parcel is $\rho\,v\,\frac{dv}{ds} = -\frac{dp}{ds} - \rho g\frac{dz}{ds}$. Integrating along $s$ gives Bernoulli. It's a consequence of the [[euler-equations|Euler equations]].
 
 **It fails when**: viscous losses matter (long pipes, boundary layers, wakes); a pump, fan or turbine adds or removes energy; density changes (high-speed gas flow, [[compressible-flow]]); or the flow is unsteady.`,
       question: {

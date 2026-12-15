@@ -225,7 +225,7 @@ Exponential growth $N = N_0 e^{kt}$ has a **doubling time** $t_2 = \ln 2 / k$; d
       title: "Where this goes",
       body: md`- **Calculus:** $e^x$ is the function that equals its own rate of change, which is why it solves [[first-order-odes|first-order ODEs]] like radioactive decay and Newtonian cooling.
 - **Units:** decibels, pH and orders of magnitude are logarithmic scales; [[units-dimensions|dimensional analysis]] reasons in powers of units.
-- **Atmosphere:** an isothermal atmosphere has $p = p_0 e^{-h/H}$, which you can derive from [[hydrostatic-pressure]] plus the [[ideal-gas]] law.
+- **Atmosphere:** an isothermal atmosphere has $p = p_0 e^{-h/H}$, which you can derive from [[hydrostatic-pressure]] plus the [[ideal-gas|ideal gas law]] law.
 - **Numerics:** log–log plots turn power laws into straight lines; that's how CFD engineers read convergence rates off a graph ([[cfd-workflow]]).`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["exp-laws", "exp-solve", "exp-atmosphere"], count: 3, pass: 2 / 3 },

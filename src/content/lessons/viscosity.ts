@@ -261,7 +261,7 @@ Non-Newtonian fluids (ketchup, blood, cornflour slurry) have stress that isn't p
 
 - **Skin-friction drag** on aircraft, ships and pipes,
 - The thin [[boundary-layer|boundary layers]] where velocity rises from zero at the wall,
-- Whether a flow stays smooth or becomes turbulent, decided by comparing inertia with viscosity in the [[reynolds-number]].
+- Whether a flow stays smooth or becomes turbulent, decided by comparing inertia with viscosity in the [[reynolds-number|Reynolds number]].
 
 In the [[navier-stokes|Navier–Stokes equations]], viscosity appears as the term $\mu\nabla^2\mathbf{u}$: momentum diffusing through the fluid.`,
     },

@@ -224,10 +224,10 @@ A general wave is $y = A\sin(\omega t + \phi)$: amplitude $A$, angular frequency
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- [[vectors-basics|Vectors]] are split into components with $\cos$ and $\sin$; the [[dot-product]] hides a cosine inside it.
+      body: md`- [[vectors-basics|Vectors]] are split into components with $\cos$ and $\sin$; the [[dot-product|dot product]] hides a cosine inside it.
 - [[second-order-odes|Oscillators]] (springs, pendulums, aircraft pitch) move as $\cos(\omega t)$.
 - On an [[airfoil-lift|airfoil]], lift and drag are the components of the aerodynamic force perpendicular and parallel to the flow.
-- The [[diffusion-equation]] smooths sine-shaped temperature profiles at a rate that depends on their wavelength.`,
+- The [[diffusion-equation|diffusion equation]] smooths sine-shaped temperature profiles at a rate that depends on their wavelength.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["trig-side", "trig-angle", "trig-incline"], count: 3, pass: 2 / 3 },
   ],

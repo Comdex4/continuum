@@ -75,7 +75,7 @@ export const templates: ProblemTemplate[] = [
         answerLabel: "rate =",
         answer: { type: "numeric", value: rate, relTol: 0.001 },
         hints: [md`$\dfrac{f(${fmt(x0 + h, 4)}) - f(${x0})}{${h}}$.`, md`Algebra shortcut: $\dfrac{(x+h)^2 - x^2}{h} = 2x + h$.`],
-        solution: [md`$\dfrac{(${fmt(x0 + h, 4)})^2 - (${x0})^2}{${h}} = \dfrac{${fmt((x0 + h) ** 2, 6)} - ${x0 * x0}}{${h}} = ${fmt(rate, 5)}$.`, md`As the interval shrinks this approaches $2\times${x0} = ${2 * x0}$, the slope of the tangent: that limit is the [[derivative]].`],
+        solution: [md`$\dfrac{(${fmt(x0 + h, 4)})^2 - (${x0})^2}{${h}} = \dfrac{${fmt((x0 + h) ** 2, 6)} - ${x0 * x0}}{${h}} = ${fmt(rate, 5)}$.`, md`As the interval shrinks this approaches $2\times${x0} = ${2 * x0}$, the slope of the tangent: that limit is the [[derivative|derivative]].`],
         misconceptions: [{ value: (x0 + h) ** 2 - x0 * x0, errorType: "conceptual", message: "Divide the change in f by the width of the interval." }],
       };
     },
@@ -145,7 +145,7 @@ export const lesson: Lesson = {
       title: "How fast, on average?",
       body: md`A train covers 300 km in 2 hours. You'd say it went 150 km/h, even though it sat in stations and sped between them. That single number, the **average rate of change**, is how we summarize change over an interval.
 
-It's also the stepping stone to one of the great ideas of mathematics. Shrink the interval, and the average rate becomes the *instantaneous* rate: the [[derivative]].`,
+It's also the stepping stone to one of the great ideas of mathematics. Shrink the interval, and the average rate becomes the *instantaneous* rate: the [[derivative|derivative]].`,
     },
     {
       kind: "intuition",
@@ -219,7 +219,7 @@ For a straight line the average rate is the same over every interval (it's the s
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- Let the interval shrink to zero and you get the [[derivative]], the instantaneous rate.
+      body: md`- Let the interval shrink to zero and you get the [[derivative|derivative]], the instantaneous rate.
 - [[kinematics|Velocity]] is the rate of change of position; acceleration the rate of change of velocity.
 - [[finite-differences|Finite differences]] in CFD are average rates over tiny grid spacings, used as stand-ins for derivatives.`,
     },

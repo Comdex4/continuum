@@ -20,13 +20,19 @@ import * as cross from "./cross-product";
 import * as limits from "./limits";
 import * as diffRules from "./differentiation-rules";
 import * as linApprox from "./linear-approximation";
+import * as definite from "./definite-integral";
+import * as ftc from "./fundamental-theorem";
+import * as techniques from "./integration-techniques";
+import * as multivariable from "./multivariable-functions";
+import * as gradient from "./gradient";
+import * as multiple from "./multiple-integrals";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, partialDerivative, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 

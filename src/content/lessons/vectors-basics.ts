@@ -219,10 +219,10 @@ The **triangle inequality** $|\mathbf a + \mathbf b| \le |\mathbf a| + |\mathbf 
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- Two ways to multiply vectors: the [[dot-product]] (how aligned they are) and the [[cross-product]] (rotation and area).
+      body: md`- Two ways to multiply vectors: the [[dot-product|dot product]] (how aligned they are) and the [[cross-product|cross product]] (rotation and area).
 - [[kinematics]] and [[newtons-laws]] are vector laws: position, velocity, force.
-- A [[velocity-field]] assigns a vector to every point in a flow.
-- The [[gradient]] of pressure is a vector pointing the way pressure rises fastest; fluid is pushed the opposite way.`,
+- A [[velocity-field|velocity field]] assigns a vector to every point in a flow.
+- The [[gradient|gradient]] of pressure is a vector pointing the way pressure rises fastest; fluid is pushed the opposite way.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["vec-resultant", "vec-components", "vec-river"], count: 3, pass: 2 / 3 },
   ],

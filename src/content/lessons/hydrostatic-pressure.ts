@@ -193,7 +193,7 @@ $$p_{bottom}A = p_{top}A + \rho g A h \quad\Longrightarrow\quad p = p_0 + \rho g
 
 where $h$ is depth below the level where pressure is $p_0$.
 
-In differential form (with $z$ pointing **up**): $\dfrac{dp}{dz} = -\rho g$. Pressure decreases as you go up; it's a [[derivative]] of pressure with height. When density varies with height, as in the atmosphere, you integrate this instead.
+In differential form (with $z$ pointing **up**): $\dfrac{dp}{dz} = -\rho g$. Pressure decreases as you go up; it's a [[derivative|derivative]] of pressure with height. When density varies with height, as in the atmosphere, you integrate this instead.
 
 **Gauge vs absolute.** Most gauges read pressure *relative to the atmosphere*:
 $$p_{gauge} = p_{abs} - p_{atm}$$

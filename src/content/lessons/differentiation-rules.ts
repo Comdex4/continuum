@@ -126,7 +126,7 @@ export const lesson: Lesson = {
     {
       kind: "motivation",
       title: "From limits to a toolkit",
-      body: md`The definition of the [[derivative]] as a limit works, but computing $\lim_{h\to0}\frac{\sin((x+h)^2) - \sin(x^2)}{h}$ from scratch every time would be miserable.
+      body: md`The definition of the [[derivative|derivative]] as a limit works, but computing $\lim_{h\to0}\frac{\sin((x+h)^2) - \sin(x^2)}{h}$ from scratch every time would be miserable.
 
 Instead, we derive a handful of **basic derivatives** once, then three **combination rules** that build the derivative of any formula from its pieces, the way a formula is built from pieces. With them, differentiation becomes mechanical, which frees your attention for what the derivative *means*.`,
     },
@@ -209,7 +209,7 @@ Useful consequences: $\dfrac{d}{dx}e^{kx} = ke^{kx}$, $\dfrac{d}{dx}\sin(\omega 
       body: md`- [[linear-approximation]] uses $f'(a)$ to build the best straight-line approximation, and higher derivatives build Taylor series.
 - [[first-order-odes|Differential equations]] such as $dy/dt = -ky$ are solved by recognising derivatives like that of $e^{-kt}$.
 - [[partial-derivative|Partial derivatives]] apply the same rules while holding other variables fixed.
-- The [[fundamental-theorem]] runs these rules backwards to integrate.`,
+- The [[fundamental-theorem|Fundamental Theorem of Calculus]] runs these rules backwards to integrate.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["dr-chain", "dr-product", "dr-oscillation"], count: 3, pass: 2 / 3 },
   ],

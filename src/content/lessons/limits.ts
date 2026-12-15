@@ -217,8 +217,8 @@ A limit fails to exist if the two sides head to different values (a jump), or if
     {
       kind: "application",
       title: "Where this goes",
-      body: md`- The [[derivative]] is a limit of difference quotients.
-- The [[definite-integral]] is a limit of Riemann sums.
+      body: md`- The [[derivative|derivative]] is a limit of difference quotients.
+- The [[definite-integral|definite integral]] is a limit of Riemann sums.
 - Taylor series ([[linear-approximation]]) are limits of polynomials.
 - In CFD, a numerical scheme is *consistent* if its discrete equations approach the PDE in the limit $\Delta x, \Delta t \to 0$ ([[finite-differences]]).`,
     },
