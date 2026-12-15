@@ -50,13 +50,23 @@ import * as heat from "./temperature-heat";
 import * as idealGas from "./ideal-gas";
 import * as firstLaw from "./first-law-thermo";
 import * as buoyancy from "./buoyancy";
+import * as momentumCV from "./momentum-control-volume";
+import * as euler from "./euler-equations";
+import * as energyEq from "./energy-equation";
+import * as navierStokes from "./navier-stokes";
+import * as poiseuille from "./poiseuille-flow";
+import * as vorticity from "./vorticity";
+import * as boundaryLayer from "./boundary-layer";
+import * as separation from "./flow-separation";
+import * as turbulence from "./turbulence-intro";
+import * as rans from "./rans-modeling";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, viscosity, reynolds, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, lift];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 

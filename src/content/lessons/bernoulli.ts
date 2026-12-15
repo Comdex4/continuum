@@ -32,7 +32,7 @@ export const templates: ProblemTemplate[] = [
         ],
         solution: [
           md`Continuity: $v_2 = ${v1}\times(${d1}/${d2})^2 = ${fmt(v2, 4)}$ m/s.`,
-          md`Bernoulli: $p_2 = p_1 - \tfrac12\rho(v_2^2 - v_1^2) = ${p1k * 1000} - 500\times(${fmt(v2 * v2, 4)} - ${fmt(v1 * v1, 3)})$.`,
+          md`Bernoulli: $p_2 = p_1 - \tfrac12\rho(v_2^2 - v_1^2) = ${+(p1k * 1000).toFixed(6)} - 500\times(${fmt(v2 * v2, 4)} - ${fmt(v1 * v1, 3)})$.`,
           md`$p_2 = ${fmt(p2, 4)}$ Pa $\approx ${fmt(p2 / 1000, 3)}$ kPa. Faster flow, lower pressure.`,
         ],
         misconceptions: [
@@ -131,7 +131,7 @@ export const templates: ProblemTemplate[] = [
           shrink ? "Both the height gain and the speed gain cost pressure." : "Constant diameter means constant speed, so only the height term changes.",
         ],
         solution: [
-          md`$p_2 = p_1 - \rho g\Delta z - \tfrac12\rho(v_2^2 - v_1^2) = ${p1k * 1000} - ${fmt(1000 * g * dz, 4)} - ${fmt(500 * (v2 * v2 - v1 * v1), 4)}$.`,
+          md`$p_2 = p_1 - \rho g\Delta z - \tfrac12\rho(v_2^2 - v_1^2) = ${+(p1k * 1000).toFixed(6)} - ${fmt(1000 * g * dz, 4)} - ${fmt(500 * (v2 * v2 - v1 * v1), 4)}$.`,
           md`$p_2 = ${fmt(p2, 4)}$ Pa.`,
         ],
         misconceptions: [

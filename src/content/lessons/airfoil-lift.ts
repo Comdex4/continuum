@@ -107,7 +107,7 @@ export const templates: ProblemTemplate[] = [
           md`Same lift, weight and $C_L$ means $\rho V^2$ must be the same: $V_2 = V_1\sqrt{\rho_1/\rho_2}$.`,
         ],
         solution: [
-          md`$\rho = ${pk * 1000}/(287\times${T}) = ${fmt(rho, 3)}$ kg/m³.`,
+          md`$\rho = ${+(pk * 1000).toFixed(6)}/(287\times${T}) = ${fmt(rho, 3)}$ kg/m³.`,
           md`$V = ${V0}\sqrt{1.225/${fmt(rho, 3)}} = ${fmt(V, 3)}$ m/s. That needs a longer runway, which is why hot, high airports have long runways and weight restrictions.`,
         ],
         misconceptions: [

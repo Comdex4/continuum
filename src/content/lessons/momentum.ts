@@ -43,7 +43,7 @@ export const templates: ProblemTemplate[] = [
       const ans = (m * (vin + vout)) / dt;
       const ball = m === 0.145 ? "baseball" : m === 0.43 ? "football" : "tennis ball";
       return {
-        prompt: md`A ${m} kg ${ball} arrives at ${vin} m/s and leaves in the opposite direction at ${vout} m/s. Contact lasts ${dt * 1000} ms. What is the average force on the ball?`,
+        prompt: md`A ${m} kg ${ball} arrives at ${vin} m/s and leaves in the opposite direction at ${vout} m/s. Contact lasts ${+(dt * 1000).toFixed(6)} ms. What is the average force on the ball?`,
         answerLabel: "F =",
         answer: { type: "numeric", value: ans, unit: "N", relTol: 0.005 },
         hints: ["Impulse = change in momentum = F_avg Δt.", "The velocity reverses: the change is v_out − (−v_in)."],

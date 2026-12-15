@@ -37,5 +37,9 @@ export const SIM_LIST: SimMeta[] = [
   { id: "collision", title: "1D collisions", subject: "Physics", conceptId: "momentum", model: "exact", description: "Two carts, any masses and restitution: momentum is conserved, kinetic energy may not be." },
   { id: "pv-diagram", title: "Ideal gas p–V diagram", subject: "Physics", conceptId: "first-law-thermo", model: "exact", description: "Isobaric, isochoric, isothermal and adiabatic processes with W, Q and ΔU." },
   { id: "buoyancy", title: "Buoyancy", subject: "Fluid dynamics", conceptId: "buoyancy", model: "numerical", description: "Archimedes' principle: floating fraction, apparent weight and the pressure difference behind it." },
+  { id: "jet", title: "Jet striking a vane", subject: "Fluid dynamics", conceptId: "momentum-control-volume", model: "exact", description: "Control-volume momentum: the force a jet exerts when a fixed or moving vane turns it." },
+  { id: "pipe-energy", title: "Energy and hydraulic grade lines", subject: "Fluid dynamics", conceptId: "energy-equation", model: "exact", description: "Reservoir, pipe friction and a pump: how head is spent along a pipeline." },
+  { id: "boundary-layer", title: "Boundary layer on a plate", subject: "Fluid dynamics", conceptId: "boundary-layer", model: "numerical", description: "Blasius growth, transition to turbulence, and laminar separation under a decelerating outer flow." },
+  { id: "turbulence", title: "Turbulence: signal and spectrum", subject: "Fluid dynamics", conceptId: "turbulence-intro", model: "illustrative", description: "Reynolds decomposition, averaging windows and the −5/3 energy cascade down to the Kolmogorov scale." },
   { id: "orbit", title: "Two-body orbit", subject: "Aerospace", conceptId: "orbital-mechanics", model: "numerical", description: "Change the periapsis speed: circle, ellipse, escape." },
 ];

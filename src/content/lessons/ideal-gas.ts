@@ -64,11 +64,11 @@ export const templates: ProblemTemplate[] = [
       const T = rng.pick([293, 300, 350]);
       const ans = (p * 1000 * V) / (8.314 * T);
       return {
-        prompt: md`A ${V * 1000} L cylinder holds gas at ${p} kPa and ${T} K. How many moles of gas are in it? ($R_u = 8.314$ J/(mol·K))`,
+        prompt: md`A ${+(V * 1000).toFixed(6)} L cylinder holds gas at ${p} kPa and ${T} K. How many moles of gas are in it? ($R_u = 8.314$ J/(mol·K))`,
         answerLabel: "n =",
         answer: { type: "numeric", value: ans, unit: "mol", relTol: 0.005 },
         hints: [md`$n = pV/(R_uT)$ in SI units: Pa and m³.`],
-        solution: [md`$n = \dfrac{${p * 1000}\times${V}}{8.314\times${T}} = ${fmt(ans, 4)}$ mol.`],
+        solution: [md`$n = \dfrac{${+(p * 1000).toFixed(6)}\times${V}}{8.314\times${T}} = ${fmt(ans, 4)}$ mol.`],
         misconceptions: [
           { value: ans * 1000, errorType: "unit" as const, message: "Convert litres to m³ (÷ 1000)." },
           { value: ans / 1000, errorType: "unit" as const, message: "Convert kPa to Pa (× 1000)." },

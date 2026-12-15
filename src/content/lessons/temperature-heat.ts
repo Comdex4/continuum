@@ -65,7 +65,7 @@ export const templates: ProblemTemplate[] = [
       const ans = (k * A * dT) / L;
       const mat = k === 0.04 ? "insulation board" : k === 0.8 ? "brick" : "concrete";
       return {
-        prompt: md`Heat conducts through a ${mat} wall ($k = ${k}$ W/(m·K)) of area ${A} m² and thickness ${L * 100} cm. The faces are at temperatures ${dT} K apart. What is the heat flow rate?`,
+        prompt: md`Heat conducts through a ${mat} wall ($k = ${k}$ W/(m·K)) of area ${A} m² and thickness ${+(L * 100).toFixed(6)} cm. The faces are at temperatures ${dT} K apart. What is the heat flow rate?`,
         answerLabel: "Q̇ =",
         answer: { type: "numeric", value: ans, unit: "W", relTol: 0.005 },
         hints: [md`Fourier's law: $\dot Q = kA\,\Delta T/L$.`, "Thickness in metres."],
@@ -124,7 +124,7 @@ export const templates: ProblemTemplate[] = [
       const Q = m * 4186 * (100 - T0);
       const ans = Q / (eff * P);
       return {
-        prompt: md`A ${P} W kettle heats ${m} kg of water from ${T0} °C to 100 °C. ${eff * 100}% of the electrical energy goes into the water. How long does it take? ($c = 4186$ J/(kg·K))`,
+        prompt: md`A ${P} W kettle heats ${m} kg of water from ${T0} °C to 100 °C. ${+(eff * 100).toFixed(6)}% of the electrical energy goes into the water. How long does it take? ($c = 4186$ J/(kg·K))`,
         answerLabel: "t =",
         answer: { type: "numeric", value: ans, unit: "s", relTol: 0.01 },
         hints: [md`Energy needed $Q = mc\Delta T$; useful power $= ${eff}\times${P}$ W.`],
