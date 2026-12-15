@@ -159,7 +159,7 @@ export default async function Today() {
           </div>
           {plan.length === 0 ? (
             <p className="mt-6 text-sm text-fg-2">
-              You’re clear. <Link className="link" href="/paths">Plan a path</Link> or <Link className="link" href="/universe">explore the universe</Link>.
+              You’re clear. <Link className="link" href="/paths">Plan a goal or research project</Link> or <Link className="link" href="/universe">explore the universe</Link>.
             </p>
           ) : (
             <ol className="mt-5 border-t border-line">
@@ -351,7 +351,7 @@ const KIND_LABEL: Record<PlanItem["kind"], string> = { review: "Review", lesson:
 
 function Welcome({ ai }: { ai: boolean }) {
   const steps = [
-    { n: "01", title: "Set a goal", body: "“Understand how wings generate lift.” Continuum finds what that requires, checks what you already know, and schedules the rest.", href: "/paths", cta: "Plan a path" },
+    { n: "01", title: "Set a goal", body: "“Understand how wings generate lift”, or paste your research project. Continuum finds what that requires, checks what you already know, schedules the rest, and adds tasks to do on your own project.", href: "/paths", cta: "Plan a goal or project" },
     { n: "02", title: "Explore the universe", body: "Every concept is a star. Foundations orbit the core; brightness is what you’ve mastered.", href: "/universe", cta: "Open the universe" },
     { n: "03", title: "Try a lesson", body: "Bernoulli’s equation, in ten short stages: predict, explore an instrument, work problems, explain it back.", href: "/learn/bernoulli", cta: "Begin" },
     {

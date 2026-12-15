@@ -19,7 +19,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Infinite depth | Done | Concept peeks with breadcrumbs; selection menu with ten AI explanation actions |
 | Practice | Done | Adaptive single-concept and interleaved mixed sets |
 | Review | Done | Fresh problems for concepts, check/recall fallback, flashcards with keyboard rating |
-| Paths | Done | Goal interpretation (whole-word, coverage-based graph matching or AI), research-project goals, milestones with outcomes and checkpoint exams, uncovered-topic report, placement diagnostic, schedule, multiple paths |
+| Paths | Done | Goal interpretation (whole-word, coverage-based graph matching or AI), research-project goals, milestones with outcomes and checkpoint exams, placement diagnostic, schedule, multiple paths. Research plans: built-in project tasks per milestone plus a final "apply it" stage, tickable; editable beyond-the-catalogue topics (acronym detection); Markdown plan export with week-by-week schedule; with AI, tasks tailored to the project and drafted lessons for outside topics (unreviewed, stored once) |
 | Simulations | 64 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
 | Notes | Done | Links, backlinks, tags, autosave, versions, cloze and Q/A cards, Markdown export |
 | Library | Done | PDF/Markdown/text upload, BM25 search, reader, page-cited tutor answers, path from document |

@@ -8,6 +8,7 @@ import { api, ApiError } from "@/lib/client/api";
 import type { MasteryState } from "@/lib/learning/mastery";
 import type { MilestoneView, Probe } from "@/lib/server/paths";
 import type { ScheduleDay } from "@/lib/learning/curriculum";
+import type { PathExtras } from "@/lib/learning/project-tasks";
 import { MasteryGlyph } from "@/components/MasteryGlyph";
 import { Markdown } from "@/components/Markdown";
 import { Tex } from "@/components/Tex";
@@ -43,7 +44,11 @@ interface Status {
   projectedFinish: string | null;
   onTrack: boolean | null;
   milestones: MilestoneView[];
+  extras: PathExtras;
+  final: { tasks: string[]; tailored: boolean };
 }
+
+const taskKey = (scope: string, text: string) => `${scope}::${text}`;
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 
@@ -53,18 +58,63 @@ export function PathView({
   concepts,
   diagnostic,
   openPlacement,
+  ai,
 }: {
   path: PathInfo;
   status: Status;
   concepts: Record<string, ConceptInfo>;
   diagnostic: { asked: number; known: number } | null;
   openPlacement: boolean;
+  ai: boolean;
 }) {
   const router = useRouter();
   const [placing, setPlacing] = useState(openPlacement);
   const [busy, setBusy] = useState(false);
   const doneSet = new Set(status.done);
   const next = status.next[0];
+  const [extras, setExtras] = useState<PathExtras>(status.extras);
+  const [tailoring, setTailoring] = useState<string | null>(null);
+  const [tailorErr, setTailorErr] = useState<string | null>(null);
+  const [newTopic, setNewTopic] = useState("");
+  useEffect(() => setExtras(status.extras), [status.extras]);
+  const doneTasks = new Set(extras.doneTasks);
+
+  const change = async (c: { op: "toggleTopic"; id: string } | { op: "addTopic"; title: string } | { op: "removeTopic"; id: string } | { op: "toggleTask"; scope: string; text: string }) => {
+    // Optimistic for ticks; the server's answer is authoritative.
+    if (c.op === "toggleTask") {
+      const k = taskKey(c.scope, c.text);
+      setExtras((x) => ({ ...x, doneTasks: x.doneTasks.includes(k) ? x.doneTasks.filter((d) => d !== k) : [...x.doneTasks, k] }));
+    } else if (c.op === "toggleTopic") setExtras((x) => ({ ...x, topics: x.topics.map((t) => (t.id === c.id ? { ...t, done: !t.done } : t)) }));
+    try {
+      const r = await api<{ extras: PathExtras }>(`/api/paths/${path.id}`, { method: "PATCH", body: { change: c } });
+      setExtras(r.extras);
+    } catch (e) {
+      alert(e instanceof ApiError ? e.message : String(e));
+      setExtras(status.extras);
+    }
+  };
+
+  const tailor = async (revert = false) => {
+    setTailoring(revert ? "Reverting…" : "Writing tasks for your project…");
+    setTailorErr(null);
+    try {
+      await api(`/api/paths/${path.id}/tailor`, { method: revert ? "DELETE" : "POST" });
+      router.refresh();
+    } catch (e) {
+      setTailorErr(e instanceof ApiError ? e.message : String(e));
+    } finally {
+      setTailoring(null);
+    }
+  };
+
+  const addTopic = () => {
+    const t = newTopic.trim();
+    setNewTopic("");
+    if (t) change({ op: "addTopic", title: t });
+  };
+
+  const tailoredAny = !!extras.tailored;
+  const topicsDone = extras.topics.filter((t) => t.done).length;
 
   const setStatus = async (s: "active" | "paused" | "archived") => {
     setBusy(true);
@@ -187,6 +237,14 @@ export function PathView({
                       );
                     })}
                   </ol>
+                  {m.tasks.length > 0 && (
+                    <div className="mt-3 border-t border-line pt-3">
+                      <p className="label">
+                        On your project <span className="text-fg-4">· {m.tailored ? "written for your goal" : "general"}</span>
+                      </p>
+                      <TaskList scope={m.capstone} tasks={m.tasks} done={doneTasks} onToggle={(text) => change({ op: "toggleTask", scope: m.capstone, text })} />
+                    </div>
+                  )}
                   {m.examinable && (
                     <button className={clsx("btn btn-sm mt-3", !complete && "btn-ghost")} disabled={busy} onClick={() => checkpoint(m)}>
                       {complete ? "Take the checkpoint exam" : "Checkpoint exam (when you're ready)"}
@@ -195,6 +253,63 @@ export function PathView({
                 </div>
               );
             })}
+
+            <div className={clsx("border-l pl-5", extras.topics.length && topicsDone === extras.topics.length ? "border-fg-3" : "border-line-2")}>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p className="mono text-[11px] tracking-[0.12em] text-fg-4 uppercase">Beyond the catalogue</p>
+                <h3 className="text-[17px] text-fg">Topics Continuum doesn’t teach</h3>
+                <span className="mono ml-auto text-[11px] text-fg-4">
+                  {topicsDone}/{extras.topics.length}
+                </span>
+              </div>
+              <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-fg-3">
+                {ai
+                  ? "Open a topic to draft a lesson on it with your AI provider. Drafts are not reviewed, so check them against the sources they suggest."
+                  : "Study these from your own sources (upload papers to the Library to ask the tutor about them) and tick them off here. Connect an AI provider in Settings to draft a lesson for each."}
+              </p>
+              <ul className="mt-3">
+                {extras.topics.map((t) => (
+                  <li key={t.id} className="group flex items-center gap-3 py-1.5">
+                    <input type="checkbox" className="accent-white" checked={t.done} onChange={() => change({ op: "toggleTopic", id: t.id })} aria-label={`Mark ${t.title} done`} />
+                    <Link href={`/paths/${path.id}/topics/${t.id}`} className={clsx("min-w-0 flex-1 text-[14px]", t.done ? "text-fg-3" : "text-fg-2 hover:text-fg")}>
+                      {t.title}
+                      <span className="mono ml-2 text-[10.5px] text-fg-4">{ai ? "lesson →" : "open →"}</span>
+                    </Link>
+                    <button
+                      className="text-[12px] text-fg-4 opacity-0 group-hover:opacity-100 hover:text-fg focus:opacity-100"
+                      aria-label={`Remove ${t.title}`}
+                      onClick={() => confirm(`Remove “${t.title}” from this plan?`) && change({ op: "removeTopic", id: t.id })}
+                    >
+                      ✕
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 flex gap-2">
+                <input
+                  className="field h-8 w-64 py-0 text-[13px]"
+                  placeholder="Add a topic your project needs"
+                  value={newTopic}
+                  onChange={(e) => setNewTopic(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && addTopic()}
+                />
+                <button className="btn btn-sm btn-ghost" disabled={!newTopic.trim()} onClick={addTopic}>
+                  Add
+                </button>
+              </div>
+            </div>
+
+            <div className="border-l border-line-2 pl-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p className="mono text-[11px] tracking-[0.12em] text-fg-4 uppercase">Finally</p>
+                <h3 className="text-[17px] text-fg">Apply it to your project</h3>
+                <span className="mono ml-auto text-[11px] text-fg-4">
+                  {status.final.tasks.filter((t) => doneTasks.has(taskKey("final", t))).length}/{status.final.tasks.length}
+                </span>
+              </div>
+              <p className="mt-1 text-[12px] text-fg-4">{status.final.tailored ? "Written for your goal" : "General steps for any research-style goal"}</p>
+              <TaskList scope="final" tasks={status.final.tasks} done={doneTasks} onToggle={(text) => change({ op: "toggleTask", scope: "final", text })} />
+            </div>
           </div>
         </section>
         <aside className="flex flex-col gap-px bg-line">
@@ -217,6 +332,40 @@ export function PathView({
                 </button>
               </>
             )}
+          </section>
+          <section className="bg-bg p-6">
+            <p className="label">Your plan</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-fg-3">
+              {tailoredAny
+                ? `Project tasks were written for your goal${extras.tailored?.model ? ` by ${extras.tailored.model}` : ""}. They are suggestions; skip any that don’t fit.`
+                : "Project tasks are general ones that fit any goal in these subjects."}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {ai ? (
+                <button className="btn btn-sm" disabled={!!tailoring} onClick={() => tailor(false)}>
+                  {tailoring ?? (tailoredAny ? "Rewrite tasks for my project" : "Tailor tasks to my project")}
+                </button>
+              ) : null}
+              {tailoredAny && (
+                <button className="btn btn-sm btn-ghost" disabled={!!tailoring} onClick={() => tailor(true)}>
+                  Use general tasks
+                </button>
+              )}
+              <a className="btn btn-sm btn-ghost" href={`/api/paths/${path.id}/plan`} download>
+                Download lesson plan (.md)
+              </a>
+            </div>
+            {ai ? (
+              <p className="mt-3 text-[11.5px] leading-relaxed text-fg-4">Tailoring makes one request to your AI provider (a few thousand tokens), billed to your key or plan.</p>
+            ) : (
+              <p className="mt-3 text-[11.5px] leading-relaxed text-fg-4">
+                <Link href="/settings" className="link">
+                  Connect an AI provider
+                </Link>{" "}
+                to have the tasks written for your specific project.
+              </p>
+            )}
+            {tailorErr && <p className="mt-3 text-[12.5px] text-bad">{tailorErr}</p>}
           </section>
           {path.rationale && (
             <section className="bg-bg p-6">
@@ -266,6 +415,24 @@ export function PathView({
         />
       )}
     </div>
+  );
+}
+
+function TaskList({ scope, tasks, done, onToggle }: { scope: string; tasks: string[]; done: Set<string>; onToggle: (text: string) => void }) {
+  return (
+    <ul className="mt-2 space-y-1.5">
+      {tasks.map((t) => {
+        const d = done.has(taskKey(scope, t));
+        return (
+          <li key={t}>
+            <label className="flex cursor-pointer items-start gap-3">
+              <input type="checkbox" className="mt-1 accent-white" checked={d} onChange={() => onToggle(t)} />
+              <span className={clsx("max-w-2xl text-[13.5px] leading-relaxed", d ? "text-fg-4 line-through decoration-fg-4/50" : "text-fg-2")}>{t}</span>
+            </label>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

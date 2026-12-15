@@ -61,6 +61,8 @@ export function PathPlanner({
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState("");
+  const [topics, setTopics] = useState<string[]>([]);
+  const [newTopic, setNewTopic] = useState("");
 
   const runPreview = async (ts: string[], m = meta) => {
     setBusy("Laying out the route…");
@@ -92,12 +94,14 @@ export function PathPlanner({
       if (!r.targets.length) {
         setTargets([]);
         setMeta(r);
+        setTopics(r.uncovered ?? []);
         setError("Nothing in the catalogue matched. Name a topic (e.g. “boundary layers”) or add a destination below.");
         setBusy(null);
         return;
       }
       setTargets(r.targets);
       setMeta(r);
+      setTopics(r.uncovered ?? []);
       if (r.minutesPerDay && !deadline) setMinutes(r.minutesPerDay);
       await runPreview(r.targets, r);
     } catch (e) {
@@ -118,7 +122,8 @@ export function PathPlanner({
           minutesPerDay: preview.minutesPerDay,
           deadline: deadline || null,
           plannedBy: preview.plannedBy,
-          rationale: meta?.uncovered?.length ? `${preview.rationale} Not taught in Continuum yet: ${meta.uncovered.join(", ")}.` : preview.rationale,
+          rationale: preview.rationale,
+          topics,
         },
       });
       router.push(`/paths/${p.id}?placement=1`);
@@ -144,6 +149,12 @@ export function PathPlanner({
   const addable = adding.trim()
     ? catalogue.filter((c) => !targets?.includes(c.id) && (c.title.toLowerCase().includes(adding.toLowerCase()) || c.course.toLowerCase().includes(adding.toLowerCase()))).slice(0, 6)
     : [];
+
+  const addTopic = () => {
+    const t = newTopic.trim().replace(/\s+/g, " ");
+    if (t && !topics.some((x) => x.toLowerCase() === t.toLowerCase())) setTopics([...topics, t].slice(0, 20));
+    setNewTopic("");
+  };
 
   const days = preview?.schedule.length ?? 0;
   const finish = preview?.schedule.at(-1)?.date;
@@ -257,15 +268,35 @@ export function PathPlanner({
             </div>
           </div>
           {meta?.note && <p className="mono mt-3 text-[11px] text-fg-4">{meta.note}</p>}
-          {meta?.uncovered && meta.uncovered.length > 0 && (
-            <div className="mt-4 max-w-3xl border-l border-accent pl-3 text-[13px] leading-relaxed text-fg-3">
-              <span className="text-fg-2">Not taught here: </span>
-              {meta.uncovered.join(", ")}.{" "}
-              <span className="text-fg-4">
-                The route covers the foundations these build on; for the topics themselves you’ll need outside sources. You can upload papers or notes to the Library and ask the tutor about them.
-              </span>
+          <div className="mt-5 max-w-3xl border-l border-accent pl-3">
+            <p className="text-[13px] text-fg-2">
+              Beyond the catalogue
+              <span className="ml-2 text-fg-4">{topics.length ? "· your goal mentions these, and Continuum doesn’t teach them" : "· nothing detected; add any topic your project needs"}</span>
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              {topics.map((t) => (
+                <span key={t} className="chip normal-case tracking-normal text-fg-2">
+                  {t}
+                  <button className="text-fg-4 hover:text-fg" aria-label={`Remove ${t}`} onClick={() => setTopics(topics.filter((x) => x !== t))}>
+                    ✕
+                  </button>
+                </span>
+              ))}
+              <input
+                className="field h-7 w-52 py-0 text-[12px]"
+                placeholder="+ add a topic (e.g. PIV)"
+                value={newTopic}
+                onChange={(e) => setNewTopic(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") addTopic();
+                }}
+                onBlur={addTopic}
+              />
             </div>
-          )}
+            <p className="mt-2 text-[12.5px] leading-relaxed text-fg-4">
+              They become steps in your plan that you tick off yourself. {ai ? "With your AI provider connected, each can get a drafted lesson (unreviewed, so check it against a textbook or paper)." : "Connect an AI provider in Settings to draft a lesson for each; otherwise study them from your own sources and upload papers to the Library."}
+            </p>
+          </div>
         </section>
       )}
 
@@ -324,17 +355,60 @@ export function PathPlanner({
                           <span className="mono text-[11px] text-fg-4">~{Math.round((byId[id]?.minutes ?? 30) * 1.5)} min</span>
                         </li>
                       ))}
+                      {m.tasks.length > 0 && (
+                        <li className="mt-2 px-6 pl-[88px]">
+                          <p className="label">On your project · general</p>
+                          <ul className="mt-1.5 space-y-1">
+                            {m.tasks.map((t) => (
+                              <li key={t} className="max-w-3xl text-[13px] leading-relaxed text-fg-3">
+                                <span className="mr-2 text-fg-4">○</span>
+                                {t}
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      )}
                     </ol>
                   )}
                 </li>
               );
             })}
           </ol>
+          {(topics.length > 0 || preview.final.length > 0) && (
+            <div className="grid gap-px border-t border-line bg-line md:grid-cols-2">
+              <div className="bg-bg px-6 py-4">
+                <p className="label">Then · beyond the catalogue</p>
+                {topics.length ? (
+                  <ul className="mt-2 space-y-1">
+                    {topics.map((t) => (
+                      <li key={t} className="text-[13px] text-fg-3">
+                        <span className="mr-2 text-fg-4">○</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-[13px] text-fg-4">No outside topics. Add any above.</p>
+                )}
+              </div>
+              <div className="bg-bg px-6 py-4">
+                <p className="label">Finally · apply it to your project</p>
+                <ul className="mt-2 space-y-1">
+                  {preview.final.map((t) => (
+                    <li key={t} className="text-[13px] leading-relaxed text-fg-3">
+                      <span className="mr-2 text-fg-4">○</span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-4">
             <button className="btn btn-primary" onClick={create} disabled={!!busy}>
               Start this path
             </button>
-            <p className="text-[12.5px] text-fg-3">Next you can take a short placement check to skip what you already know.</p>
+            <p className="text-[12.5px] text-fg-3">Next you can take a short placement check to skip what you already know.{ai ? " On the saved plan you can tailor the project tasks to your goal and download the whole plan." : " On the saved plan you can download the whole plan as a document."}</p>
           </div>
         </section>
       )}

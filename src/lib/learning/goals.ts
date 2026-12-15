@@ -24,14 +24,15 @@ const STOP = new Set(
 /** Words common in goal descriptions that say nothing about the subject matter. */
 const GENERIC = new Set(
   (
-    "project projects research researching researcher thesis dissertation paper papers study studies course class exam final finals test tests homework assignment " +
+    "try trying tried project projects research researching researcher thesis dissertation paper papers study studies course class exam final finals test tests homework assignment " +
     "undergraduate graduate phd masters master degree school university college semester year week weeks month months day days " +
     "work working job career interview prepare preparing ready comfortable well better good able want wants goal goals plan " +
     "write writing build building create compare comparing comparison analyse analyze analysis model modelling modeling results result " +
     "theory theoretical experiment experimental investigate investigation explore understand understanding apply applying application applications " +
     "first second third new own simple simple real world problem problems question questions topic topics area areas field fields " +
     "against between within without around under over based approach method methods technique techniques tool tools data value values " +
-    "design designing improve improving optimise optimize optimising optimizing efficient system systems use using learn learning"
+    "design designing improve improving optimise optimize optimising optimizing efficient system systems use using learn learning " +
+    "suppress suppressing reduce reducing increase increasing predict predicting measure measuring behind water"
   ).split(/\s+/),
 );
 
@@ -241,9 +242,21 @@ const VOCAB: Set<string> = (() => {
  * or "electronics". Shown to the learner so a plan never pretends to cover
  * what it doesn't.
  */
+/** Acronyms are often the most specific topics in a research goal (PIV, LES, MEMS). */
+const COMMON_ACRONYMS = new Set(["phd", "msc", "bsc", "meng", "ok", "us", "usa", "uk", "eu", "ai", "it", "id", "faq", "pdf", "gpa", "asap", "tbd", "etc", "vs", "am", "pm", "ta", "pi"]);
+
 export function uncoveredTerms(goal: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
+  for (const raw of goal.match(/\b[A-Z][A-Z0-9]{1,5}s?\b/g) ?? []) {
+    const full = raw.toLowerCase();
+    const single = /[A-Z]s$/.test(raw) ? full.slice(0, -1) : full;
+    if (COMMON_ACRONYMS.has(single) || /^\d/.test(single)) continue;
+    const forms = [full, single, stem(full), stem(single)];
+    if (forms.some((f) => seen.has(f))) continue;
+    forms.forEach((f) => seen.add(f));
+    if (!forms.some((f) => VOCAB.has(f))) out.push(/[A-Z]s$/.test(raw) ? raw.slice(0, -1) : raw);
+  }
   for (const w of contentWords(goal)) {
     if (w.length < 4 || GENERIC.has(w) || /^\d+$/.test(w)) continue;
     const s = stem(w);

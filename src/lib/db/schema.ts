@@ -12,6 +12,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { StoredCard } from "@/lib/learning/fsrs";
 import type { KnowledgeProfile, MasteryState } from "@/lib/learning/mastery";
+import type { PathExtras } from "@/lib/learning/project-tasks";
 
 /**
  * Every user-owned table carries user_id, so multi-user isolation is a
@@ -106,6 +107,8 @@ export const learningPaths = pgTable("learning_paths", {
   plannedBy: text("planned_by").notNull().default("graph"),
   rationale: text("rationale"),
   diagnostic: jsonb("diagnostic"),
+  /** Project tasks, topics beyond the catalogue and their state: see PathExtras. */
+  extras: jsonb("extras").$type<PathExtras>(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

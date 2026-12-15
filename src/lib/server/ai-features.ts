@@ -350,3 +350,61 @@ export async function generateLesson(userId: string, conceptId: string) {
   await db.insert(schema.generatedContent).values({ userId, kind: "lesson", conceptId, payload: lesson, model, provider });
   return { lesson, model, provider };
 }
+
+// ---------------------------------------------------------------------------
+// Research plans: tasks tailored to a goal, lessons for topics beyond the catalogue
+// ---------------------------------------------------------------------------
+
+const TailoredSchema = z.object({
+  milestones: z.array(z.object({ capstone: z.string(), tasks: z.array(z.string().min(10)).min(1).max(3) })),
+  final: z.array(z.string().min(10)).min(2).max(5),
+});
+
+export async function tailorProjectTasks(
+  userId: string,
+  input: { goal: string; milestones: { capstone: string; title: string; concepts: string[] }[]; topics: string[] },
+) {
+  const system = `${HOUSE_STYLE}\n\nYou turn a learner's study route into concrete project work. For each milestone, write 1–3 tasks the learner should do on THEIR OWN project once the milestone's lessons are done: specific, doable in an hour or two, producing something checkable (a sketch, an estimate, a script, a paragraph, a comparison). Use the project's own nouns. Then write 2–5 final tasks that take the project from understanding to results (e.g. a validation case, a first result, a write-up). Never invent facts about the project the goal doesn't state; where something is unknown, the task can be to find it out. Plain text, no Markdown headings. Reply with JSON only: {"milestones": [{"capstone": id, "tasks": [str]}], "final": [str]}.`;
+  const route = input.milestones
+    .map((m, i) => `${i + 1}. capstone=${m.capstone} "${m.title}": ${m.concepts.map((c) => CONCEPT_BY_ID[c]?.title ?? c).join(", ")}`)
+    .join("\n");
+  const { text, model } = await completeChat(userId, {
+    task: "plan",
+    system,
+    messages: [{ role: "user", content: `Goal: ${input.goal}\n\nMilestones:\n${route}\n\nTopics the catalogue lacks (studied separately): ${input.topics.join(", ") || "none"}` }],
+  });
+  const parsed = TailoredSchema.safeParse(extractJson(text));
+  if (!parsed.success) throw new Error("The model's tasks couldn't be read. Try again.");
+  const valid = new Set(input.milestones.map((m) => m.capstone));
+  const byCapstone = Object.fromEntries(parsed.data.milestones.filter((m) => valid.has(m.capstone)).map((m) => [m.capstone, m.tasks]));
+  return { byCapstone, final: parsed.data.final, model };
+}
+
+export async function getTopicLesson(userId: string, key: string) {
+  const db = await getDb();
+  const [row] = await db
+    .select()
+    .from(schema.generatedContent)
+    .where(and(eq(schema.generatedContent.userId, userId), eq(schema.generatedContent.kind, "topic-lesson"), eq(schema.generatedContent.conceptId, key)))
+    .orderBy(desc(schema.generatedContent.createdAt))
+    .limit(1);
+  return row ? { lesson: row.payload as GeneratedLesson, model: row.model, provider: row.provider, createdAt: row.createdAt } : null;
+}
+
+/** Draft a lesson for a topic outside the catalogue, pitched at the learner's goal and route. */
+export async function generateTopicLesson(userId: string, input: { key: string; topic: string; goal: string; route: string[] }) {
+  const known = input.route.map((id) => `${id}: ${CONCEPT_BY_ID[id]?.title ?? id}`).join("\n");
+  const system = `${HOUSE_STYLE}\n\nYou write short, rigorous lessons (10–15 minutes) on topics outside Continuum's catalogue, for a learner pursuing a specific goal. Follow evidence-based design: motivation tied to the learner's goal, intuition before formalism, a precise formal statement, a worked example with labelled steps, retrieval checks with plausible distractors drawn from real misconceptions, a free-recall prompt, and an application section that ends with 2–4 suggested sources to read next (standard textbooks or well-known review papers, described by author and title only, never with invented URLs or page numbers). If the topic is ambiguous, say which meaning you chose. Reply with JSON only matching:\n{"objective": str, "motivation": md, "intuition": md, "formal": md, "worked": {"problem": md, "steps": [{"label": str, "body": md}]}, "checks": [{"prompt": md, "options": [md], "correctIndex": int, "explanation": md}], "recall": {"prompt": str, "keyIdeas": [str], "modelAnswer": md}, "application": md}\nIn JSON strings, escape backslashes in LaTeX (\\\\frac).\n\nCatalogue concepts on the learner's route, which you may link as [[id|text]]:\n${known}`;
+  const { text, model, provider } = await completeChat(userId, {
+    task: "generate",
+    system,
+    messages: [{ role: "user", content: `Topic: ${input.topic}\nThe learner's goal: ${input.goal}` }],
+  });
+  const parsed = GeneratedLessonSchema.safeParse(extractJson(text));
+  if (!parsed.success) throw new Error("The generated lesson was malformed. Try again.");
+  const lesson = parsed.data;
+  lesson.checks = lesson.checks.filter((q) => q.correctIndex < q.options.length);
+  const db = await getDb();
+  await db.insert(schema.generatedContent).values({ userId, kind: "topic-lesson", conceptId: input.key, payload: lesson, model, provider });
+  return { lesson, model, provider };
+}

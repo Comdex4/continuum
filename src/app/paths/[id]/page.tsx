@@ -5,6 +5,7 @@ import { currentUserId } from "@/lib/server/user";
 import { getPath, pathStatus } from "@/lib/server/paths";
 import { allProgress } from "@/lib/server/progress";
 import { PathView } from "@/components/paths/PathView";
+import { isAiAvailable } from "@/lib/ai/server";
 import type { MasteryState } from "@/lib/learning/mastery";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export default async function PathPage({ params, searchParams }: { params: Promi
   const userId = await currentUserId();
   const path = await getPath(userId, Number(id));
   if (!path) notFound();
-  const [status, progress] = await Promise.all([pathStatus(userId, path), allProgress(userId)]);
+  const [status, progress, ai] = await Promise.all([pathStatus(userId, path), allProgress(userId), isAiAvailable(userId)]);
   const ids = [...new Set([...status.order, ...path.targets, ...status.schedule.flatMap((d) => d.concepts)])];
   const concepts = Object.fromEntries(
     ids.map((c) => [
@@ -49,6 +50,7 @@ export default async function PathPage({ params, searchParams }: { params: Promi
       concepts={concepts}
       diagnostic={diag ? { asked: diag.asked.length, known: diag.known.length } : null}
       openPlacement={placement === "1" && !diag}
+      ai={ai}
     />
   );
 }

@@ -177,7 +177,7 @@ export const PROGRAMMING_CONCEPTS: Concept[] = [
     summary: "Reading tracebacks, handling expected failures with try and except, raising your own errors, and debugging systematically.",
     prereqs: ["py-functions", "py-dicts"],
     minutes: 30,
-    keywords: ["exception", "error", "try", "except", "raise", "traceback", "debugging"],
+    keywords: ["exception", "error", "try except", "try/except", "except", "raise", "traceback", "debugging"],
     check: { type: "choice", prompt: `Which exception does \`int("abc")\` raise?`, options: ["ValueError", "TypeError", "NameError", "SyntaxError"] },
   },
   {
