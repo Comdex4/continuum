@@ -52,6 +52,7 @@ export const COURSES: Course[] = [
   { id: "probability-statistics", subject: "mathematics", order: 7.5, name: "Probability & Statistics", description: "Chance, distributions, uncertainty and fitting models to data." },
   { id: "complex-fourier", subject: "mathematics", order: 7.8, name: "Complex Numbers & Fourier Analysis", description: "Rotations as multiplication, e^(iθ), and building signals from sines and cosines." },
   { id: "odes", subject: "mathematics", order: 8, name: "Ordinary Differential Equations", description: "Equations for how a quantity changes in time." },
+  { id: "laplace-control", subject: "mathematics", order: 8.5, name: "Laplace Transforms & Control", description: "Transfer functions, poles, and feedback that makes systems behave." },
   { id: "pdes", subject: "mathematics", order: 9, name: "Partial Differential Equations", description: "Equations for fields changing in space and time." },
   { id: "vector-calculus", subject: "mathematics", order: 10, name: "Vector Calculus", description: "Divergence, curl and the integral theorems." },
   { id: "classical-mechanics", subject: "physics", order: 11, name: "Classical Mechanics", description: "Motion, force, momentum and energy." },
@@ -65,9 +66,9 @@ export const COURSES: Course[] = [
   { id: "conservation-mass", subject: "fluids", order: 16, name: "Conservation of Mass", description: "What flows in must flow out, or accumulate." },
   { id: "conservation-momentum", subject: "fluids", order: 17, name: "Conservation of Momentum", description: "Newton's second law for a flowing fluid." },
   { id: "conservation-energy", subject: "fluids", order: 18, name: "Conservation of Energy", description: "The first law applied to flows." },
-  { id: "bernoulli-course", subject: "fluids", order: 19, name: "Bernoulli's Equation", description: "Pressure, speed and height along a streamline." },
+  { id: "bernoulli-course", subject: "fluids", order: 19, name: "Bernoulli & Potential Flow", description: "Pressure, speed and height along a streamline, and ideal flow around bodies." },
   { id: "viscosity-course", subject: "fluids", order: 20, name: "Viscosity", description: "Internal friction in fluids." },
-  { id: "reynolds-course", subject: "fluids", order: 21, name: "Reynolds Number", description: "Inertia versus viscosity, and when flow becomes turbulent." },
+  { id: "reynolds-course", subject: "fluids", order: 21, name: "Reynolds Number & Similarity", description: "Inertia versus viscosity, dimensionless groups and scale-model testing." },
   { id: "navier-stokes-course", subject: "fluids", order: 22, name: "Navier–Stokes Equations", description: "The governing equations of viscous flow." },
   { id: "boundary-layers", subject: "fluids", order: 23, name: "Boundary Layer Theory", description: "The thin region near walls where viscosity matters." },
   { id: "turbulence", subject: "fluids", order: 24, name: "Turbulence", description: "Chaotic, multiscale flow and how we model it." },
@@ -528,6 +529,28 @@ export const CONCEPTS: Concept[] = [
     keywords: ["oscillation", "damping", "harmonic", "spring", "second order", "simple harmonic motion"],
   },
 
+  // ── 8.5 Laplace transforms & control ─────────────────────────────────────
+  {
+    id: "laplace-transform",
+    title: "Laplace Transforms & Transfer Functions",
+    course: "laplace-control",
+    level: 3,
+    summary: "Turn linear ODEs into algebra: transforms, partial fractions, transfer functions, and how pole positions set the response.",
+    prereqs: ["second-order-odes", "complex-exponential", "integration-techniques"],
+    minutes: 45,
+    keywords: ["laplace transform", "transfer function", "poles", "zeros", "s-plane", "step response", "impulse response", "inverse laplace", "partial fractions", "final value theorem", "system dynamics", "overshoot", "settling time"],
+  },
+  {
+    id: "feedback-control",
+    title: "Feedback & PID Control",
+    course: "laplace-control",
+    level: 4,
+    summary: "Closing the loop: proportional, integral and derivative action, steady-state error, disturbance rejection, and how too much gain destabilises.",
+    prereqs: ["laplace-transform", "first-order-odes"],
+    minutes: 50,
+    keywords: ["feedback", "control", "control system", "pid", "controller", "closed loop", "open loop", "setpoint", "steady-state error", "disturbance rejection", "autopilot", "cruise control", "thermostat", "actuator", "flight control", "drone control", "altitude hold", "quadcopter", "active flow control", "robotics", "servo", "stabilization"],
+  },
+
   // ── 9. PDEs ──────────────────────────────────────────────────────────────
   {
     id: "pde-intro",
@@ -955,6 +978,16 @@ export const CONCEPTS: Concept[] = [
     minutes: 30,
     keywords: ["bernoulli", "venturi", "pitot", "dynamic pressure", "stagnation pressure", "lift"],
   },
+  {
+    id: "potential-flow",
+    title: "Potential Flow",
+    course: "bernoulli-course",
+    level: 4,
+    summary: "Irrotational, incompressible flow obeys Laplace's equation, so sources, sinks, doublets and vortices superpose into flows around bodies, including the lift of a spinning cylinder.",
+    prereqs: ["bernoulli", "euler-equations", "laplacian", "curl"],
+    minutes: 50,
+    keywords: ["potential flow", "velocity potential", "stream function", "irrotational", "ideal flow", "source", "sink", "doublet", "rankine body", "flow around a cylinder", "magnus effect", "kutta-joukowski", "d'alembert's paradox", "superposition", "panel method", "inviscid flow"],
+  },
 
   // ── 20. Viscosity ────────────────────────────────────────────────────────
   {
@@ -978,6 +1011,16 @@ export const CONCEPTS: Concept[] = [
     prereqs: ["viscosity", "units-dimensions"],
     minutes: 25,
     keywords: ["reynolds number", "laminar", "turbulent", "transition", "similarity", "dimensionless"],
+  },
+  {
+    id: "dimensional-analysis",
+    title: "Dimensional Analysis & Similarity",
+    course: "reynolds-course",
+    level: 3,
+    summary: "The Buckingham Π theorem, the dimensionless groups of fluid mechanics, and how to run a scale-model test that predicts full size.",
+    prereqs: ["reynolds-number", "units-dimensions", "linear-systems"],
+    minutes: 45,
+    keywords: ["dimensional analysis", "buckingham pi", "pi theorem", "similarity", "similitude", "scale model", "model testing", "wind tunnel test", "towing tank", "ship model", "hull", "wave drag", "dimensionless group", "froude number", "weber number", "strouhal number", "scaling law", "nondimensionalization", "nondimensionalisation"],
   },
 
   // ── 22. Navier–Stokes ────────────────────────────────────────────────────
