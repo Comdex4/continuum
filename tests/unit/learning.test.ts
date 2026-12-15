@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { CONCEPTS, CONCEPT_BY_ID, COURSES } from "@/content/graph";
 import {
-  buildPath, findCycle, matchGoal, nextProbe, prerequisiteClosure, recordProbe, schedulePath, startDiagnostic, topoOrder,
+  buildPath, findCycle, nextProbe, prerequisiteClosure, recordProbe, schedulePath, startDiagnostic, topoOrder,
 } from "@/lib/learning/curriculum";
+import { analyzeGoal, groupMilestones, matchGoalTerms, uncoveredTerms } from "@/lib/learning/goals";
 import { computeProfile, type Evidence } from "@/lib/learning/mastery";
 import { gradeFromPerformance, newCard, retrievability, review, Rating } from "@/lib/learning/fsrs";
 
@@ -42,9 +43,40 @@ describe("paths", () => {
   });
 
   it("matches natural-language goals to concepts", () => {
-    expect(matchGoal("I want to understand the Navier-Stokes equations").map((m) => m.conceptId)).toContain("navier-stokes");
-    expect(matchGoal("Teach me how aircraft wings generate lift").map((m) => m.conceptId)).toContain("airfoil-lift");
-    expect(matchGoal("Prepare me for my calculus final: integrals").length).toBeGreaterThan(0);
+    const ids = (g: string) => matchGoalTerms(g).map((m) => m.conceptId);
+    expect(ids("I want to understand the Navier-Stokes equations")).toContain("navier-stokes");
+    expect(ids("Teach me how aircraft wings generate lift")).toContain("airfoil-lift");
+    expect(ids("Prepare me for my calculus final: integrals")).toContain("definite-integral");
+  });
+
+  it("matches whole words, not substrings", () => {
+    // "cyclist" contains "list"; it must not pull in the Python lists lesson.
+    expect(matchGoalTerms("understand the drag on a cyclist").map((m) => m.conceptId)).not.toContain("py-lists");
+  });
+
+  it("gives a multi-part research goal one destination per part, with evidence", () => {
+    const m = matchGoalTerms("My research project: simulate supersonic flow through a scramjet inlet with CFD and compare shock positions to oblique shock theory");
+    const ids = m.map((x) => x.conceptId);
+    expect(ids).toContain("shock-waves");
+    expect(ids).toContain("cfd-workflow");
+    expect(m.find((x) => x.conceptId === "shock-waves")!.evidence).toContain("oblique shock");
+  });
+
+  it("reports subject terms the catalogue does not cover", () => {
+    const a = analyzeGoal("heat transfer in a scramjet combustor");
+    expect(a.uncovered).toContain("scramjet");
+    expect(a.uncovered).not.toContain("heat");
+    expect(uncoveredTerms("my research project on boundary layers")).toEqual([]);
+  });
+
+  it("cuts a route into ordered milestones that cover it exactly", () => {
+    const plan = buildPath(["cfd-workflow", "shock-waves"], {});
+    const ms = groupMilestones(plan.order, { targets: plan.targets });
+    expect(ms.flatMap((m) => m.concepts)).toEqual(plan.order);
+    expect(ms.length).toBeGreaterThan(2);
+    expect(ms.length).toBeLessThanOrEqual(10);
+    for (const m of ms) expect(m.concepts).toContain(m.capstone);
+    expect(ms.flatMap((m) => m.targets).sort()).toEqual([...plan.targets].sort());
   });
 
   it("schedules within the daily budget", () => {

@@ -234,60 +234,7 @@ export function missingPrerequisites(id: string, progress: ProgressMap): string[
   return missing.sort((a, b) => DEPTH[b] - DEPTH[a]);
 }
 
-// ---------------------------------------------------------------------------
-// Goal matching (no AI): map natural language onto target concepts.
-// ---------------------------------------------------------------------------
-
-const STOP = new Set(
-  "a an the and or of to in on for from with me my i want teach help understand learn how what is are be about enough everything need needed do does can into through behind this that by as at it its scratch basics basic".split(
-    " ",
-  ),
-);
-
-function tokens(s: string): string[] {
-  return s
-    .toLowerCase()
-    .replace(/[–—-]/g, " ")
-    .replace(/[^a-z0-9∇∂ ]+/g, " ")
-    .split(/\s+/)
-    .filter((t) => t.length > 1 && !STOP.has(t));
-}
-
-export interface GoalMatch {
-  conceptId: string;
-  score: number;
-}
-
-/**
- * Score concepts against a goal by keyword overlap (title, keywords, course).
- * Returns the best matches, then prunes targets that are prerequisites of
- * other targets so the path aims at the most advanced intent.
- */
-export function matchGoal(goal: string, limit = 3): GoalMatch[] {
-  const g = goal.toLowerCase();
-  const gTokens = new Set(tokens(goal));
-  const scored: GoalMatch[] = [];
-  for (const c of CONCEPTS) {
-    let score = 0;
-    const title = c.title.toLowerCase();
-    if (g.includes(title.replace(/^the /, ""))) score += 6;
-    for (const k of c.keywords) {
-      const kl = k.toLowerCase();
-      if (kl.length > 3 && g.includes(kl)) score += kl.includes(" ") ? 4 : 3;
-    }
-    for (const t of tokens(c.title)) if (gTokens.has(t)) score += 1.5;
-    const course = COURSE_BY_ID[c.course];
-    for (const t of tokens(course.name)) if (gTokens.has(t)) score += 0.75;
-    if (score > 0) scored.push({ conceptId: c.id, score: score + c.level * 0.1 });
-  }
-  scored.sort((a, b) => b.score - a.score);
-  const top = scored.filter((s) => s.score >= Math.max(2, (scored[0]?.score ?? 0) * 0.45)).slice(0, limit * 2);
-  // Remove targets that another target already requires.
-  const pruned = top.filter(
-    (s) => !top.some((o) => o !== s && prerequisiteClosure([o.conceptId], false).has(s.conceptId)),
-  );
-  return pruned.slice(0, limit);
-}
+// Goal matching lives in ./goals (it depends on DEPTH and prerequisiteClosure above).
 
 // ---------------------------------------------------------------------------
 // Diagnostic placement: adaptive probing of the prerequisite graph.

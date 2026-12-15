@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { api, ApiError } from "@/lib/client/api";
 import type { PathPreview } from "@/lib/server/paths";
+import type { GoalInterpretation } from "@/app/api/plan-goal/route";
 import { PageHeader } from "@/components/ui";
 
 interface CatalogueItem {
@@ -26,6 +27,8 @@ interface Existing {
 }
 
 const EXAMPLES = [
+  "My research project: simulate supersonic flow through an engine inlet with CFD and compare the shock positions to oblique-shock theory",
+  "Write a Python solver for laminar pipe flow and validate it against the Poiseuille solution",
   "Understand how aircraft wings generate lift",
   "Learn the Navier–Stokes equations from scratch",
   "Get comfortable with the Reynolds number before my fluids exam",
@@ -52,7 +55,8 @@ export function PathPlanner({
   const [deadline, setDeadline] = useState("");
   const [useAi, setUseAi] = useState(ai);
   const [targets, setTargets] = useState<string[] | null>(null);
-  const [meta, setMeta] = useState<{ plannedBy: "graph" | "ai"; rationale?: string; note?: string } | null>(null);
+  const [meta, setMeta] = useState<{ plannedBy: "graph" | "ai"; rationale?: string; note?: string; evidence?: Record<string, string[]>; uncovered?: string[] } | null>(null);
+  const [openMilestone, setOpenMilestone] = useState<number | null>(null);
   const [preview, setPreview] = useState<PathPreview | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +85,7 @@ export function PathPlanner({
     setError(null);
     setPreview(null);
     try {
-      const r = await api<{ plannedBy: "graph" | "ai"; targets: string[]; rationale?: string; minutesPerDay?: number; note?: string }>("/api/plan-goal", {
+      const r = await api<GoalInterpretation>("/api/plan-goal", {
         method: "POST",
         body: { goal, useAi },
       });
@@ -108,7 +112,14 @@ export function PathPlanner({
     try {
       const p = await api<{ id: number }>("/api/paths", {
         method: "POST",
-        body: { goal, targets, minutesPerDay: preview.minutesPerDay, deadline: deadline || null, plannedBy: preview.plannedBy, rationale: preview.rationale },
+        body: {
+          goal,
+          targets,
+          minutesPerDay: preview.minutesPerDay,
+          deadline: deadline || null,
+          plannedBy: preview.plannedBy,
+          rationale: meta?.uncovered?.length ? `${preview.rationale} Not taught in Continuum yet: ${meta.uncovered.join(", ")}.` : preview.rationale,
+        },
       });
       router.push(`/paths/${p.id}?placement=1`);
     } catch (e) {
@@ -141,8 +152,8 @@ export function PathPlanner({
     <div className="mx-auto max-w-6xl px-6 pb-24">
       <PageHeader
         eyebrow="Paths"
-        title="Where do you want to get to?"
-        lede="Describe a goal in your own words. Continuum finds the concepts it requires, includes every prerequisite you haven’t shown you know, orders them, and schedules the work around spaced review."
+        title="What are you working toward?"
+        lede="Describe a goal in your own words: an exam, a skill, or a whole research project. Continuum finds the concepts it needs, adds every prerequisite you haven’t shown you know, orders them into milestones with a checkpoint exam each, and schedules the work around spaced review. It also tells you what your goal needs that it doesn’t teach."
       />
 
       <section className="mt-10 grid gap-px border border-line bg-line lg:grid-cols-[1fr_300px]">
@@ -152,8 +163,8 @@ export function PathPlanner({
           </label>
           <textarea
             id="goal"
-            className="field mt-3 min-h-[96px] w-full resize-y text-[16px] leading-relaxed"
-            placeholder="e.g. Understand turbulence well enough to read a CFD paper"
+            className="field mt-3 min-h-[120px] w-full resize-y text-[16px] leading-relaxed"
+            placeholder="e.g. For my research project I need to model turbulent flow over a wing in CFD and read papers on RANS models. Paste your project summary here if you like."
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             onKeyDown={(e) => {
@@ -205,8 +216,9 @@ export function PathPlanner({
           <div className="flex flex-wrap items-center gap-2">
             <p className="label mr-2">Destination{targets.length > 1 ? "s" : ""}</p>
             {targets.map((t) => (
-              <span key={t} className="chip text-fg">
+              <span key={t} className="chip text-fg" title={meta?.evidence?.[t]?.length ? `Matched: ${meta.evidence[t].join(", ")}` : undefined}>
                 {byId[t]?.title ?? t}
+                {meta?.evidence?.[t]?.length ? <span className="text-fg-4 normal-case tracking-normal">· “{meta.evidence[t].slice(0, 2).join("”, “")}”</span> : null}
                 <button
                   className="text-fg-4 hover:text-fg"
                   aria-label={`Remove ${byId[t]?.title}`}
@@ -245,6 +257,15 @@ export function PathPlanner({
             </div>
           </div>
           {meta?.note && <p className="mono mt-3 text-[11px] text-fg-4">{meta.note}</p>}
+          {meta?.uncovered && meta.uncovered.length > 0 && (
+            <div className="mt-4 max-w-3xl border-l border-accent pl-3 text-[13px] leading-relaxed text-fg-3">
+              <span className="text-fg-2">Not taught here: </span>
+              {meta.uncovered.join(", ")}.{" "}
+              <span className="text-fg-4">
+                The route covers the foundations these build on; for the topics themselves you’ll need outside sources. You can upload papers or notes to the Library and ask the tutor about them.
+              </span>
+            </div>
+          )}
         </section>
       )}
 
@@ -252,7 +273,7 @@ export function PathPlanner({
         <section className="fade-up mt-6 border border-line">
           <div className="grid gap-px border-b border-line bg-line md:grid-cols-4">
             {[
-              { k: "Concepts to learn", v: preview.plan.order.length },
+              { k: "Lessons · milestones", v: `${preview.plan.order.length} · ${preview.milestones.length}` },
               { k: "Already known", v: preview.plan.known.length },
               { k: "Estimated time", v: `${Math.round(preview.plan.totalMinutes / 60)} h` },
               { k: "Finish", v: finish ? `${new Date(finish).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${days} days` : "—" },
@@ -271,17 +292,43 @@ export function PathPlanner({
             <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-fg-2">{preview.rationale}</p>
           </div>
           <ol className="border-t border-line">
-            {preview.plan.order.map((id, i) => (
-              <li key={id} className="grid grid-cols-[40px_1fr_auto] items-center gap-4 border-b border-line px-6 py-2.5 last:border-b-0">
-                <span className="mono text-[11px] text-fg-4">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[14px] text-fg-2">
-                  {byId[id]?.title}
-                  {preview.plan.targets.includes(id) && <span className="ml-2 text-[11px] text-accent">◆ destination</span>}
-                  <span className="ml-3 text-[12px] text-fg-4">{byId[id]?.course}</span>
-                </span>
-                <span className="mono text-[11px] text-fg-4">~{Math.round((byId[id]?.minutes ?? 30) * 1.5)} min</span>
-              </li>
-            ))}
+            {preview.milestones.map((m) => {
+              const open = openMilestone === m.index;
+              return (
+                <li key={m.index} className="border-b border-line last:border-b-0">
+                  <button className="grid w-full grid-cols-[40px_1fr_auto] items-start gap-4 px-6 py-4 text-left hover:bg-white/[0.02]" onClick={() => setOpenMilestone(open ? null : m.index)} aria-expanded={open}>
+                    <span className="mono pt-1 text-[11px] text-fg-4">{String(m.index + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span className="text-[15px] text-fg">
+                        {m.title}
+                        {m.targets.length > 0 && <span className="ml-2 text-[11px] text-accent">◆ destination</span>}
+                      </span>
+                      <span className="mt-0.5 block text-[12px] text-fg-4">{m.courses.join(" · ")}</span>
+                      {m.outcome && <span className="mt-1.5 block max-w-3xl text-[13px] leading-relaxed text-fg-3">{m.outcome}</span>}
+                    </span>
+                    <span className="mono pt-1 text-right text-[11px] text-fg-4">
+                      {m.concepts.length} lessons · ~{Math.max(1, Math.round(m.minutes / 60))} h
+                      <span className="block">{open ? "▴" : "▾"}</span>
+                    </span>
+                  </button>
+                  {open && (
+                    <ol className="pb-3">
+                      {m.concepts.map((id) => (
+                        <li key={id} className="grid grid-cols-[40px_1fr_auto] items-center gap-4 px-6 py-1.5 pl-[88px]">
+                          <span />
+                          <Link href={`/learn/${id}`} className="text-[13.5px] text-fg-2 hover:text-fg">
+                            {byId[id]?.title}
+                            {preview.plan.targets.includes(id) && <span className="ml-2 text-[11px] text-accent">◆</span>}
+                            <span className="ml-3 text-[12px] text-fg-4">{byId[id]?.course}</span>
+                          </Link>
+                          <span className="mono text-[11px] text-fg-4">~{Math.round((byId[id]?.minutes ?? 30) * 1.5)} min</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </li>
+              );
+            })}
           </ol>
           <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-4">
             <button className="btn btn-primary" onClick={create} disabled={!!busy}>

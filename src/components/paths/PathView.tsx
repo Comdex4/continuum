@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { api, ApiError } from "@/lib/client/api";
 import type { MasteryState } from "@/lib/learning/mastery";
-import type { Probe } from "@/lib/server/paths";
+import type { MilestoneView, Probe } from "@/lib/server/paths";
 import type { ScheduleDay } from "@/lib/learning/curriculum";
 import { MasteryGlyph } from "@/components/MasteryGlyph";
 import { Markdown } from "@/components/Markdown";
@@ -42,6 +42,7 @@ interface Status {
   progress: number;
   projectedFinish: string | null;
   onTrack: boolean | null;
+  milestones: MilestoneView[];
 }
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -71,6 +72,20 @@ export function PathView({
     if (s === "archived") router.push("/paths");
     else router.refresh();
     setBusy(false);
+  };
+
+  const checkpoint = async (m: MilestoneView) => {
+    setBusy(true);
+    try {
+      const r = await api<{ exam: { id: number } }>("/api/exams", {
+        method: "POST",
+        body: { conceptIds: m.concepts, count: Math.min(12, Math.max(5, m.concepts.length)), minutes: 30, title: `Checkpoint · Milestone ${m.index + 1}: ${m.title}` },
+      });
+      router.push(`/exams/${r.exam.id}`);
+    } catch (e) {
+      alert(e instanceof ApiError ? e.message : String(e));
+      setBusy(false);
+    }
   };
 
   return (
@@ -127,30 +142,60 @@ export function PathView({
               See it in the universe →
             </Link>
           </div>
-          <ol className="relative mt-5">
-            <span className="absolute top-2 bottom-2 left-[5.5px] w-px bg-line-2" aria-hidden />
-            {status.order.map((id) => {
-              const c = concepts[id];
-              const isDone = doneSet.has(id);
-              const isNext = id === next;
+          <div className="mt-5 space-y-8">
+            {status.milestones.map((m) => {
+              const doneCount = m.concepts.filter((id) => doneSet.has(id)).length;
+              const complete = doneCount === m.concepts.length;
+              const current = !complete && (m.concepts.includes(next) || (!next && doneCount > 0));
               return (
-                <li key={id} className="relative">
-                  <Link href={`/learn/${id}`} className={clsx("group flex items-center gap-4 py-2", isNext && "-mx-3 bg-white/[0.03] px-3")}>
-                    <span className="relative z-[1] bg-bg">
-                      <MasteryGlyph state={c.state} />
+                <div key={m.index} className={clsx("border-l pl-5", current ? "border-accent/60" : complete ? "border-fg-3" : "border-line-2")}>
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <p className="mono text-[11px] tracking-[0.12em] text-fg-4 uppercase">Milestone {m.index + 1}</p>
+                    <h3 className={clsx("text-[17px]", complete ? "text-fg-3" : "text-fg")}>{m.title}</h3>
+                    <span className="mono ml-auto text-[11px] text-fg-4">
+                      {doneCount}/{m.concepts.length} · ~{Math.max(1, Math.round(m.minutes / 60))} h
                     </span>
-                    <span className={clsx("min-w-0 flex-1 text-[14px]", isDone ? "text-fg-3" : "text-fg-2 group-hover:text-fg", isNext && "text-fg")}>
-                      {c.title}
-                      {path.targets.includes(id) && <span className="ml-2 text-[11px] text-accent">◆</span>}
-                      {c.testedOut && <span className="mono ml-2 text-[10.5px] text-fg-4">placed out</span>}
-                    </span>
-                    {isNext && <span className="mono text-[10.5px] tracking-[0.12em] text-accent uppercase">Next</span>}
-                    <span className="mono hidden text-[11px] text-fg-4 sm:block">{c.course}</span>
-                  </Link>
-                </li>
+                  </div>
+                  <p className="mt-1 text-[12px] text-fg-4">{m.courses.join(" · ")}</p>
+                  {m.outcome && (
+                    <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-fg-3">
+                      <span className="text-fg-4">Goal: </span>
+                      {m.outcome}
+                    </p>
+                  )}
+                  <ol className="relative mt-3">
+                    <span className="absolute top-2 bottom-2 left-[5.5px] w-px bg-line-2" aria-hidden />
+                    {m.concepts.map((id) => {
+                      const c = concepts[id];
+                      const isDone = doneSet.has(id);
+                      const isNext = id === next;
+                      return (
+                        <li key={id} className="relative">
+                          <Link href={`/learn/${id}`} className={clsx("group flex items-center gap-4 py-1.5", isNext && "-mx-3 bg-white/[0.03] px-3")}>
+                            <span className="relative z-[1] bg-bg">
+                              <MasteryGlyph state={c.state} />
+                            </span>
+                            <span className={clsx("min-w-0 flex-1 text-[14px]", isDone ? "text-fg-3" : "text-fg-2 group-hover:text-fg", isNext && "text-fg")}>
+                              {c.title}
+                              {path.targets.includes(id) && <span className="ml-2 text-[11px] text-accent">◆</span>}
+                              {c.testedOut && <span className="mono ml-2 text-[10.5px] text-fg-4">placed out</span>}
+                            </span>
+                            {isNext && <span className="mono text-[10.5px] tracking-[0.12em] text-accent uppercase">Next</span>}
+                            <span className="mono hidden text-[11px] text-fg-4 sm:block">{c.course}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  {m.examinable && (
+                    <button className={clsx("btn btn-sm mt-3", !complete && "btn-ghost")} disabled={busy} onClick={() => checkpoint(m)}>
+                      {complete ? "Take the checkpoint exam" : "Checkpoint exam (when you're ready)"}
+                    </button>
+                  )}
+                </div>
               );
             })}
-          </ol>
+          </div>
         </section>
         <aside className="flex flex-col gap-px bg-line">
           <section className="bg-bg p-6">

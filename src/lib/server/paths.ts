@@ -2,13 +2,12 @@ import "server-only";
 import { and, desc, eq } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
 import { CONCEPT_BY_ID } from "@/content/graph";
-import { lessonMinutes, templatesFor } from "@/content/lessons";
+import { LESSONS, lessonMinutes, templatesFor } from "@/content/lessons";
 import { normalizeChoice } from "@/content/types";
 import {
   buildPath,
   frontier,
   isKnown,
-  matchGoal,
   minutesPerDayForDeadline,
   nextProbe,
   recordProbe,
@@ -18,6 +17,9 @@ import {
   type PathPlan,
 } from "@/lib/learning/curriculum";
 import { instantiate } from "@/lib/practice/generate";
+import { analyzeGoal, groupMilestones, type Milestone } from "@/lib/learning/goals";
+import { estimateMinutes } from "@/lib/learning/curriculum";
+import { CODE_LESSONS } from "@/content/code";
 import { randomSeed } from "@/lib/practice/rng";
 import { allProgress, markTestedOut, recordEvidence, submitAttempt, toProgressMap } from "./progress";
 import type { LearnerResponse } from "@/lib/practice/verify";
@@ -29,13 +31,33 @@ export interface PathPreview {
   schedule: ReturnType<typeof schedulePath>;
   plannedBy: "graph" | "ai";
   rationale: string;
+  milestones: MilestoneView[];
+}
+
+export interface MilestoneView extends Milestone {
+  /** What finishing the milestone lets you do: the capstone lesson's objective. */
+  outcome: string | null;
+  /** Whether a timed checkpoint exam can be drawn from the milestone's concepts. */
+  examinable: boolean;
+}
+
+export function objectiveOf(id: string): string | null {
+  return LESSONS[id]?.objective ?? CODE_LESSONS[id]?.objective ?? null;
+}
+
+export function milestonesFor(order: string[], targets: string[], lm: Record<string, number> = lessonMinutes()): MilestoneView[] {
+  return groupMilestones(order, { targets, minutesOf: (id) => estimateMinutes(id, lm[id]) }).map((m) => ({
+    ...m,
+    outcome: objectiveOf(m.targets.at(-1) ?? m.capstone),
+    examinable: m.concepts.some((id) => templatesFor(id).length > 0),
+  }));
 }
 
 export async function previewPath(
   userId: string,
   input: { goal: string; targets?: string[]; minutesPerDay?: number; deadline?: string | null; rationale?: string; plannedBy?: "graph" | "ai" },
 ): Promise<PathPreview> {
-  const targets = input.targets?.filter((t) => CONCEPT_BY_ID[t]) ?? matchGoal(input.goal).map((m) => m.conceptId);
+  const targets = input.targets?.filter((t) => CONCEPT_BY_ID[t]) ?? analyzeGoal(input.goal).matches.map((m) => m.conceptId);
   if (!targets.length) throw new Error("Couldn't match that goal to anything in the catalogue. Try naming a topic, e.g. “Navier–Stokes equations”.");
   const progress = toProgressMap(await allProgress(userId));
   const lm = lessonMinutes();
@@ -52,6 +74,7 @@ export async function previewPath(
     schedule: schedulePath(plan, { minutesPerDay, lessonMinutes: lm }),
     plannedBy: input.plannedBy ?? (input.targets ? "ai" : "graph"),
     rationale,
+    milestones: milestonesFor(plan.order, plan.targets, lm),
   };
 }
 
@@ -130,6 +153,7 @@ export async function pathStatus(userId: string, path: PathRow) {
     remainingMinutes,
     schedule,
     progress: order.length ? done.length / order.length : 1,
+    milestones: milestonesFor(order, path.targets, lm),
     projectedFinish: schedule.at(-1)?.date ?? null,
     onTrack: path.deadline ? !schedule.length || new Date(schedule.at(-1)!.date) <= path.deadline : null,
   };

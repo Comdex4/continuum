@@ -234,14 +234,15 @@ export async function explainStream(userId: string, input: { action: ExplainActi
 // ---------------------------------------------------------------------------
 
 const GoalSchema = z.object({
-  targets: z.array(z.string()).min(1).max(5),
+  targets: z.array(z.string()).min(1).max(8),
   rationale: z.string(),
+  uncovered: z.array(z.string()).max(12).optional(),
   minutesPerDay: z.number().int().min(10).max(240).optional(),
 });
 
 export async function interpretGoal(userId: string, goal: string) {
   const catalogue = CONCEPTS.map((c) => `${c.id} | ${c.title} | ${COURSE_BY_ID[c.course].name}`).join("\n");
-  const system = `You map a learner's goal onto target concepts in a fixed catalogue. Choose the most advanced concepts that capture the goal (prerequisites are added automatically, so don't list them). Reply with JSON only: {"targets": [concept ids], "rationale": "one or two sentences addressed to the learner", "minutesPerDay": optional integer if the goal implies a time budget}.`;
+  const system = `You map a learner's goal onto target concepts in a fixed catalogue. Choose the most advanced concepts that capture the goal, one for each distinct part of it (prerequisites are added automatically, so don't list them). A goal may be a whole research project: cover each technical area it needs that the catalogue has. Also list, honestly, the topics the goal needs that the catalogue does not cover. Reply with JSON only: {"targets": [up to 8 concept ids], "rationale": "one or two sentences addressed to the learner", "uncovered": ["short topic names the catalogue lacks"], "minutesPerDay": optional integer if the goal implies a time budget}.`;
   const { text } = await completeChat(userId, {
     task: "plan",
     system,

@@ -924,7 +924,7 @@ export const CONCEPTS: Concept[] = [
     summary: "A wing turns the flow downward; the resulting pressure difference, lower above and higher below, is lift: L = ½ρV²SC_L.",
     prereqs: ["bernoulli", "newtons-laws", "trigonometry", "velocity-field"],
     minutes: 30,
-    keywords: ["lift", "airfoil", "wing", "angle of attack", "lift coefficient", "aircraft", "kutta"],
+    keywords: ["lift", "airfoil", "wing", "angle of attack", "lift coefficient", "aircraft", "kutta", "aerodynamics", "aerofoil"],
   },
   {
     id: "lift-drag-coefficients",
@@ -934,7 +934,7 @@ export const CONCEPTS: Concept[] = [
     summary: "Dimensionless C_L and C_D let wind-tunnel data scale to full aircraft; drag polars and L/D ratio.",
     prereqs: ["airfoil-lift", "reynolds-number", "flow-separation"],
     minutes: 35,
-    keywords: ["drag coefficient", "lift coefficient", "drag polar", "L/D", "induced drag"],
+    keywords: ["drag coefficient", "lift coefficient", "drag polar", "L/D", "induced drag", "aerodynamics", "glide ratio"],
   },
   {
     id: "compressible-flow",
