@@ -15,6 +15,10 @@ describe("numeric verification", () => {
     expect(verifyNumeric(spec, "12.5 kPa").correct).toBe(true);
     expect(verifyNumeric(spec, "12.5 kpa").correct).toBe(true);
     expect(parseQuantity("3.6 km/h", "m/s").value).toBeCloseTo(1, 6);
+    // "min" is also a mathjs function; as a unit it must not be read as a call.
+    expect(parseQuantity("8.5 min", "minute").value).toBeCloseTo(8.5, 6);
+    expect(parseQuantity("2 hr", "minute").value).toBeCloseTo(120, 6);
+    expect(parseQuantity("90 s", "minute").value).toBeCloseTo(1.5, 6);
   });
 
   it("flags incompatible units as a unit error", () => {

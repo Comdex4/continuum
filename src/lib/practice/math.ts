@@ -39,6 +39,9 @@ const UNIT_ALIASES: [RegExp, string][] = [
   [/\bkn\b/g, "kN"],
   [/\bn\b(?!\w)/g, "N"],
   [/\bsec\b/g, "s"],
+  // "5 min" would otherwise parse as a call to the min() function.
+  [/\bmins?\b(?!\s*\()/g, "minute"],
+  [/\bhrs?\b/g, "hour"],
   [/\bm\/sec\b/g, "m/s"],
   [/\bm3\/s\b/g, "m^3/s"],
   [/\bm2\b/g, "m^2"],
