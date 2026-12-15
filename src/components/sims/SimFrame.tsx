@@ -348,7 +348,9 @@ export function drawGrid(ctx: CanvasRenderingContext2D, a: Axes, opts: { xLabel?
 
 function fmtTick(v: number) {
   const r = Math.abs(v) < 1e-9 ? 0 : v;
-  return Math.abs(r) >= 1000 || (Math.abs(r) < 0.01 && r !== 0) ? r.toExponential(0) : `${+r.toFixed(3)}`;
+  const a = Math.abs(r);
+  if (a >= 1e5 || (a < 0.01 && r !== 0)) return (+r.toPrecision(6)).toExponential();
+  return a >= 1000 ? `${Math.round(r)}` : `${+r.toFixed(3)}`;
 }
 
 export function plotFn(ctx: CanvasRenderingContext2D, a: Axes, f: (x: number) => number, color = INK.fg, width = 1.5, dash?: number[]) {

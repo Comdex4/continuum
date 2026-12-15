@@ -9,8 +9,8 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Area | Status | Notes |
 |---|---|---|
 | Learning science basis | Done | [RESEARCH.md](RESEARCH.md) maps each principle to features |
-| Concept graph | Done (demo content) | 82 concepts, 30 courses, 5 subjects, from algebra to CFD and turbulence modelling |
-| Authored lessons | 82 of 82 | Every concept has a 10-stage lesson, problem templates with misconceptions (416 in all, at least one transfer template per concept) and an instrument. |
+| Concept graph | Done (demo content) | 87 concepts, 31 courses, 5 subjects, from algebra to CFD and turbulence modelling |
+| Authored lessons | 87 of 87 | Every concept has a 10-stage lesson, problem templates with misconceptions (446 in all, at least one transfer template per concept) and an instrument. |
 | Problem engine and verification | Done | Seeded templates; numeric with units, expressions, choice; misconception matching; error classification |
 | Mastery model | Done | Six states from evidence; delayed-recall requirement for *mastered*; lapse on failed review |
 | FSRS scheduling | Done | Concepts and flashcards; adjustable target retention |
@@ -20,7 +20,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Practice | Done | Adaptive single-concept and interleaved mixed sets |
 | Review | Done | Fresh problems for concepts, check/recall fallback, flashcards with keyboard rating |
 | Paths | Done | Goal interpretation (whole-word, coverage-based graph matching or AI), research-project goals, milestones with outcomes and checkpoint exams, uncovered-topic report, placement diagnostic, schedule, multiple paths |
-| Simulations | 50 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
+| Simulations | 55 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
 | Notes | Done | Links, backlinks, tags, autosave, versions, cloze and Q/A cards, Markdown export |
 | Library | Done | PDF/Markdown/text upload, BM25 search, reader, page-cited tutor answers, path from document |
 | Practice exams | Done | Timed, auto-marked, results with error analysis and remediation |
@@ -35,7 +35,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 
 ## Demonstration content vs. capability
 
-Demonstration content: the concept graph, the 82 authored lessons, their 416 problem templates and the 50 instruments. They exist to show the system end to end in one connected domain.
+Demonstration content: the concept graph, the 87 authored lessons, their 446 problem templates and the 55 instruments. They exist to show the system end to end in one connected domain.
 
 Capability: everything that operates on content (verification, scheduling, mastery, planning, universe layout, notes, documents, exams, tutoring, provider management) is general and works with any concept graph authored in the same format.
 
