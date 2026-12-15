@@ -67,13 +67,17 @@ import * as stability from "./stability-cfl";
 import * as finiteVolume from "./finite-volume";
 import * as pvCoupling from "./pressure-velocity-coupling";
 import * as cfdWorkflow from "./cfd-workflow";
+import * as liftDrag from "./lift-drag-coefficients";
+import * as compressible from "./compressible-flow";
+import * as shocks from "./shock-waves";
+import * as stabilityAero from "./aircraft-stability";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, pyNumerics, finiteDiff, numOdes, stability, finiteVolume, pvCoupling, cfdWorkflow, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, pyNumerics, finiteDiff, numOdes, stability, finiteVolume, pvCoupling, cfdWorkflow, lift, liftDrag, compressible, shocks, stabilityAero];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 

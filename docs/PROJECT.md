@@ -2,7 +2,7 @@
 
 The persistent progress record for Continuum: what exists, what is demonstration content, what is missing, and what comes next. Update it with every significant change.
 
-*Last updated: 13 December 2026.*
+*Last updated: 15 December 2026.*
 
 ## Status by area
 
@@ -10,7 +10,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 |---|---|---|
 | Learning science basis | Done | [RESEARCH.md](RESEARCH.md) maps each principle to features |
 | Concept graph | Done (demo content) | 72 concepts, 27 courses, 5 subjects, from algebra to CFD and turbulence modelling |
-| Authored lessons | 9 of 72 | Derivative, partial derivative, density and pressure, hydrostatics, continuity, Bernoulli, viscosity, Reynolds number, airfoil lift. Each has 10 stages, problem templates with misconceptions, and an instrument. |
+| Authored lessons | 72 of 72 | Every concept has a 10-stage lesson, problem templates with misconceptions (356 in all, at least one transfer template per concept) and an instrument. |
 | Problem engine and verification | Done | Seeded templates; numeric with units, expressions, choice; misconception matching; error classification |
 | Mastery model | Done | Six states from evidence; delayed-recall requirement for *mastered*; lapse on failed review |
 | FSRS scheduling | Done | Concepts and flashcards; adjustable target retention |
@@ -20,7 +20,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Practice | Done | Adaptive single-concept and interleaved mixed sets |
 | Review | Done | Fresh problems for concepts, check/recall fallback, flashcards with keyboard rating |
 | Paths | Done | Goal interpretation (graph or AI), preview, placement diagnostic, schedule, multiple paths |
-| Simulations | 9 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
+| Simulations | 40 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
 | Notes | Done | Links, backlinks, tags, autosave, versions, cloze and Q/A cards, Markdown export |
 | Library | Done | PDF/Markdown/text upload, BM25 search, reader, page-cited tutor answers, path from document |
 | Practice exams | Done | Timed, auto-marked, results with error analysis and remediation |
@@ -30,12 +30,12 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Settings and data | Done | Keys, routing, costs, budget, learning preferences, export, reset |
 | Tests | Unit: engines and content. E2E: main flows | See `tests/` |
 | Showcase site | Done | Static page in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml` |
-| Coding workspace | Not started | Planned: Pyodide in a Web Worker |
+| Coding workspace | Done | Python track (37 lessons, 237 exercises, 74-problem set), VS Code-style editor, sandboxed Web Worker runners for Python, JavaScript and TypeScript |
 | Accounts | Not started | Data model is multi-user ready |
 
 ## Demonstration content vs. capability
 
-Demonstration content: the concept graph, the nine authored lessons, their problem templates and the nine simulations. They exist to show the system end to end in one connected domain.
+Demonstration content: the concept graph, the 72 authored lessons, their 356 problem templates and the 40 instruments. They exist to show the system end to end in one connected domain.
 
 Capability: everything that operates on content (verification, scheduling, mastery, planning, universe layout, notes, documents, exams, tutoring, provider management) is general and works with any concept graph authored in the same format.
 
@@ -44,7 +44,7 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 ## Known limitations
 
 1. **No authentication.** Single local user. Do not expose a deployment publicly without an authenticating proxy (see [DEPLOYMENT.md](DEPLOYMENT.md)).
-2. **63 concepts lack authored lessons and templates.** Their practice relies on AI-generated lessons and check questions; AI-generated items are not machine-verified.
+2. **AI-generated items are not machine-verified.** Authored lessons and templates are; lessons or questions an AI provider generates (for uploaded documents or new goals) are labelled as such.
 3. **Code runs and is graded in the browser.** Python (Pyodide), JavaScript and TypeScript run in a Web Worker per language with the network blocked and a time limit that terminates the worker; nothing runs on the server. Because grading is client-side, a determined learner can fake a pass on their own machine. Memory is not hard-capped beyond the browser's own limits. CFD notebooks (NumPy, Matplotlib) are not built yet.
 4. **Expression checking is numerical**, by random evaluation. It is robust for algebraic equivalence but does not check form (for example "simplified") and can be fooled by expressions that agree only on the sampled domain.
 5. **PDF extraction is text-only.** Equations in PDFs often extract poorly; scanned PDFs without a text layer are not OCR'd.
