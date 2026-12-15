@@ -7,10 +7,13 @@ const FNS = [
   { name: "sin x", f: Math.sin, d: Math.cos, y: [-1.8, 1.8] },
   { name: "x³ − 3x", f: (x: number) => x ** 3 - 3 * x, d: (x: number) => 3 * x * x - 3, y: [-4.5, 4.5] },
   { name: "eˣ / 4", f: (x: number) => Math.exp(x) / 4, d: (x: number) => Math.exp(x) / 4, y: [-0.8, 4.5] },
+  { name: "sin(x²)", f: (x: number) => Math.sin(x * x), d: (x: number) => 2 * x * Math.cos(x * x), y: [-1.8, 1.8] },
+  { name: "x sin x", f: (x: number) => x * Math.sin(x), d: (x: number) => Math.sin(x) + x * Math.cos(x), y: [-2.5, 2.5] },
+  { name: "x / (1 + x²)", f: (x: number) => x / (1 + x * x), d: (x: number) => (1 - x * x) / (1 + x * x) ** 2, y: [-0.9, 0.9] },
 ];
 
 const SPECS: ParamSpec[] = [
-  { key: "fn", label: "Function", min: 0, max: 3, step: 1, options: FNS.map((f, i) => ({ value: i, label: f.name })) },
+  { key: "fn", label: "Function", min: 0, max: FNS.length - 1, step: 1, options: FNS.map((f, i) => ({ value: i, label: f.name })) },
   { key: "x", label: "Point P", min: -2.5, max: 2.5, step: 0.01, format: (v) => `x = ${v.toFixed(2)}` },
   { key: "h", label: "Step h", min: -2, max: 2, step: 0.001, format: (v) => `h = ${v.toFixed(3)}` },
 ];

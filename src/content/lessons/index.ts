@@ -14,13 +14,19 @@ import * as trig from "./trigonometry";
 import * as units from "./units-dimensions";
 import * as functions from "./functions-graphs";
 import * as rate from "./rate-of-change";
+import * as vectors from "./vectors-basics";
+import * as dot from "./dot-product";
+import * as cross from "./cross-product";
+import * as limits from "./limits";
+import * as diffRules from "./differentiation-rules";
+import * as linApprox from "./linear-approximation";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, derivative, partialDerivative, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, partialDerivative, densityPressure, hydrostatic, continuity, bernoulli, viscosity, reynolds, lift];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 

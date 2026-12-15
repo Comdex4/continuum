@@ -16,6 +16,8 @@ const limitedParse = math.parse.bind(math);
 
 math.import(
   {
+    // Learners write the natural log as ln(x); mathjs calls it log(x).
+    ln: (x: number) => Math.log(x),
     import: disabled("import"),
     createUnit: disabled("createUnit"),
     reviver: disabled("reviver"),
