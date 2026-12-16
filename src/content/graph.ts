@@ -76,6 +76,8 @@ export const COURSES: Course[] = [
   { id: "cfd", subject: "computation", order: 26, name: "Computational Fluid Dynamics", description: "Solving the flow equations on a computer." },
   { id: "applied-aero", subject: "aerospace", order: 27, name: "Applied Aerospace", description: "Lift, drag, compressibility and stability." },
   ...PROGRAMMING_COURSES,
+  // Batch O: signals and spectral analysis
+  { id: "signals", subject: "mathematics", order: 7.9, name: "Signals & Spectral Analysis", description: "Sampling, transforms, spectra, filters and correlation: turning measured signals into frequencies, time scales and delays." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1225,6 +1227,127 @@ export const CONCEPTS: Concept[] = [
     keywords: ["stability", "static margin", "neutral point", "pitch", "trim", "aircraft dynamics"],
   },
   ...PROGRAMMING_CONCEPTS,
+  // Batch O: signals and spectral analysis
+  {
+    id: "sampling-aliasing",
+    title: "Sampling & Aliasing",
+    course: "signals",
+    level: 3,
+    summary: "Turning a continuous signal into samples: the Nyquist limit of half the sampling rate, how faster components fold into false aliases, anti-aliasing filters and quantisation.",
+    prereqs: ["fourier-series"],
+    minutes: 45,
+    keywords: ["aliasing", "alias frequency", "nyquist frequency", "nyquist rate", "nyquist limit", "nyquist theorem", "sampling theorem", "sampling rate", "sampling frequency", "sample rate", "anti aliasing", "anti aliasing filter", "undersampling", "oversampling", "analog to digital", "analogue to digital", "adc", "quantization error", "quantisation error", "quantization noise", "bit depth", "wagon wheel effect"],
+    check: {
+      type: "choice",
+      prompt: "A 130 Hz oscillation is sampled at 200 samples per second. At what frequency does it appear in the samples?",
+      options: [
+        { text: "70 Hz", correct: true },
+        { text: "130 Hz", errorType: "conceptual" },
+        { text: "330 Hz", errorType: "conceptual" },
+        { text: "100 Hz", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "fourier-transform",
+    title: "The Fourier Transform",
+    course: "signals",
+    level: 4,
+    summary: "Spectra of signals that never repeat: the continuous transform and its inverse, transform pairs, the trade-off between duration and bandwidth, shifts, convolution and Parseval's theorem.",
+    prereqs: ["fourier-series"],
+    minutes: 50,
+    keywords: ["fourier transform", "continuous fourier transform", "inverse fourier transform", "fourier integral", "fourier pair", "transform pair", "convolution", "convolution theorem", "time bandwidth product", "parseval", "parsevals theorem", "sinc", "sinc function"],
+    check: {
+      type: "choice",
+      prompt: "A rectangular pulse lasting 2 ms has a spectrum whose first zero is at:",
+      options: [
+        { text: "500 Hz", correct: true },
+        { text: "250 Hz", errorType: "conceptual" },
+        { text: "2 kHz", errorType: "unit" },
+        { text: "1 kHz", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "dft-fft",
+    title: "The DFT & FFT",
+    course: "signals",
+    level: 4,
+    summary: "The transform of N samples: frequency bins spaced by the sampling rate over N, recovering amplitudes, spectral leakage and zero padding, and the fast algorithm that needs only N log N operations.",
+    prereqs: ["sampling-aliasing", "fourier-transform"],
+    minutes: 50,
+    keywords: ["discrete fourier transform", "dft", "fast fourier transform", "fft", "rfft", "frequency resolution", "frequency bin", "spectral leakage", "zero padding", "cooley tukey"],
+    check: {
+      type: "choice",
+      prompt: "A 4096-point FFT of data sampled at 8192 Hz gives frequency bins spaced by:",
+      options: [
+        { text: "2 Hz", correct: true },
+        { text: "1 Hz", errorType: "conceptual" },
+        { text: "0.5 Hz", errorType: "algebraic" },
+        { text: "4096 Hz", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "power-spectra",
+    title: "Power Spectra & Windowing",
+    course: "signals",
+    level: 4,
+    summary: "Estimating how a noisy signal's variance is spread over frequency: periodograms, window functions, segment averaging, noise floors, and dominant peaks such as vortex shedding in a velocity record.",
+    prereqs: ["dft-fft", "normal-distribution"],
+    minutes: 50,
+    keywords: ["power spectrum", "power spectra", "power spectral density", "psd", "periodogram", "welch", "welch method", "welchs method", "spectral estimation", "spectrum analyzer", "spectrum analyser", "window function", "hann window", "hanning window", "hamming window", "spectral averaging", "dominant frequency", "peak frequency", "noise floor"],
+    check: {
+      type: "choice",
+      prompt: "Averaging the periodograms of 16 independent segments of a noise record reduces the scatter of each spectral estimate by a factor of about:",
+      options: [
+        { text: "4", correct: true },
+        { text: "16", errorType: "conceptual" },
+        { text: "2", errorType: "arithmetic" },
+        { text: "1: averaging only changes the resolution", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "digital-filters",
+    title: "Digital Filters",
+    course: "signals",
+    level: 4,
+    summary: "Moving averages and exponential smoothing as filters: frequency response, cutoff, phase lag and delay, high-pass filtering of drift, steeper Butterworth designs and zero-phase filtering.",
+    prereqs: ["sampling-aliasing", "fourier-transform", "first-order-odes"],
+    minutes: 50,
+    keywords: ["digital filter", "moving average", "moving average filter", "exponential smoothing", "exponential moving average", "smoothing filter", "high pass filter", "fir filter", "iir filter", "butterworth", "butterworth filter", "digital signal processing", "dsp", "zero phase filter", "filtfilt", "savitzky golay"],
+    check: {
+      type: "choice",
+      prompt: "A moving average over 10 samples, applied to data recorded at 1 kHz, completely removes which frequency?",
+      options: [
+        { text: "100 Hz", correct: true },
+        { text: "10 Hz", errorType: "conceptual" },
+        { text: "50 Hz", errorType: "conceptual" },
+        { text: "1 kHz", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "correlation",
+    title: "Correlation & Time Delay",
+    course: "signals",
+    level: 4,
+    summary: "Auto- and cross-correlation: measuring the time delay between two sensors, locating the peak between samples, how noise and bandwidth limit the estimate, and integral time scales.",
+    prereqs: ["dft-fft", "random-variables"],
+    minutes: 50,
+    keywords: ["cross correlation", "autocorrelation", "auto correlation", "autocorrelation function", "correlation function", "correlation peak", "xcorr", "time delay estimation", "delay estimation", "integral time scale", "matched filter", "correlation flowmeter", "wiener khinchin", "leak detection"],
+    check: {
+      type: "choice",
+      prompt: "Two sensors sit 0.2 m apart along a flow. At the cross-correlation peak the downstream signal lags the upstream one by 25 ms. What speed does this imply?",
+      options: [
+        { text: "8 m/s", correct: true },
+        { text: "0.125 m/s", errorType: "algebraic" },
+        { text: "0.005 m/s", errorType: "algebraic" },
+        { text: "16 m/s", errorType: "arithmetic" },
+      ],
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
