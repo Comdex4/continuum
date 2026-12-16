@@ -46,6 +46,8 @@ export const COURSE_TASKS: Record<string, string> = {
   "py-practice": "Turn your project's calculation into a small, tested module with functions and docstrings.",
   algorithms: "Find the slowest part of your project's code and improve its complexity, measuring the speed-up.",
   "sci-python": "Reproduce one calculation from your project in NumPy, plot it with labelled axes and units, and check it against a hand estimate or a known solution.",
+  // Batch O: signals and spectral analysis
+  signals: "Record or simulate a signal from your project at well over twice its highest frequency, compute its averaged power spectrum, and report the dominant frequencies with their resolution.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

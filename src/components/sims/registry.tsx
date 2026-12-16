@@ -72,6 +72,13 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   reynolds: dynamic(() => import("./ReynoldsSim"), { ssr: false, loading }),
   airfoil: dynamic(() => import("./AirfoilSim"), { ssr: false, loading }),
   orbit: dynamic(() => import("./OrbitSim"), { ssr: false, loading }),
+  // Batch O: signals and spectral analysis
+  "aliasing-scope": dynamic(() => import("./AliasingScopeSim"), { ssr: false, loading }),
+  "fourier-pairs": dynamic(() => import("./FourierPairsSim"), { ssr: false, loading }),
+  "dft-bins": dynamic(() => import("./DftBinsSim"), { ssr: false, loading }),
+  "spectrum-analyser": dynamic(() => import("./SpectrumAnalyserSim"), { ssr: false, loading }),
+  "digital-filter": dynamic(() => import("./DigitalFilterSim"), { ssr: false, loading }),
+  "xcorr-delay": dynamic(() => import("./XcorrDelaySim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */
