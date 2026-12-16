@@ -9,8 +9,8 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Area | Status | Notes |
 |---|---|---|
 | Learning science basis | Done | [RESEARCH.md](RESEARCH.md) maps each principle to features |
-| Concept graph | Done (demo content) | 96 concepts, 33 courses, 5 subjects, from algebra, statistics, Fourier analysis and control through mechanics, waves, thermodynamics, heat transfer and electromagnetism to similarity, potential flow, CFD and turbulence modelling |
-| Authored lessons | 96 of 96 | Every concept has a 10-stage lesson, problem templates with misconceptions (502 in all, at least one transfer template per concept) and an instrument. |
+| Concept graph | Done (demo content) | 133 concepts, 44 courses, 5 subjects, from algebra, statistics, signals, complex analysis, tensors and control through statics, mechanics of materials, waves, optics, modern physics, thermodynamics, heat transfer and electromagnetism to experimental fluid mechanics, similarity, potential flow, propulsion, flight mechanics, numerical analysis, CFD and turbulence modelling |
+| Authored lessons | 133 of 133 | Every concept has a 10-stage lesson, problem templates with misconceptions (762 in all, at least one transfer template per concept) and an instrument. |
 | Problem engine and verification | Done | Seeded templates; numeric with units, expressions, choice; misconception matching; error classification |
 | Mastery model | Done | Six states from evidence; delayed-recall requirement for *mastered*; lapse on failed review |
 | FSRS scheduling | Done | Concepts and flashcards; adjustable target retention |
@@ -20,7 +20,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Practice | Done | Adaptive single-concept and interleaved mixed sets |
 | Review | Done | Fresh problems for concepts, check/recall fallback, flashcards with keyboard rating |
 | Paths | Done | Goal interpretation (whole-word, coverage-based graph matching or AI), research-project goals, milestones with outcomes and checkpoint exams, placement diagnostic, schedule, multiple paths. Research plans: built-in project tasks per milestone plus a final "apply it" stage, tickable; editable beyond-the-catalogue topics (acronym detection); Markdown plan export with week-by-week schedule; with AI, tasks tailored to the project and drafted lessons for outside topics (unreviewed, stored once) |
-| Simulations | 64 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
+| Simulations | 101 instruments | See [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md) §4 |
 | Notes | Done | Links, backlinks, tags, autosave, versions, cloze and Q/A cards, Markdown export |
 | Library | Done | PDF/Markdown/text upload, BM25 search, reader, page-cited tutor answers, path from document |
 | Practice exams | Done | Timed, auto-marked, results with error analysis and remediation |
@@ -30,12 +30,12 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Settings and data | Done | Keys, routing, costs, budget, learning preferences, export, reset |
 | Tests | Unit: engines and content. E2E: main flows | See `tests/` |
 | Showcase site | Done | Static page in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml` |
-| Coding workspace | Done | Python track and Scientific Python course (45 lessons, 292 exercises, 74-problem set), VS Code-style editor, sandboxed Web Worker runners for Python, JavaScript and TypeScript; NumPy, Matplotlib and SciPy load on first import and figures render under the output |
+| Coding workspace | Done | Python track, Scientific Python, CFD in Python, pandas, SymPy and scikit-learn courses (69 lessons, 439 exercises, 74-problem set), VS Code-style editor, sandboxed Web Worker runners for Python, JavaScript and TypeScript; NumPy, Matplotlib, SciPy, pandas, SymPy and scikit-learn load on first import and figures render under the output |
 | Accounts | Not started | Data model is multi-user ready |
 
 ## Demonstration content vs. capability
 
-Demonstration content: the concept graph, the 96 authored lessons, their 502 problem templates and the 64 instruments. They exist to show the system end to end in one connected domain.
+Demonstration content: the concept graph, the 133 authored lessons, their 762 problem templates and the 101 instruments. They exist to show the system end to end in one connected domain.
 
 Capability: everything that operates on content (verification, scheduling, mastery, planning, universe layout, notes, documents, exams, tutoring, provider management) is general and works with any concept graph authored in the same format.
 
@@ -62,8 +62,8 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 
 ### Next (Phase 3)
 
-1. Content gaps still open: complex potentials and conformal mapping beyond the airfoil instrument, numerical linear algebra and optimisation, and modern physics (optics, quantum, relativity). The graph now runs through statistics, complex numbers and Fourier analysis, Laplace transforms and feedback control, oscillations and waves, rotational dynamics, the second law, heat transfer, electricity and magnetism, dimensional analysis and similarity, and potential flow.
-2. Scientific coding, next steps: 2-D incompressible flow exercises (lid-driven cavity with pressure projection), a convection–diffusion grid-convergence study, and longer-running notebooks that are not bound by the 8-second limit. NumPy, Matplotlib and SciPy already run in the sandbox, with a course up to 1-D diffusion and Laplace/Poisson solvers.
+1. Content gaps still open: compressible-flow and combustion depth for propulsion, aerospace structures, turbulence measurement and spectra beyond the hot-wire lesson, finite elements, and electromagnetism beyond the introductory course. The graph now runs through statistics, signals and spectra, complex analysis and conformal mapping, tensors, Laplace transforms and feedback control, statics and mechanics of materials, optics and modern physics, experimental fluid mechanics, numerical analysis, propulsion and flight mechanics.
+2. Scientific coding, next steps: longer-running notebooks that are not bound by the 8-second limit, and 3-D or unstructured-mesh exercises. NumPy, Matplotlib, SciPy, pandas, SymPy and scikit-learn already run in the sandbox, and the CFD in Python course reaches pressure projection and a lid-driven cavity.
 3. AI-generated problems with a machine-checkable answer spec, verified before they are shown.
 4. Semantic search over documents with embeddings, alongside BM25.
 5. Light theme; mobile refinement.
