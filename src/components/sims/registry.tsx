@@ -72,6 +72,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   reynolds: dynamic(() => import("./ReynoldsSim"), { ssr: false, loading }),
   airfoil: dynamic(() => import("./AirfoilSim"), { ssr: false, loading }),
   orbit: dynamic(() => import("./OrbitSim"), { ssr: false, loading }),
+  // Batch T: ODE systems, complex analysis, conformal mapping, index notation, tensors
+  "phase-portrait": dynamic(() => import("./PhasePortraitSim"), { ssr: false, loading }),
+  "complex-potential": dynamic(() => import("./ComplexPotentialSim"), { ssr: false, loading }),
+  "conformal-map": dynamic(() => import("./ConformalMapSim"), { ssr: false, loading }),
+  "einstein-summation": dynamic(() => import("./EinsteinSummationSim"), { ssr: false, loading }),
+  "tensor-mohr": dynamic(() => import("./TensorMohrSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

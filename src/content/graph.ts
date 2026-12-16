@@ -75,6 +75,9 @@ export const COURSES: Course[] = [
   { id: "numerical-methods", subject: "computation", order: 25, name: "Numerical Methods", description: "Turning continuous equations into computations." },
   { id: "cfd", subject: "computation", order: 26, name: "Computational Fluid Dynamics", description: "Solving the flow equations on a computer." },
   { id: "applied-aero", subject: "aerospace", order: 27, name: "Applied Aerospace", description: "Lift, drag, compressibility and stability." },
+  // ── Batch T: complex analysis, index notation and tensors ──
+  { id: "complex-variables", subject: "mathematics", order: 10.2, name: "Complex Analysis", description: "Analytic functions, the Cauchy–Riemann equations, complex potentials and conformal maps." },
+  { id: "tensor-calculus", subject: "mathematics", order: 10.5, name: "Index Notation & Tensors", description: "The summation convention, stress and strain-rate tensors, and principal axes." },
   ...PROGRAMMING_COURSES,
 ];
 
@@ -1223,6 +1226,108 @@ export const CONCEPTS: Concept[] = [
     prereqs: ["lift-drag-coefficients", "second-order-odes", "cross-product"],
     minutes: 45,
     keywords: ["stability", "static margin", "neutral point", "pitch", "trim", "aircraft dynamics"],
+  },
+
+  // ── Batch T: ODE systems, complex analysis, conformal mapping, index notation, tensors ──
+  {
+    id: "ode-systems",
+    title: "Systems of ODEs & Phase Portraits",
+    course: "odes",
+    level: 3,
+    summary: "Coupled first-order equations: solving linear systems with eigenvectors, classifying equilibria by trace and determinant, and linearising nonlinear systems about their equilibria.",
+    prereqs: ["second-order-odes", "eigenvalues", "partial-derivative"],
+    minutes: 50,
+    keywords: ["system of odes", "systems of odes", "system of differential equations", "coupled odes", "coupled differential equations", "phase portrait", "phase plane", "phase space", "equilibrium point", "trace determinant plane", "limit cycle", "predator prey", "lotka-volterra", "van der pol", "state space", "dynamical system", "nonlinear dynamics", "jacobian matrix", "linear stability analysis", "nonlinear pendulum"],
+    check: {
+      type: "choice",
+      prompt: "The origin of $\\dot{\\mathbf x} = A\\mathbf x$ has eigenvalues $-1 \\pm 3i$. Near it, trajectories:",
+      options: [
+        { text: "spiral into the origin", correct: true },
+        { text: "spiral outward", errorType: "sign" },
+        { text: "form closed loops around it", errorType: "conceptual" },
+        { text: "approach it along straight lines", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "complex-analysis",
+    title: "Analytic Functions & Complex Potentials",
+    course: "complex-variables",
+    level: 3,
+    summary: "Complex-differentiable functions, the Cauchy–Riemann equations, harmonic functions and their conjugates, and the complex potential w = φ + iψ that packs a whole plane flow into one function.",
+    prereqs: ["complex-exponential", "partial-derivative", "laplacian", "curl"],
+    minutes: 50,
+    keywords: ["complex analysis", "analytic function", "holomorphic", "cauchy-riemann", "harmonic conjugate", "harmonic function", "complex potential", "complex velocity", "complex variable", "functions of a complex variable", "complex differentiable"],
+    check: {
+      type: "choice",
+      prompt: "Which function is analytic (complex-differentiable) at every point of the plane?",
+      options: [
+        { text: "$f(z) = z^2$", correct: true },
+        { text: "$f(z) = \\bar z$", errorType: "conceptual" },
+        { text: "$f(z) = |z|^2$", errorType: "conceptual" },
+        { text: "$f(z) = \\operatorname{Re} z$", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "conformal-mapping",
+    title: "Conformal Mapping & the Joukowski Airfoil",
+    course: "complex-variables",
+    level: 4,
+    summary: "Angle-preserving maps carry a solved flow from a simple shape to a hard one: the Joukowski transform turns the flow past a circle into the flow past an airfoil, and the Kutta condition fixes its circulation and lift.",
+    prereqs: ["complex-analysis", "potential-flow", "airfoil-lift"],
+    minutes: 50,
+    keywords: ["conformal mapping", "conformal map", "conformal transformation", "joukowski airfoil", "joukowski transform", "joukowski transformation", "joukowski map", "joukowski mapping", "angle-preserving map"],
+    check: {
+      type: "choice",
+      prompt: "Under the Joukowski map $z = \\zeta + 1/\\zeta$, the circle $|\\zeta| = 1$ becomes:",
+      options: [
+        { text: "a flat plate from $z = -2$ to $z = 2$", correct: true },
+        { text: "a circle of radius 2", errorType: "conceptual" },
+        { text: "an ellipse with semi-axes 2 and 1", errorType: "conceptual" },
+        { text: "a symmetric airfoil", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "index-notation",
+    title: "Index Notation & the Summation Convention",
+    course: "tensor-calculus",
+    level: 3,
+    summary: "Free and repeated indices, the Kronecker delta and the Levi-Civita symbol: gradient, divergence, curl and the Navier–Stokes equations written one line at a time.",
+    prereqs: ["matrices", "divergence", "curl", "laplacian"],
+    minutes: 45,
+    keywords: ["index notation", "einstein summation", "einstein notation", "summation convention", "kronecker delta", "levi-civita", "permutation symbol", "alternating tensor", "suffix notation", "tensor notation", "dummy index", "free index", "einsum"],
+    check: {
+      type: "choice",
+      prompt: "With the summation convention, $a_i b_i$ (in 3D) means:",
+      options: [
+        { text: "$a_1b_1 + a_2b_2 + a_3b_3$", correct: true },
+        { text: "the vector $(a_1b_1,\\ a_2b_2,\\ a_3b_3)$", errorType: "conceptual" },
+        { text: "the cross product $\\mathbf a\\times\\mathbf b$", errorType: "conceptual" },
+        { text: "$(a_1 + a_2 + a_3)(b_1 + b_2 + b_3)$", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "tensors",
+    title: "Tensors: Stress, Strain Rate & Principal Axes",
+    course: "tensor-calculus",
+    level: 4,
+    summary: "Second-order tensors as machines that turn directions into vectors: traction from the stress tensor, rotation of axes, Mohr's circle, principal values and directions, and the split of a velocity gradient into strain rate and rotation.",
+    prereqs: ["index-notation", "eigenvalues", "viscosity"],
+    minutes: 50,
+    keywords: ["tensor", "stress tensor", "strain rate tensor", "rate of strain", "velocity gradient tensor", "symmetric tensor", "antisymmetric tensor", "principal stress", "principal axes", "principal directions", "mohr's circle", "mohr circle", "cauchy stress", "traction vector", "deviatoric stress", "q criterion"],
+    check: {
+      type: "choice",
+      prompt: "A fluid at rest has stress tensor $\\sigma_{ij} = -p\\,\\delta_{ij}$. The traction $t_i = \\sigma_{ij}n_j$ on a plane with unit normal $\\mathbf n$ is:",
+      options: [
+        { text: "$-p\\,\\mathbf n$, whatever the plane's orientation", correct: true },
+        { text: "zero", errorType: "conceptual" },
+        { text: "$-p$ along the $x$-axis only", errorType: "conceptual" },
+        { text: "$+p\\,\\mathbf n$", errorType: "sign" },
+      ],
+    },
   },
   ...PROGRAMMING_CONCEPTS,
 ];

@@ -46,6 +46,9 @@ export const COURSE_TASKS: Record<string, string> = {
   "py-practice": "Turn your project's calculation into a small, tested module with functions and docstrings.",
   algorithms: "Find the slowest part of your project's code and improve its complexity, measuring the speed-up.",
   "sci-python": "Reproduce one calculation from your project in NumPy, plot it with labelled axes and units, and check it against a hand estimate or a known solution.",
+  // Batch T: complex analysis, index notation and tensors
+  "complex-variables": "Find a two-dimensional region of your project where the flow or field is close to ideal, write a complex potential for it, and check its stagnation points or field lines against a sketch or a measurement.",
+  "tensor-calculus": "Write the governing equation or constitutive law your project relies on in index notation, then evaluate its stress or strain-rate tensor at one point and find the principal values and directions.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";
