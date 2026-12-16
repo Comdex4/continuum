@@ -72,6 +72,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   reynolds: dynamic(() => import("./ReynoldsSim"), { ssr: false, loading }),
   airfoil: dynamic(() => import("./AirfoilSim"), { ssr: false, loading }),
   orbit: dynamic(() => import("./OrbitSim"), { ssr: false, loading }),
+  // Batch R: experimental fluid mechanics
+  "pitot-manometer": dynamic(() => import("./PitotManometerSim"), { ssr: false, loading }),
+  "hot-wire-calibration": dynamic(() => import("./HotWireCalibrationSim"), { ssr: false, loading }),
+  "piv-correlation": dynamic(() => import("./PivCorrelationSim"), { ssr: false, loading }),
+  "vortex-shedding": dynamic(() => import("./VortexSheddingSim"), { ssr: false, loading }),
+  "tunnel-corrections": dynamic(() => import("./TunnelCorrectionsSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

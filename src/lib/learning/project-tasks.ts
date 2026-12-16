@@ -46,6 +46,8 @@ export const COURSE_TASKS: Record<string, string> = {
   "py-practice": "Turn your project's calculation into a small, tested module with functions and docstrings.",
   algorithms: "Find the slowest part of your project's code and improve its complexity, measuring the speed-up.",
   "sci-python": "Reproduce one calculation from your project in NumPy, plot it with labelled axes and units, and check it against a hand estimate or a known solution.",
+  // Batch R: experimental fluid mechanics
+  "experimental-fluids": "Plan one measurement for your project: choose the instrument (a pressure probe, hot wire, PIV or a force balance), estimate the signal you expect, list the corrections it needs, and write its uncertainty budget before taking any data.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

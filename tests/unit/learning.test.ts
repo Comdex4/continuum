@@ -47,6 +47,7 @@ describe("paths", () => {
     expect(ids("I want to understand the Navier-Stokes equations")).toContain("navier-stokes");
     expect(ids("Teach me how aircraft wings generate lift")).toContain("airfoil-lift");
     expect(ids("Prepare me for my calculus final: integrals")).toContain("definite-integral");
+    expect(ids("PIV measurements of a jet")).toContain("piv");
   });
 
   it("matches whole words, not substrings", () => {
