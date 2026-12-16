@@ -3,10 +3,11 @@
 //
 // 1. Copies Pyodide (Python compiled to WebAssembly) from node_modules.
 // 2. Downloads the scientific packages learners may import (NumPy,
-//    Matplotlib, SciPy and their dependencies) once from the Pyodide CDN and
-//    checks every file against the SHA-256 in Pyodide's lock file. Set
-//    CONTINUUM_SKIP_SCI=1 to skip this; without the files, importing those
-//    packages in the sandbox reports that they aren't installed.
+//    Matplotlib, SciPy, pandas, SymPy, scikit-learn and their dependencies)
+//    once from the Pyodide CDN and checks every file against the SHA-256 in
+//    Pyodide's lock file. Set CONTINUUM_SKIP_SCI=1 to skip this; without the
+//    files, importing those packages in the sandbox reports that they aren't
+//    installed.
 //
 // Runs on postinstall, predev and prebuild. Network failures only warn.
 import { createHash } from "node:crypto";
@@ -15,7 +16,7 @@ import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
 
 /** Keep in step with SCI_PACKAGES in src/lib/code/packages.ts. */
-const SCI_PACKAGES = ["numpy", "matplotlib", "scipy"];
+const SCI_PACKAGES = ["numpy", "matplotlib", "scipy", "pandas", "sympy", "scikit-learn"];
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(new URL(import.meta.url).pathname), "..");
@@ -65,7 +66,7 @@ const missing = [...need].map((k) => lock.packages[k]).filter((p) => {
 if (!missing.length) process.exit(0);
 
 const base = `https://cdn.jsdelivr.net/pyodide/v${version}/full/`;
-console.log(`[copy-runtimes] downloading ${missing.length} scientific Python package(s) (NumPy, Matplotlib, SciPy) from ${base}`);
+console.log(`[copy-runtimes] downloading ${missing.length} scientific Python package file(s) from ${base}`);
 let failed = 0;
 for (const p of missing) {
   try {
@@ -79,5 +80,5 @@ for (const p of missing) {
     console.warn(`[copy-runtimes] could not fetch ${p.file_name}: ${e.message}`);
   }
 }
-if (failed) console.warn(`[copy-runtimes] ${failed} package(s) missing; NumPy/Matplotlib/SciPy imports may fail in the sandbox. Run "node scripts/copy-runtimes.mjs" again with network access.`);
+if (failed) console.warn(`[copy-runtimes] ${failed} package(s) missing; some scientific imports (${SCI_PACKAGES.join(", ")}) may fail in the sandbox. Run "node scripts/copy-runtimes.mjs" again with network access.`);
 else console.log("[copy-runtimes] scientific Python packages ready");

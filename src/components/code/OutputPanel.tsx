@@ -54,7 +54,7 @@ export function ErrorView({ error, explanation = explainError(error) }: { error:
 
 /**
  * Small status line for the sandbox runtime (the first Python run downloads
- * ~13 MB once; NumPy, Matplotlib and SciPy load on their first import).
+ * ~13 MB once; the scientific packages load on their first import).
  */
 export function RuntimeStatus({ language }: { language: CodeLanguage }) {
   const status = useRuntimeStatus();

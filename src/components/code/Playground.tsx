@@ -163,7 +163,7 @@ export function Playground() {
             </label>
             <OutputPanel stdout={out?.stdout} error={out?.error} running={running} ms={out?.ms} images={out?.images} />
             <p className="text-xs leading-relaxed text-fg-4">
-              Runs in a sandboxed worker in this tab: no network, no access to the page, stopped after 8 seconds. Python is CPython 3 compiled to WebAssembly (Pyodide); its standard library is available, and NumPy, Matplotlib and SciPy load from this site the first time you import them. Figures appear below the output. Your code is saved in this browser only.
+              Runs in a sandboxed worker in this tab: no network, no access to the page, stopped after 8 seconds. Python is CPython 3 compiled to WebAssembly (Pyodide); its standard library is available, and NumPy, Matplotlib, SciPy, pandas, SymPy and scikit-learn load from this site the first time you import them. Figures appear below the output. Your code is saved in this browser only.
             </p>
           </div>
         </div>

@@ -107,7 +107,7 @@ export function createPythonEngine(py: PyodideLike): Engine {
     onStart?.(want);
     const problems: string[] = [];
     await py.loadPackage(want, { messageCallback: () => {}, errorCallback: (m) => problems.push(m) });
-    const failed = JSON.parse(warm(JSON.stringify(want))) as string[];
+    const failed = JSON.parse(warm(JSON.stringify(want.map((p) => PACKAGE_INFO[p].module)))) as string[];
     if (failed.length) return { loaded: [], error: packageError(want, [...problems, ...failed].join("; ")) };
     want.forEach((p) => loaded.add(p));
     return { loaded: want };
