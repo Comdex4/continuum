@@ -68,6 +68,8 @@ export const COURSE_TASKS: Record<string, string> = {
   // Batch P: aerospace
   "aero-propulsion": "Size the propulsion for your project: estimate the thrust it needs, then the propellant or fuel flow from specific impulse or TSFC, and check the mass this implies.",
   "flight-mechanics": "Draw the drag and power-required curves for your vehicle, mark the speeds for best range and endurance, and estimate how its phugoid and short-period modes would behave.",
+  // Batch W: CFD in Python
+  "cfd-python": "Write a small NumPy solver for a simplified version of your project's flow (1-D or 2-D), run it on three grids refined by 2, and report the observed order of accuracy and a Richardson-extrapolated value of the quantity you care most about.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";
