@@ -57,6 +57,9 @@ export const COURSE_TASKS: Record<string, string> = {
   "pandas-data": "Load a dataset from your project into a DataFrame, count its missing values and check its units, then summarise it by group or over time in one table and one labelled plot.",
   "sympy-maths": "Derive one formula your project relies on in SymPy, check it by substitution or against a known special case, then lambdify it and compare it with your numerical results.",
   "sklearn-ml": "Fit a model to data from your project, judge it on held-out data or by cross-validation against a simple baseline, and plot its residuals or confusion matrix.",
+  // Batch U: optics and modern physics
+  optics: "Pick one optical element in your project (a lens, window, fibre, grating or camera), trace its rays or compute its interference or diffraction limit, and check the result against a measurement or the manufacturer's specification.",
+  "modern-physics": "Find the fastest, smallest or most energetic component of your project, compute its Lorentz factor, de Broglie wavelength or photon energies, and decide with numbers whether classical physics is good enough there.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

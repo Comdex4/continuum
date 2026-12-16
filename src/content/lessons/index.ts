@@ -114,6 +114,12 @@ import * as hotWireAnemometry from "./hot-wire-anemometry";
 import * as pivLesson from "./piv";
 import * as wakesVortexShedding from "./wakes-vortex-shedding";
 import * as windTunnelTesting from "./wind-tunnel-testing";
+// Batch U: optics and modern physics
+import * as geometricOptics from "./geometric-optics";
+import * as waveOptics from "./wave-optics";
+import * as specialRelativity from "./special-relativity";
+import * as quantumFoundations from "./quantum-foundations";
+import * as quantumBoundStates from "./quantum-bound-states";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -127,6 +133,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   odeSystems, complexAnalysis, conformalMapping, indexNotation, tensors,
   // Batch R: experimental fluid mechanics
   flowMeasurement, hotWireAnemometry, pivLesson, wakesVortexShedding, windTunnelTesting,
+  // Batch U: optics and modern physics
+  geometricOptics, waveOptics, specialRelativity, quantumFoundations, quantumBoundStates,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

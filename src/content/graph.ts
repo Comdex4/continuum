@@ -83,6 +83,9 @@ export const COURSES: Course[] = [
   { id: "signals", subject: "mathematics", order: 7.9, name: "Signals & Spectral Analysis", description: "Sampling, transforms, spectra, filters and correlation: turning measured signals into frequencies, time scales and delays." },
   // Batch R: experimental fluid mechanics
   { id: "experimental-fluids", subject: "fluids", order: 24.5, name: "Experimental Fluid Mechanics", description: "Measuring real flows: pressure probes and flow meters, hot wires, PIV, wakes and wind tunnels." },
+  // Batch U: optics and modern physics
+  { id: "optics", subject: "physics", order: 12.85, name: "Optics", description: "Rays, lenses and images; interference, diffraction and the limits they set on resolution." },
+  { id: "modern-physics", subject: "physics", order: 12.9, name: "Modern Physics", description: "Special relativity, photons and matter waves, and the quantised energy levels of bound particles and atoms." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1553,6 +1556,107 @@ export const CONCEPTS: Concept[] = [
         { text: "Too low, because the walls shelter it", errorType: "conceptual" },
         { text: "Exact, if the speed is measured upstream", errorType: "conceptual" },
         { text: "Too high by exactly 5%", errorType: "conceptual" },
+      ],
+    },
+  },
+  // Batch U: optics and modern physics
+  {
+    id: "geometric-optics",
+    title: "Geometric Optics",
+    course: "optics",
+    level: 2,
+    summary: "Light as rays: reflection, refraction and Snell's law, total internal reflection, and image formation by thin lenses with the lens equation and magnification.",
+    prereqs: ["trigonometry", "algebraic-manipulation"],
+    minutes: 45,
+    keywords: ["geometric optics", "ray optics", "snell's law", "refraction", "refractive index", "index of refraction", "total internal reflection", "critical angle", "thin lens", "lens equation", "lens", "focal length", "magnification", "converging lens", "diverging lens", "ray diagram", "optical fibre", "optical fiber", "fibre optics", "fiber optics", "magnifying glass", "optics"],
+    check: {
+      type: "choice",
+      prompt: "Light passes from air into water ($n = 1.333$) at 45° from the normal. Its angle from the normal in the water is about:",
+      options: [
+        { text: "32°", correct: true },
+        { text: "45°", errorType: "conceptual" },
+        { text: "34°", errorType: "algebraic" },
+        { text: "58°", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "wave-optics",
+    title: "Wave Optics: Interference & Diffraction",
+    course: "optics",
+    level: 3,
+    summary: "Light as a wave: two-source interference and Young's double slit, thin films, single-slit diffraction, gratings, and the diffraction limit on resolution.",
+    prereqs: ["geometric-optics", "wave-equation", "complex-exponential"],
+    minutes: 55,
+    keywords: ["wave optics", "physical optics", "optical interference", "double slit", "double-slit experiment", "young's experiment", "two-slit interference", "interference fringes", "diffraction", "single-slit diffraction", "diffraction grating", "thin film", "thin-film interference", "anti-reflection coating", "soap film", "rayleigh criterion", "angular resolution", "diffraction limit", "optical resolution", "spectrometer"],
+    check: {
+      type: "choice",
+      prompt: "Light of wavelength 600 nm passes through two slits 0.25 mm apart onto a screen 2.0 m away. The spacing of the bright fringes is:",
+      options: [
+        { text: "4.8 mm", correct: true },
+        { text: "2.4 mm", errorType: "algebraic" },
+        { text: "0.48 mm", errorType: "unit" },
+        { text: "48 mm", errorType: "unit" },
+      ],
+    },
+  },
+  {
+    id: "special-relativity",
+    title: "Special Relativity",
+    course: "modern-physics",
+    level: 3,
+    summary: "The two postulates and their consequences: relativity of simultaneity, time dilation, length contraction, spacetime diagrams, relativistic momentum and energy, and E = mc².",
+    prereqs: ["kinematics", "momentum", "work-energy"],
+    minutes: 55,
+    keywords: ["special relativity", "relativity", "relativistic", "time dilation", "length contraction", "lorentz factor", "lorentz transformation", "spacetime", "spacetime diagram", "minkowski diagram", "simultaneity", "twin paradox", "mass energy equivalence", "e mc2", "rest energy", "relativistic momentum", "speed of light", "particle accelerator"],
+    check: {
+      type: "choice",
+      prompt: "A clock moves past you at $0.6c$. While it ticks off 10 s, how much time passes on your clocks?",
+      options: [
+        { text: "12.5 s", correct: true },
+        { text: "8 s", errorType: "conceptual" },
+        { text: "10 s", errorType: "conceptual" },
+        { text: "15.6 s", errorType: "algebraic" },
+      ],
+    },
+  },
+  {
+    id: "quantum-foundations",
+    title: "Photons, Matter Waves & Uncertainty",
+    course: "modern-physics",
+    level: 3,
+    summary: "Light comes in photons of energy hf and momentum h/λ; the photoelectric effect; matter has a de Broglie wavelength h/p; and the uncertainty principle Δx·Δp ≥ ħ/2 as a property of waves.",
+    prereqs: ["wave-optics", "special-relativity", "electric-potential", "fourier-transform"],
+    minutes: 55,
+    keywords: ["quantum mechanics", "quantum physics", "quantum", "photon", "photons", "photoelectric effect", "photoelectric", "work function", "stopping potential", "planck's constant", "planck constant", "de broglie wavelength", "de broglie", "matter waves", "wave particle duality", "uncertainty principle", "heisenberg", "electron diffraction", "electron microscope"],
+    check: {
+      type: "choice",
+      prompt: "What is the energy of a photon of wavelength 500 nm?",
+      options: [
+        { text: "2.48 eV", correct: true },
+        { text: "0.40 eV", errorType: "algebraic" },
+        { text: "$4.0\\times10^{-19}$ eV", errorType: "unit" },
+        { text: "1.24 eV", errorType: "algebraic" },
+      ],
+    },
+  },
+  {
+    id: "quantum-bound-states",
+    title: "Bound States & Atomic Spectra",
+    course: "modern-physics",
+    level: 4,
+    summary: "Confinement quantises energy: the particle in a box from the Schrödinger equation, zero-point energy and transitions, and hydrogen's energy levels and spectral series.",
+    prereqs: ["quantum-foundations", "wave-equation"],
+    minutes: 55,
+    keywords: ["particle in a box", "infinite square well", "square well", "energy levels", "quantisation", "quantization", "quantized energy", "schrodinger equation", "schrödinger equation", "wavefunction", "wave function", "zero point energy", "hydrogen atom", "bohr model", "spectral lines", "emission spectrum", "absorption spectrum", "rydberg formula", "balmer series", "atomic spectra", "quantum dot"],
+    check: {
+      type: "choice",
+      prompt: "Hydrogen's electron drops from $n = 3$ to $n = 2$ ($E_n = -13.6\\text{ eV}/n^2$). The emitted photon carries:",
+      options: [
+        { text: "1.89 eV", correct: true },
+        { text: "1.51 eV", errorType: "conceptual" },
+        { text: "3.40 eV", errorType: "conceptual" },
+        { text: "2.27 eV", errorType: "algebraic" },
       ],
     },
   },

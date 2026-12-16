@@ -91,6 +91,13 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "piv-correlation": dynamic(() => import("./PivCorrelationSim"), { ssr: false, loading }),
   "vortex-shedding": dynamic(() => import("./VortexSheddingSim"), { ssr: false, loading }),
   "tunnel-corrections": dynamic(() => import("./TunnelCorrectionsSim"), { ssr: false, loading }),
+  // Batch U: optics and modern physics
+  "thin-lens-rays": dynamic(() => import("./ThinLensRaysSim"), { ssr: false, loading }),
+  "slit-interference": dynamic(() => import("./SlitInterferenceSim"), { ssr: false, loading }),
+  "spacetime-diagram": dynamic(() => import("./SpacetimeDiagramSim"), { ssr: false, loading }),
+  "photoelectric-effect": dynamic(() => import("./PhotoelectricSim"), { ssr: false, loading }),
+  "particle-in-box": dynamic(() => import("./ParticleInBoxSim"), { ssr: false, loading }),
+  "hydrogen-spectrum": dynamic(() => import("./HydrogenSpectrumSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */
