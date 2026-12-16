@@ -143,9 +143,19 @@ def _jsonable(v):
         return _list_values(v)
     if isinstance(v, TreeNode):
         return _tree_values(v)
-    if type(v).__module__.split(".")[0] == "numpy" and hasattr(v, "tolist"):
+    top = type(v).__module__.split(".")[0]
+    if top == "numpy" and hasattr(v, "tolist"):
         # NumPy arrays and scalars cross the sandbox boundary as plain lists and numbers.
         return _jsonable(v.tolist())
+    if top == "pandas":
+        # A Series crosses as a {label: value} dictionary (a DataFrame as
+        # {column: {label: value}}), an Index as a list, a Timestamp as ISO text.
+        if hasattr(v, "to_dict"):
+            return _jsonable(v.to_dict())
+        if hasattr(v, "tolist"):
+            return _jsonable(v.tolist())
+        if hasattr(v, "isoformat"):
+            return v.isoformat()
     return {"__repr__": repr(v)[:200]}
 
 
@@ -320,15 +330,29 @@ def _c_imports(code):
     return json.dumps(sorted(names))
 
 
-def _c_warm(pkgs_json):
+# Submodules imported ahead of time, so that the first run of code using them
+# isn't spent importing (scikit-learn's top level imports almost nothing).
+_WARM_EXTRA = {
+    "sklearn": ["sklearn.linear_model", "sklearn.model_selection", "sklearn.metrics", "sklearn.cluster", "sklearn.preprocessing", "sklearn.neighbors", "sklearn.tree", "sklearn.pipeline"],
+}
+
+# threadpoolctl, which scikit-learn uses, calls a Pyodide API that warns it is
+# deprecated. The warning is about the runtime, not the learner's code.
+import warnings as _warnings
+_warnings.filterwarnings("ignore", message=r"JsProxy\.as_object_map\(\) is deprecated", category=RuntimeWarning)
+
+
+def _c_warm(modules_json):
     """Import freshly loaded packages once, outside any time limit (Matplotlib builds its font cache)."""
     import warnings, importlib
     failed = []
-    for name in json.loads(pkgs_json):
+    for name in json.loads(modules_json):
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 importlib.import_module(name)
+                for sub in _WARM_EXTRA.get(name, []):
+                    importlib.import_module(sub)
                 if name == "matplotlib":
                     import matplotlib.pyplot as plt
                     fig = plt.figure(figsize=(1, 1))

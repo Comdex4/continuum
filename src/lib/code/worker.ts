@@ -8,8 +8,8 @@
  * learner code (including Python via `import js`) cannot make requests. The
  * one exception is the Python package loader: `fetch` becomes a gate that
  * lets through GET requests for the exact URLs of the scientific package
- * files on this site (NumPy, Matplotlib, SciPy and their dependencies), and
- * only while a "prepare" request is loading them. The page enforces time
+ * files on this site (the packages in SCI_PACKAGES and their dependencies),
+ * and only while a "prepare" request is loading them. The page enforces time
  * limits by terminating the worker; output is capped at 64 KB per run. See
  * docs/ARCHITECTURE.md, "Code sandbox".
  */

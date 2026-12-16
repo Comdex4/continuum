@@ -7,11 +7,15 @@ import * as scientific from "./python/scientific";
 import * as algoCore from "./algorithms/core";
 import * as algoStructures from "./algorithms/structures";
 import * as algoAdvanced from "./algorithms/advanced";
+// Batch V: pandas, SymPy and scikit-learn
+import * as pandasCourse from "./python/pandas";
+import * as sympyCourse from "./python/sympy";
+import * as sklearnCourse from "./python/sklearn";
 
 /**
  * Index of coding content. Each module exports `lessons` and `exercises`.
  */
-const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice, scientific, algoCore, algoStructures, algoAdvanced];
+const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice, scientific, algoCore, algoStructures, algoAdvanced, /* Batch V */ pandasCourse, sympyCourse, sklearnCourse];
 
 export const CODE_LESSONS: Record<string, CodeLesson> = Object.fromEntries(MODULES.flatMap((m) => m.lessons).map((l) => [l.conceptId, l]));
 
@@ -19,7 +23,7 @@ export const CODE_EXERCISES: CodeExercise[] = MODULES.flatMap((m) => m.exercises
 
 export const EXERCISE_BY_ID: Record<string, CodeExercise> = Object.fromEntries(CODE_EXERCISES.map((e) => [e.id, e]));
 
-const PROGRAMMING_COURSES = new Set(["py-foundations", "py-data", "py-practice", "sci-python", "algorithms"]);
+const PROGRAMMING_COURSES = new Set(["py-foundations", "py-data", "py-practice", "sci-python", "algorithms", /* Batch V */ "pandas-data", "sympy-maths", "sklearn-ml"]);
 
 /** Concepts taught in the coding workspace rather than the maths/physics lesson player. */
 export function isCodeConcept(conceptId: string): boolean {
