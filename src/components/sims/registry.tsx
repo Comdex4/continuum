@@ -91,6 +91,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "piv-correlation": dynamic(() => import("./PivCorrelationSim"), { ssr: false, loading }),
   "vortex-shedding": dynamic(() => import("./VortexSheddingSim"), { ssr: false, loading }),
   "tunnel-corrections": dynamic(() => import("./TunnelCorrectionsSim"), { ssr: false, loading }),
+  // Batch Q: statics and mechanics of materials
+  "beam-loader": dynamic(() => import("./BeamLoaderSim"), { ssr: false, loading }),
+  "truss-solver": dynamic(() => import("./TrussSolverSim"), { ssr: false, loading }),
+  "axial-bar": dynamic(() => import("./AxialBarSim"), { ssr: false, loading }),
+  "shaft-twist": dynamic(() => import("./ShaftTwistSim"), { ssr: false, loading }),
+  "euler-column": dynamic(() => import("./EulerColumnSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

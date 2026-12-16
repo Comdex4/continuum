@@ -57,6 +57,9 @@ export const COURSE_TASKS: Record<string, string> = {
   "pandas-data": "Load a dataset from your project into a DataFrame, count its missing values and check its units, then summarise it by group or over time in one table and one labelled plot.",
   "sympy-maths": "Derive one formula your project relies on in SymPy, check it by substitution or against a known special case, then lambdify it and compare it with your numerical results.",
   "sklearn-ml": "Fit a model to data from your project, judge it on held-out data or by cross-validation against a simple baseline, and plot its residuals or confusion matrix.",
+  // Batch Q: statics and mechanics of materials
+  statics: "Draw a free-body diagram of the main structure or part in your project, find its support reactions from the equilibrium equations, and check them with a second moment point.",
+  "mechanics-of-materials": "Find the most heavily loaded member or section in your project, compute its stress (axial, bending or torsional) and its deflection or twist, and state its factor of safety against yield and, if it is in compression, against buckling.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

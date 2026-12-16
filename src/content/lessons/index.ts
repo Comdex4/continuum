@@ -114,6 +114,13 @@ import * as hotWireAnemometry from "./hot-wire-anemometry";
 import * as pivLesson from "./piv";
 import * as wakesVortexShedding from "./wakes-vortex-shedding";
 import * as windTunnelTesting from "./wind-tunnel-testing";
+// Batch Q: statics and mechanics of materials
+import * as staticsEquilibrium from "./statics-equilibrium";
+import * as columnBuckling from "./column-buckling";
+import * as shaftTorsion from "./shaft-torsion";
+import * as beamBending from "./beam-bending";
+import * as stressStrain from "./stress-strain";
+import * as trussAnalysis from "./truss-analysis";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -127,6 +134,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   odeSystems, complexAnalysis, conformalMapping, indexNotation, tensors,
   // Batch R: experimental fluid mechanics
   flowMeasurement, hotWireAnemometry, pivLesson, wakesVortexShedding, windTunnelTesting,
+  // Batch Q: statics and mechanics of materials
+  staticsEquilibrium, trussAnalysis, stressStrain, beamBending, shaftTorsion, columnBuckling,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
