@@ -97,6 +97,13 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "axial-bar": dynamic(() => import("./AxialBarSim"), { ssr: false, loading }),
   "shaft-twist": dynamic(() => import("./ShaftTwistSim"), { ssr: false, loading }),
   "euler-column": dynamic(() => import("./EulerColumnSim"), { ssr: false, loading }),
+  // Batch U: optics and modern physics
+  "thin-lens-rays": dynamic(() => import("./ThinLensRaysSim"), { ssr: false, loading }),
+  "slit-interference": dynamic(() => import("./SlitInterferenceSim"), { ssr: false, loading }),
+  "spacetime-diagram": dynamic(() => import("./SpacetimeDiagramSim"), { ssr: false, loading }),
+  "photoelectric-effect": dynamic(() => import("./PhotoelectricSim"), { ssr: false, loading }),
+  "particle-in-box": dynamic(() => import("./ParticleInBoxSim"), { ssr: false, loading }),
+  "hydrogen-spectrum": dynamic(() => import("./HydrogenSpectrumSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

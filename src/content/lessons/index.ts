@@ -121,6 +121,12 @@ import * as shaftTorsion from "./shaft-torsion";
 import * as beamBending from "./beam-bending";
 import * as stressStrain from "./stress-strain";
 import * as trussAnalysis from "./truss-analysis";
+// Batch U: optics and modern physics
+import * as geometricOptics from "./geometric-optics";
+import * as waveOptics from "./wave-optics";
+import * as specialRelativity from "./special-relativity";
+import * as quantumFoundations from "./quantum-foundations";
+import * as quantumBoundStates from "./quantum-bound-states";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -136,6 +142,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   flowMeasurement, hotWireAnemometry, pivLesson, wakesVortexShedding, windTunnelTesting,
   // Batch Q: statics and mechanics of materials
   staticsEquilibrium, trussAnalysis, stressStrain, beamBending, shaftTorsion, columnBuckling,
+  // Batch U: optics and modern physics
+  geometricOptics, waveOptics, specialRelativity, quantumFoundations, quantumBoundStates,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
