@@ -1186,7 +1186,7 @@ export const CONCEPTS: Concept[] = [
     course: "cfd",
     level: 5,
     summary: "Geometry, meshing, boundary conditions, solving, convergence and validation, plus how to tell when results are wrong.",
-    prereqs: ["pressure-velocity-coupling", "rans-modeling", "boundary-layer"],
+    prereqs: ["pressure-velocity-coupling", "rans-modeling", "boundary-layer", "verification-grid-convergence"],
     minutes: 60,
     keywords: ["CFD", "mesh", "boundary conditions", "validation", "verification", "openfoam", "simulation"],
   },
@@ -1594,7 +1594,7 @@ export const CONCEPTS: Concept[] = [
     course: "statics",
     level: 2,
     summary: "Pin-jointed frames whose members carry only tension or compression: the method of joints, the method of sections, zero-force members and the m + r = 2j test for determinacy.",
-    prereqs: ["statics-equilibrium", "linear-systems"],
+    prereqs: ["statics-equilibrium", "linear-systems", "numerical-linear-algebra"],
     minutes: 50,
     keywords: ["truss", "method of joints", "method of sections", "zero force member", "member forces", "pin jointed frame", "pin jointed truss", "bridge truss", "roof truss", "pratt truss", "howe truss", "warren truss", "tension member", "compression member", "space truss"],
     check: {
@@ -1977,7 +1977,7 @@ export const CONCEPTS: Concept[] = [
     course: "flight-mechanics",
     level: 4,
     summary: "The longitudinal modes of free flight: Lanchester's phugoid, the short-period pitching mode, their frequency and damping from eigenvalues, and flying-qualities requirements.",
-    prereqs: ["aircraft-stability", "eigenvalues", "second-order-odes"],
+    prereqs: ["aircraft-stability", "eigenvalues", "second-order-odes", "ode-systems"],
     minutes: 50,
     keywords: ["phugoid", "short period", "short period mode", "dynamic stability", "lanchester", "longitudinal modes", "flight dynamics", "dutch roll", "spiral mode", "flying qualities", "handling qualities", "stability derivatives", "stability augmentation", "pitch damper"],
     check: {
