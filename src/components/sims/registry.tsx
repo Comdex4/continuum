@@ -104,6 +104,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "photoelectric-effect": dynamic(() => import("./PhotoelectricSim"), { ssr: false, loading }),
   "particle-in-box": dynamic(() => import("./ParticleInBoxSim"), { ssr: false, loading }),
   "hydrogen-spectrum": dynamic(() => import("./HydrogenSpectrumSim"), { ssr: false, loading }),
+  // Batch S: numerical analysis
+  "root-finding-iteration": dynamic(() => import("./RootFindingSim"), { ssr: false, loading }),
+  "interpolation-runge": dynamic(() => import("./InterpolationSim"), { ssr: false, loading }),
+  "gradient-descent-contour": dynamic(() => import("./GradientDescentSim"), { ssr: false, loading }),
+  "grid-convergence-richardson": dynamic(() => import("./GridConvergenceSim"), { ssr: false, loading }),
+  "linear-system-conditioning": dynamic(() => import("./LinearSystemSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

@@ -127,6 +127,12 @@ import * as waveOptics from "./wave-optics";
 import * as specialRelativity from "./special-relativity";
 import * as quantumFoundations from "./quantum-foundations";
 import * as quantumBoundStates from "./quantum-bound-states";
+// Batch S: numerical analysis
+import * as rootFinding from "./root-finding";
+import * as interpolation from "./interpolation";
+import * as numericalLinearAlgebra from "./numerical-linear-algebra";
+import * as numericalOptimization from "./numerical-optimization";
+import * as verificationGridConvergence from "./verification-grid-convergence";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -144,6 +150,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   staticsEquilibrium, trussAnalysis, stressStrain, beamBending, shaftTorsion, columnBuckling,
   // Batch U: optics and modern physics
   geometricOptics, waveOptics, specialRelativity, quantumFoundations, quantumBoundStates,
+  // Batch S: numerical analysis
+  rootFinding, interpolation, numericalLinearAlgebra, numericalOptimization, verificationGridConvergence,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

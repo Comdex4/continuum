@@ -63,6 +63,8 @@ export const COURSE_TASKS: Record<string, string> = {
   // Batch U: optics and modern physics
   optics: "Pick one optical element in your project (a lens, window, fibre, grating or camera), trace its rays or compute its interference or diffraction limit, and check the result against a measurement or the manufacturer's specification.",
   "modern-physics": "Find the fastest, smallest or most energetic component of your project, compute its Lorentz factor, de Broglie wavelength or photon energies, and decide with numbers whether classical physics is good enough there.",
+  // Batch S: numerical analysis
+  "numerical-analysis": "Pick the key computed number in your project, compute it on three systematically refined grids or step sizes, and report its observed order, Richardson-extrapolated value and grid convergence index; then name the slowest numerical kernel underneath it (a root solve, a linear solve or an optimisation) and check that it has converged too.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

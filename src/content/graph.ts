@@ -89,6 +89,8 @@ export const COURSES: Course[] = [
   // Batch U: optics and modern physics
   { id: "optics", subject: "physics", order: 12.85, name: "Optics", description: "Rays, lenses and images; interference, diffraction and the limits they set on resolution." },
   { id: "modern-physics", subject: "physics", order: 12.9, name: "Modern Physics", description: "Special relativity, photons and matter waves, and the quantised energy levels of bound particles and atoms." },
+  // Batch S: numerical analysis
+  { id: "numerical-analysis", subject: "computation", order: 25.5, name: "Numerical Analysis", description: "Algorithms behind every simulation: solving nonlinear equations, interpolating data, solving large linear systems, minimising functions, and proving that a computed answer has converged." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1781,6 +1783,107 @@ export const CONCEPTS: Concept[] = [
         { text: "1.51 eV", errorType: "conceptual" },
         { text: "3.40 eV", errorType: "conceptual" },
         { text: "2.27 eV", errorType: "algebraic" },
+      ],
+    },
+  },
+  // Batch S: numerical analysis
+  {
+    id: "root-finding",
+    title: "Root Finding",
+    course: "numerical-analysis",
+    level: 3,
+    summary: "Solving f(x) = 0 numerically: bisection, Newton–Raphson and the secant method, their orders of convergence, and how each one fails.",
+    prereqs: ["linear-approximation", "python-numerics"],
+    minutes: 45,
+    keywords: ["root finding", "bisection", "bisection method", "newton raphson", "newton's method", "secant method", "fixed point iteration", "order of convergence", "quadratic convergence", "nonlinear equation", "nonlinear equations", "transcendental equation"],
+    check: {
+      type: "choice",
+      prompt: "Newton's method has error $10^{-3}$ near a simple root. Roughly what will the error be after one more step (taking the constant $|f''/2f'|$ as about 1)?",
+      options: [
+        { text: "About $10^{-6}$: the error is squared each step", correct: true },
+        { text: "About $5\times10^{-4}$: the error halves each step", errorType: "conceptual" },
+        { text: "About $10^{-4}$: one more correct digit each step", errorType: "conceptual" },
+        { text: "About $10^{-3}$: Newton only converges in a single jump", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "interpolation",
+    title: "Interpolation & Splines",
+    course: "numerical-analysis",
+    level: 3,
+    summary: "Passing a curve through data: polynomial interpolation and its error, Runge's phenomenon and Chebyshev nodes, and piecewise linear and cubic splines.",
+    prereqs: ["linear-systems", "linear-approximation"],
+    minutes: 45,
+    keywords: ["interpolation", "polynomial interpolation", "lagrange interpolation", "lagrange polynomial", "divided differences", "runge phenomenon", "runge's phenomenon", "chebyshev nodes", "cubic spline", "spline", "piecewise linear interpolation", "lookup table"],
+    check: {
+      type: "choice",
+      prompt: "Interpolating $1/(1+25x^2)$ on $[-1, 1]$ with one polynomial through more and more equally spaced points, the maximum error:",
+      options: [
+        { text: "Grows without bound near the ends of the interval", correct: true },
+        { text: "Shrinks to zero, because more points always help", errorType: "conceptual" },
+        { text: "Stays the same, because the function is smooth", errorType: "conceptual" },
+        { text: "Shrinks, but only in the middle of the interval, and stays fixed at the ends", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "numerical-linear-algebra",
+    title: "Numerical Linear Algebra",
+    course: "numerical-analysis",
+    level: 4,
+    summary: "Solving large systems on a computer: LU factorisation and pivoting, the condition number and error amplification, Jacobi, Gauss–Seidel and SOR iterations, and sparse matrices.",
+    prereqs: ["linear-systems", "eigenvalues", "python-numerics"],
+    minutes: 55,
+    keywords: ["numerical linear algebra", "lu decomposition", "lu factorization", "lu factorisation", "partial pivoting", "ill conditioned", "ill-conditioned", "spectral radius", "sparse matrix", "sparse matrices", "diagonally dominant", "iterative methods", "jacobi convergence", "backward error"],
+    check: {
+      type: "choice",
+      prompt: "A matrix has condition number $10^{8}$ and $b$ is known to about 16 significant digits. How many digits of the solution $x$ can you trust, in the worst case?",
+      options: [
+        { text: "About 8", correct: true },
+        { text: "About 16", errorType: "conceptual" },
+        { text: "About 2", errorType: "arithmetic" },
+        { text: "None at all", errorType: "magnitude" },
+      ],
+    },
+  },
+  {
+    id: "numerical-optimization",
+    title: "Numerical Optimisation",
+    course: "numerical-analysis",
+    level: 4,
+    summary: "Minimising functions numerically: gradient descent and its step-size limit, Newton's method for minimisation, convexity, and constraints through Lagrange multipliers.",
+    prereqs: ["gradient", "root-finding", "eigenvalues"],
+    minutes: 50,
+    keywords: ["gradient descent", "steepest descent", "numerical optimization", "numerical optimisation", "line search", "learning rate", "hessian", "convexity", "convex optimization", "convex optimisation", "lagrange multiplier", "lagrange multipliers", "constrained optimization", "constrained optimisation", "unconstrained minimization"],
+    check: {
+      type: "choice",
+      prompt: "Gradient descent with a fixed step $\alpha$ on $f = \tfrac12(x^2 + 10y^2)$ is stable only if:",
+      options: [
+        { text: "$\alpha < 0.2$, set by the largest curvature, 10", correct: true },
+        { text: "$\alpha < 2$, set by the smallest curvature, 1", errorType: "conceptual" },
+        { text: "Any $\alpha > 0$: descent always lowers $f$", errorType: "conceptual" },
+        { text: "$\alpha < 0.1$, the reciprocal of the largest curvature", errorType: "arithmetic" },
+      ],
+    },
+  },
+  {
+    id: "verification-grid-convergence",
+    title: "Verification & Grid Convergence",
+    course: "numerical-analysis",
+    level: 4,
+    summary: "Showing a computed answer has converged: order of accuracy, Richardson extrapolation, the grid convergence index, and the difference between verification and validation.",
+    prereqs: ["finite-differences", "numerical-odes", "exponents-logarithms"],
+    minutes: 50,
+    keywords: ["grid convergence", "grid convergence index", "GCI", "richardson extrapolation", "order of accuracy", "observed order", "mesh independence", "grid independence", "mesh refinement study", "grid refinement", "verification and validation", "code verification", "solution verification", "manufactured solution", "method of manufactured solutions"],
+    check: {
+      type: "choice",
+      prompt: "A second-order scheme gives a drag coefficient of 0.3100 on a mesh and 0.3040 on a mesh twice as fine in every direction. The Richardson-extrapolated value is about:",
+      options: [
+        { text: "0.3020", correct: true },
+        { text: "0.2980", errorType: "conceptual" },
+        { text: "0.3040, the fine-mesh value is exact", errorType: "conceptual" },
+        { text: "0.3070, the average", errorType: "conceptual" },
       ],
     },
   },
