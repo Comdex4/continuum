@@ -18,7 +18,7 @@ Continuum is a learning environment for difficult technical subjects. It takes s
 
 It ships with a demonstration course that runs from algebra, calculus, statistics, Fourier analysis and control through mechanics, waves, heat transfer, electromagnetism, fluid mechanics, similarity and potential flow, aerodynamics and computational fluid dynamics: 96 concepts in a prerequisite graph, every one with a fully authored ten-stage lesson: 502 parametric problem templates and 64 interactive instruments.
 
-> **Demonstration content vs. capability.** The concept graph, the nine authored lessons and their problem templates are hand-written demonstration content. Everything else (scheduling, mastery tracking, verification, paths, notes, documents, exams, the universe, the AI layer) is general machinery that works for any content. Concepts without an authored lesson can be taught by an AI-generated lesson when a model is connected; these are labelled as AI-generated in the interface.
+> **Demonstration content vs. capability.** The concept graph, the authored lessons, their problem templates and the coding exercises are hand-written demonstration content. Everything else (scheduling, mastery tracking, verification, paths, notes, documents, exams, the universe, the AI layer) is general machinery that works for any content. Concepts without an authored lesson can be taught by an AI-generated lesson when a model is connected; these are labelled as AI-generated in the interface.
 
 ## A tour
 
@@ -52,7 +52,7 @@ It ships with a demonstration course that runs from algebra, calculus, statistic
     <td><img src="site/screenshots/exam.webp" alt="Practice exam results with a score, error types and remediation links."></td>
   </tr>
   <tr>
-    <td><b>Instruments.</b> Nine simulations, each stating its model and assumptions.</td>
+    <td><b>Instruments.</b> 64 simulations, each stating its model and assumptions.</td>
     <td><b>Practice exams.</b> Timed, drawn from verified templates, followed by error analysis and worked solutions.</td>
   </tr>
   <tr>
@@ -62,6 +62,14 @@ It ships with a demonstration course that runs from algebra, calculus, statistic
   <tr>
     <td><b>Notes.</b> Markdown and LaTeX with links, backlinks and history; cloze and Q/A cards join your reviews.</td>
     <td><b>Library.</b> Upload PDFs and text; search, read, ask the tutor with page citations, or build a path from a document.</td>
+  </tr>
+  <tr>
+    <td><img src="site/screenshots/code-problem.webp" alt="An algorithm problem in the VS Code-style editor: a nested-loop answer passes every test but fails the efficiency check, which reports its measured growth rate."></td>
+    <td><img src="site/screenshots/code-numpy.webp" alt="The code playground running a Jacobi solver for heat conduction in a square plate with NumPy, with the Matplotlib contour plot shown under the output."></td>
+  </tr>
+  <tr>
+    <td><b>Coding.</b> Predict, run and fix code from a first program to interview problems, timed on growing inputs so a slow algorithm fails with its measured growth rate.</td>
+    <td><b>Scientific Python.</b> NumPy, Matplotlib and SciPy run in the browser sandbox. The course builds up to finite-difference and iterative solvers, and plots appear under the output.</td>
   </tr>
 </table>
 
@@ -84,7 +92,7 @@ It ships with a demonstration course that runs from algebra, calculus, statistic
 | **Practice exams** | Timed exams drawn from verified templates across chosen concepts, with results, error analysis, worked solutions and remediation links. |
 | **AI tutor** | Nine modes (Socratic, explain, deep dive, intuition, practice, exam coach, research, check my understanding, teach-back). Streams; sees the current lesson, your mastery and recent errors; cites document pages. |
 | **Dashboard** | Today's plan (reviews, next path lessons, targeted practice) sized to your time budget; what you're likely to forget; where you're struggling and why; what you've learned; goal progress; a 14-day review forecast. |
-| **Coding** | A Python track from first program to LeetCode-style problems: 37 hands-on lessons where you predict, run and fix code, 237 exercises (functions, classes, whole programs, predict-the-output, Parsons puzzles) and a 74-problem set. Algorithm problems accept Python, JavaScript or TypeScript and are timed on growing inputs, so an O(n²) answer to an O(n) problem fails with a measured growth rate. A VS Code-style editor with autocomplete, snippets, find and replace, multiple cursors, seven themes and a playground. Code runs in a sandboxed Web Worker in your browser. |
+| **Coding** | A Python track from first program to LeetCode-style problems, and a Scientific Python course: NumPy, Matplotlib and SciPy for arrays, plots, linear algebra, ODE solvers and the finite-difference heat and Laplace solvers behind CFD, with a phrasebook for MATLAB users. 45 hands-on lessons where you predict, run and fix code, 292 exercises (functions, classes, whole programs, predict-the-output, Parsons puzzles, plots checked by inspecting the figure) and a 74-problem set. Algorithm problems accept Python, JavaScript or TypeScript and are timed on growing inputs, so an O(n²) answer to an O(n) problem fails with a measured growth rate. A VS Code-style editor with autocomplete, snippets, find and replace, multiple cursors, seven themes and a playground. Code runs in a sandboxed Web Worker in your browser; the scientific packages load from the app itself the first time code imports them. |
 | **AI providers** | Anthropic Claude (default, `claude-opus-5-5`), OpenAI, Google Gemini, OpenRouter and local Ollama. Bring your own key, per-task model routing, usage and cost tracking, monthly budget, response caching, streaming. |
 
 ## Quick start
@@ -98,6 +106,8 @@ git clone https://github.com/Comdex4/continuum.git
 ```bash
 cd continuum && npm install
 ```
+
+Installing also downloads NumPy, Matplotlib and SciPy for the in-browser Python sandbox (about 39 MB, checked against Pyodide's published hashes). Set `CONTINUUM_SKIP_SCI=1` to skip that; the rest of the app is unaffected.
 
 ```bash
 npm run dev

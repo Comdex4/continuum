@@ -21,6 +21,8 @@ interface Past {
   score: number | null;
   startedAt: string;
   submittedAt: string | null;
+  /** Timed out before it was submitted. */
+  expired?: boolean;
 }
 
 const COUNTS = [5, 8, 12];
@@ -130,7 +132,7 @@ export function ExamBuilder({ concepts, past }: { concepts: C[]; past: Past[] })
                     {new Date(e.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · {e.items} q
                   </span>
                   <span className={clsx("mono text-right text-[12px]", e.score == null ? "text-fg-4" : e.score >= 0.7 ? "text-good" : e.score >= 0.5 ? "text-fg-2" : "text-bad")}>
-                    {e.submittedAt ? `${Math.round((e.score ?? 0) * 100)}%` : "in progress"}
+                    {e.submittedAt ? `${Math.round((e.score ?? 0) * 100)}%` : e.expired ? "time ran out" : "in progress"}
                   </span>
                 </Link>
               </li>

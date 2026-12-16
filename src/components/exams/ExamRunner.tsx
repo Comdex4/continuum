@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { api, ApiError } from "@/lib/client/api";
@@ -50,6 +51,7 @@ export function ExamRunner({ id }: { id: number }) {
   const [summary, setSummary] = useState<(Summary & { score: number }) | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
   const key = `continuum.exam.${id}`;
   const submitted = useRef(false);
 
@@ -60,7 +62,12 @@ export function ExamRunner({ id }: { id: number }) {
         setProblems(r.problems);
         if (r.exam.submittedAt && r.exam.results) setSummary({ ...r.exam.results, score: r.exam.score ?? 0 });
         const saved = typeof window !== "undefined" ? sessionStorage.getItem(key) : null;
-        setAnswers(saved ? JSON.parse(saved) : r.problems.map(() => ({})));
+        const restored: Answer[] = saved ? JSON.parse(saved) : r.problems.map(() => ({}));
+        setAnswers(restored);
+        // A timed exam whose clock ran out while nobody was answering it: say so,
+        // rather than marking a blank paper.
+        const expired = !r.exam.submittedAt && r.exam.config.minutes > 0 && Date.now() >= new Date(r.exam.startedAt).getTime() + r.exam.config.minutes * 60_000;
+        if (expired && !restored.some((x) => x.index != null || !!x.text?.trim())) setStale(true);
       })
       .catch((e) => setError(e instanceof ApiError ? e.message : String(e)));
   }, [id, key]);
@@ -102,13 +109,14 @@ export function ExamRunner({ id }: { id: number }) {
   }, [deadline, summary]);
 
   useEffect(() => {
-    if (deadline && !summary && now >= deadline) submit();
-  }, [now, deadline, summary, submit]);
+    if (deadline && !summary && !stale && now >= deadline) submit();
+  }, [now, deadline, summary, stale, submit]);
 
   if (error && !exam) return <div className="mx-auto max-w-3xl px-6 py-20 text-bad">{error}</div>;
   if (!exam) return <div className="mx-auto mt-20 h-64 max-w-4xl animate-pulse border border-line bg-bg-1" />;
 
   if (summary) return <Results exam={exam} problems={problems} summary={summary} answers={answers} />;
+  if (stale) return <Expired exam={exam} />;
 
   const p = problems[i];
   const a = answers[i] ?? {};
@@ -213,6 +221,57 @@ export function ExamRunner({ id }: { id: number }) {
         </button>
       </div>
       {error && <p className="mt-4 text-[13px] text-bad">{error}</p>}
+    </div>
+  );
+}
+
+function Expired({ exam }: { exam: Exam }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const go = async (retake: boolean) => {
+    setBusy(true);
+    setErr(null);
+    try {
+      let next: number | null = null;
+      if (retake) {
+        const r = await api<{ exam: { id: number } }>("/api/exams", {
+          method: "POST",
+          body: { conceptIds: exam.config.conceptIds, count: exam.config.count, minutes: exam.config.minutes, title: exam.title },
+        });
+        next = r.exam.id;
+      }
+      await api(`/api/exams/${exam.id}`, { method: "DELETE" });
+      router.push(next ? `/exams/${next}` : "/exams");
+    } catch (e) {
+      setErr(e instanceof ApiError ? e.message : String(e));
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mx-auto max-w-3xl px-6 pt-12 pb-24">
+      <p className="label">
+        <Link href="/exams" className="hover:text-fg-2">
+          Practice exams
+        </Link>{" "}
+        / time ran out
+      </p>
+      <h1 className="display mt-3 text-4xl leading-tight">{exam.title}</h1>
+      <div className="ticks mt-8 border border-line bg-bg-1 p-6">
+        <p className="text-[15px] leading-relaxed text-fg-2">
+          The {exam.config.minutes}-minute clock on this exam ran out before any question was answered, so there is nothing to mark and nothing was recorded against
+          your progress.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button className="btn btn-primary" disabled={busy} onClick={() => go(true)}>
+            Take it again with new questions
+          </button>
+          <button className="btn btn-ghost" disabled={busy} onClick={() => go(false)}>
+            Discard it
+          </button>
+        </div>
+        {err && <p className="mt-3 text-[13px] text-bad">{err}</p>}
+      </div>
     </div>
   );
 }

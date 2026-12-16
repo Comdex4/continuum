@@ -30,6 +30,7 @@
       <a href="#learn">Learn</a>
       <a href="#retain">Retain</a>
       <a href="#instruments">Instruments</a>
+      <a href="#code">Code</a>
       <a href="#science">Science</a>
       <a href="#ai">AI</a>
       <a href="#start">Start</a>
@@ -198,8 +199,8 @@
 <section id="instruments">
   <div class="wrap">
     <p class="label kicker">04 · Instruments</p>
-    <h2>Nine simulations.<br>Each states its assumptions.</h2>
-    <p class="intro">A Venturi meter, Reynolds' pipe experiment, an airfoil in potential flow, Couette shear, a hydrostatic tank, kinetic gas pressure, a tangent line, partial-derivative slices and a two-body orbit. Inside a lesson each one waits for your prediction; on its own page it is free to explore. Every instrument says which model it uses and where that model breaks.</p>
+    <h2>Sixty-four instruments.<br>Each states its assumptions.</h2>
+    <p class="intro">From a secant line turning into a tangent, Taylor polynomials and Fourier series, through resonance, a Carnot cycle and PID control, to Reynolds' pipe experiment, an airfoil in potential flow, pressure projection and a converging–diverging nozzle. Inside a lesson each one waits for your prediction; on its own page it is free to explore. Every instrument says which model it uses and where that model breaks.</p>
 
     <div class="feature wide reveal">
       <figure class="shot">
@@ -220,9 +221,49 @@
   </div>
 </section>
 
+<section id="code">
+  <div class="wrap">
+    <p class="label kicker">05 · Code</p>
+    <h2>Learn to program by running programs.<br>Python to NumPy.</h2>
+    <p class="intro">A Python track from a first program to interview problems, and a Scientific Python course that runs NumPy, Matplotlib and SciPy in your browser: arrays and plots, linear algebra, ODE solvers and the finite-difference heat and Laplace solvers behind CFD, with a phrasebook for MATLAB users. 45 lessons and 292 exercises where you predict the output, fix the bug, put the lines in order and write the function. Every exercise and reference solution runs in the project's tests.</p>
+
+    <div class="feature reveal">
+      <div class="copy">
+        <p class="label num">Problems</p>
+        <h3>Correct is not enough. Fast enough is checked too.</h3>
+        <p>Algorithm problems accept Python, JavaScript or TypeScript. Your function runs against visible and hidden tests, then on inputs of growing size, and the growth rate is measured. A nested loop where one pass will do passes every test and still fails, with the numbers to show why.</p>
+        <ul class="points">
+          <li><span><b>A VS Code-style editor</b> with autocomplete, snippets, find and replace, multiple cursors and seven themes.</span></li>
+          <li><span><b>Hints in steps</b>, a walkthrough after you solve it, and a reference solution that unlocks once you solve it or after three tries.</span></li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/code-problem.webp" width="2880" height="1800" loading="lazy" alt="An algorithm problem in the editor: a nested-loop answer passes every test but fails the efficiency check, which reports its measured growth rate.">
+        <figcaption><span class="label">Problem set · efficiency check</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="copy">
+        <p class="label num">Scientific Python</p>
+        <h3>NumPy and Matplotlib, with no install.</h3>
+        <p>The packages load from the site itself the first time your code imports them, and every figure your code draws appears under its output. Plotting exercises are checked by reading the figure's labels and data, and solver exercises against exact or converged reference solutions.</p>
+        <ul class="points">
+          <li><span><b>Sandboxed.</b> Code runs in a Web Worker with no network: only the package files get through, and only while they load.</span></li>
+          <li><span><b>Honest limits.</b> NumPy, Matplotlib and SciPy are available; nothing else can be installed, and a run stops after 8 seconds.</span></li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/code-numpy.webp" width="2880" height="1800" loading="lazy" alt="The code playground running a Jacobi solver for heat conduction in a square plate, with the Matplotlib contour plot under the output.">
+        <figcaption><span class="label">Playground · Jacobi iteration</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="science">
   <div class="wrap">
-    <p class="label kicker">05 · Learning science</p>
+    <p class="label kicker">06 · Learning science</p>
     <h2>Built from the evidence,<br>one mechanic per finding.</h2>
     <p class="intro">Each feature exists because a body of research says it helps people learn hard material. The full reasoning, the references and what we deliberately avoid are in <a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/RESEARCH.md">RESEARCH.md</a>.</p>
     <div class="panel reveal" style="margin-top:48px">
@@ -252,12 +293,12 @@
 
 <section id="honest">
   <div class="wrap">
-    <p class="label kicker">06 · Honest by design</p>
+    <p class="label kicker">07 · Honest by design</p>
     <h2>It says what it is.</h2>
     <div class="split reveal">
       <div>
         <p class="label">Demonstration content vs. capability</p>
-        <p>The demonstration curriculum, from algebra, calculus, statistics and control through mechanics, waves, heat transfer and electromagnetism to potential flow, aerodynamics and CFD, is hand-written demonstration content: 96 concepts, 96 lessons, 502 templates, 64 instruments. Scheduling, mastery, verification, paths, notes, documents, exams, the universe and the AI layer are general machinery that works for any subject.</p>
+        <p>The demonstration curriculum, from algebra, calculus, statistics and control through mechanics, waves, heat transfer and electromagnetism to potential flow, aerodynamics and CFD, is hand-written demonstration content: 96 concepts, 96 lessons, 502 templates, 64 instruments, plus 45 coding lessons with 292 exercises. Scheduling, mastery, verification, paths, notes, documents, exams, the universe and the AI layer are general machinery that works for any subject.</p>
       </div>
       <div>
         <p class="label">AI output is labelled</p>
@@ -269,7 +310,7 @@
 
 <section id="ai">
   <div class="wrap">
-    <p class="label kicker">07 · AI, on your terms</p>
+    <p class="label kicker">08 · AI, on your terms</p>
     <h2>Bring your own key.<br>See what it costs.</h2>
     <p class="intro">The core works with no AI at all. Connect a provider and you get a tutor with nine modes, explanations of any selected text, generated lessons for unauthored concepts, graded explanations and questions about your documents with page citations. Claude (<span class="mono">claude-opus-5-5</span>) is the default; OpenAI, Gemini, OpenRouter and local Ollama also work, routed per task.</p>
 
@@ -303,7 +344,7 @@
 
 <section id="start">
   <div class="wrap">
-    <p class="label kicker">08 · Start</p>
+    <p class="label kicker">09 · Start</p>
     <h2>Three commands.<br>No account, no key.</h2>
     <p class="intro">Node.js 20.9 or newer is all you need. The database is embedded Postgres stored in a local folder; set <span class="mono">DATABASE_URL</span> to use a server instead.</p>
     <div class="grid2" style="align-items:start">

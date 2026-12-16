@@ -4,7 +4,7 @@ import { createJsEngine, createPythonEngine, type Engine } from "@/lib/code/engi
 import { judge, type Runner } from "@/lib/code/judge";
 import type { FunctionExercise } from "@/content/code/types";
 import { explainError } from "@/lib/code/explain";
-import { fitExponent } from "@/lib/code/complexity";
+import { fastestEach, fitExponent, nearMiss } from "@/lib/code/complexity";
 
 let py: Engine;
 const js = createJsEngine();
@@ -88,4 +88,39 @@ describe("judge", () => {
     expect(fitExponent([1000, 2000, 4000], [1, 4, 16])).toBeCloseTo(2);
     expect(fitExponent([1000, 2000, 4000], [0.1, 0.1, 0.2])).toBeNull();
   });
+  it("keeps the faster time at each size when combining runs", () => {
+    expect(fastestEach([1, 5, 9], [2, 3])).toEqual([1, 3, 9]);
+    expect(fastestEach([], [4])).toEqual([4]);
+  });
+  it("measures a narrow timing failure once more, but not clearly slow code", async () => {
+    const fast = "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen: return [seen[target - x], i]\n        seen[x] = i";
+    const real = runnerFor({ python: py, javascript: js });
+    // Real engines check correctness; the timing runs are scripted (sizes 500…4000, limit 1500 ms, max exponent 1.35).
+    const scripted = async (runs: { times: number[]; timeout?: boolean }[]) => {
+      let calls = 0;
+      const runner: Runner = { ...real, perf: async () => ({ ok: true, ...runs[Math.min(calls++, runs.length - 1)] }) };
+      const v = await judge(twoSum, "python", fast, runner, { mode: "submit" });
+      return { v, calls };
+    };
+    // Linear, with a pause at the largest size: a fit of about 1.4 fails narrowly, and a clean second run passes.
+    const paused = [2, 4, 8, 40];
+    const once = await scripted([{ times: paused }, { times: [2, 4, 8, 16] }]);
+    expect(once.calls).toBe(2);
+    expect(once.v.perf?.pass).toBe(true);
+    expect(once.v.perf?.times).toEqual([2, 4, 8, 16]);
+    expect(once.v.pass).toBe(true);
+    // The same pause twice still fails.
+    const twice = await scripted([{ times: paused }, { times: paused }]);
+    expect(twice.calls).toBe(2);
+    expect(twice.v.perf?.pass).toBe(false);
+    // Quadratic growth is not noise: no second run.
+    const quadratic = await scripted([{ times: [2, 8, 32, 128] }, { times: [2, 4, 8, 16] }]);
+    expect(quadratic.calls).toBe(1);
+    expect(quadratic.v.perf?.pass).toBe(false);
+    expect(nearMiss(1.35, quadratic.v.perf!)).toBe(false);
+    // Nor is a run the sandbox had to stop.
+    const stopped = await scripted([{ times: [2, 4, 8], timeout: true }, { times: [2, 4, 8, 16] }]);
+    expect(stopped.calls).toBe(1);
+    expect(stopped.v.perf?.pass).toBe(false);
+  }, 60_000);
 });

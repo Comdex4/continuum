@@ -30,7 +30,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Settings and data | Done | Keys, routing, costs, budget, learning preferences, export, reset |
 | Tests | Unit: engines and content. E2E: main flows | See `tests/` |
 | Showcase site | Done | Static page in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml` |
-| Coding workspace | Done | Python track (37 lessons, 237 exercises, 74-problem set), VS Code-style editor, sandboxed Web Worker runners for Python, JavaScript and TypeScript |
+| Coding workspace | Done | Python track and Scientific Python course (45 lessons, 292 exercises, 74-problem set), VS Code-style editor, sandboxed Web Worker runners for Python, JavaScript and TypeScript; NumPy, Matplotlib and SciPy load on first import and figures render under the output |
 | Accounts | Not started | Data model is multi-user ready |
 
 ## Demonstration content vs. capability
@@ -45,7 +45,7 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 
 1. **No authentication.** Single local user. Do not expose a deployment publicly without an authenticating proxy (see [DEPLOYMENT.md](DEPLOYMENT.md)).
 2. **AI-generated items are not machine-verified.** Authored lessons and templates are; lessons or questions an AI provider generates (for uploaded documents or new goals) are labelled as such.
-3. **Code runs and is graded in the browser.** Python (Pyodide), JavaScript and TypeScript run in a Web Worker per language with the network blocked and a time limit that terminates the worker; nothing runs on the server. Because grading is client-side, a determined learner can fake a pass on their own machine. Memory is not hard-capped beyond the browser's own limits. CFD notebooks (NumPy, Matplotlib) are not built yet.
+3. **Code runs and is graded in the browser.** Python (Pyodide), JavaScript and TypeScript run in a Web Worker per language with the network blocked and a time limit that terminates the worker; nothing runs on the server. Because grading is client-side, a determined learner can fake a pass on their own machine. Memory is not hard-capped beyond the browser's own limits. The scientific packages are limited to NumPy, Matplotlib and SciPy (with their dependencies); nothing else can be installed, and long simulations must fit the 8-second run limit.
 4. **Expression checking is numerical**, by random evaluation. It is robust for algebraic equivalence but does not check form (for example "simplified") and can be fooled by expressions that agree only on the sampled domain.
 5. **PDF extraction is text-only.** Equations in PDFs often extract poorly; scanned PDFs without a text layer are not OCR'd.
 6. **Document search is lexical (BM25)**, not semantic. Synonyms and paraphrases can be missed.
@@ -63,7 +63,7 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 ### Next (Phase 3)
 
 1. Content gaps still open: complex potentials and conformal mapping beyond the airfoil instrument, numerical linear algebra and optimisation, and modern physics (optics, quantum, relativity). The graph now runs through statistics, complex numbers and Fourier analysis, Laplace transforms and feedback control, oscillations and waves, rotational dynamics, the second law, heat transfer, electricity and magnetism, dimensional analysis and similarity, and potential flow.
-2. Scientific coding: NumPy and Matplotlib in the Pyodide worker, CFD exercises (1D diffusion, lid-driven cavity) with test-based checking.
+2. Scientific coding, next steps: 2-D incompressible flow exercises (lid-driven cavity with pressure projection), a convection–diffusion grid-convergence study, and longer-running notebooks that are not bound by the 8-second limit. NumPy, Matplotlib and SciPy already run in the sandbox, with a course up to 1-D diffusion and Laplace/Poisson solvers.
 3. AI-generated problems with a machine-checkable answer spec, verified before they are shown.
 4. Semantic search over documents with embeddings, alongside BM25.
 5. Light theme; mobile refinement.

@@ -4,6 +4,7 @@
  * Node to check every exercise and reference solution.
  */
 import { PYTHON_HARNESS } from "./python-harness";
+import { PACKAGE_INFO, packagesFor, type SciPackage } from "./packages";
 
 export interface CodeError {
   type: string;
@@ -18,6 +19,14 @@ export interface RunResult {
   stdout: string;
   error: CodeError | null;
   ms: number;
+  /** Matplotlib figures, as base64 PNG. */
+  images?: string[];
+}
+
+export interface PrepareResult {
+  /** Packages loaded by this call (already-loaded ones are not repeated). */
+  loaded: SciPackage[];
+  error?: CodeError;
 }
 
 export interface CallResult {
@@ -61,6 +70,11 @@ export interface Engine {
   call(code: string, entry: Entry, args: unknown[]): CallResult;
   perf(code: string, entry: Entry, inputs: unknown[][], limitMs: number): PerfResult;
   trace?(code: string, stdin?: string, maxSteps?: number): TraceResult;
+  /**
+   * Load the scientific packages the code imports (Python only). Runs before
+   * the code, outside its time limit; `onStart` is told what is about to load.
+   */
+  prepare?(code: string, onStart?: (pkgs: SciPackage[]) => void): Promise<PrepareResult>;
 }
 
 // ---------------------------------------------------------------------------
@@ -71,6 +85,7 @@ export interface Engine {
 export interface PyodideLike {
   runPython(code: string): unknown;
   globals: { get(name: string): unknown };
+  loadPackage?(names: string[], options?: { messageCallback?: (m: string) => void; errorCallback?: (m: string) => void }): Promise<unknown>;
 }
 
 type PyFn = (...args: unknown[]) => string;
@@ -82,12 +97,34 @@ export function createPythonEngine(py: PyodideLike): Engine {
   const call = fn("_c_call");
   const perf = fn("_c_perf");
   const trace = fn("_c_trace");
+  const imports = fn("_c_imports");
+  const warm = fn("_c_warm");
+  const loaded = new Set<SciPackage>();
+  const prepare = async (code: string, onStart?: (pkgs: SciPackage[]) => void): Promise<PrepareResult> => {
+    const want = packagesFor(JSON.parse(imports(code)) as string[]).filter((p) => !loaded.has(p));
+    if (!want.length) return { loaded: [] };
+    if (!py.loadPackage) return { loaded: [], error: packageError(want, "this runtime can't load packages") };
+    onStart?.(want);
+    const problems: string[] = [];
+    await py.loadPackage(want, { messageCallback: () => {}, errorCallback: (m) => problems.push(m) });
+    const failed = JSON.parse(warm(JSON.stringify(want))) as string[];
+    if (failed.length) return { loaded: [], error: packageError(want, [...problems, ...failed].join("; ")) };
+    want.forEach((p) => loaded.add(p));
+    return { loaded: want };
+  };
   return {
+    prepare,
     run: (code, stdin = "", echo = false) => JSON.parse(run(code, stdin, echo)),
     call: (code, entry, args) => JSON.parse(call(code, JSON.stringify(entry), JSON.stringify(args))),
     perf: (code, entry, inputs, limitMs) => JSON.parse(perf(code, JSON.stringify(entry), JSON.stringify(inputs.map((a) => JSON.stringify(a))), limitMs)),
     trace: (code, stdin = "", maxSteps = 600) => JSON.parse(trace(code, stdin, maxSteps)),
   };
+}
+
+function packageError(pkgs: SciPackage[], detail: string): CodeError {
+  const names = pkgs.map((p) => PACKAGE_INFO[p].label).join(", ");
+  const message = `${names} couldn't be loaded. The package files may be missing from this installation (run "node scripts/copy-runtimes.mjs" with network access) or the download was interrupted.`;
+  return { type: "PackageError", message, line: null, text: `PackageError: ${message}\n${detail.slice(0, 400)}` };
 }
 
 // ---------------------------------------------------------------------------

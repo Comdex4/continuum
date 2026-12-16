@@ -6,7 +6,7 @@ import { judge, type Runner } from "@/lib/code/judge";
 import { normalizeOutput } from "@/lib/code/compare";
 import { splitRunnable, defaultStdin } from "@/lib/code/segments";
 import { initialCode, languagesOf } from "@/lib/code/starter";
-import { nodeRunner, pythonEngine } from "./helpers/code-runner";
+import { nodeRunner, preparePython, pythonEngine } from "./helpers/code-runner";
 
 /**
  * Every piece of coding content is executed: reference solutions must pass
@@ -70,6 +70,7 @@ describe("every exercise runs as authored", () => {
     it(`${ex.id} (${ex.type})`, async () => {
       if (ex.type === "predict") {
         const py = await pythonEngine();
+        await preparePython(py, ex.code);
         const r = py.run(ex.code);
         expect(r.error, `${ex.id} raised ${r.error?.text}`).toBeNull();
         expect(normalizeOutput(r.stdout)).toBe(normalizeOutput(ex.output));
@@ -110,6 +111,7 @@ describe("lesson examples run", () => {
         if (s.kind !== "read") continue;
         for (const seg of splitRunnable(s.body)) {
           if (seg.type !== "code") continue;
+          await preparePython(py, seg.code);
           const r = py.run(seg.code, defaultStdin(seg.code), true);
           if (seg.expectError) expect(r.error, `${lesson.conceptId}: expected an error from\n${seg.code}`).not.toBeNull();
           else expect(r.error, `${lesson.conceptId}: ${r.error?.text}\n${seg.code}`).toBeNull();

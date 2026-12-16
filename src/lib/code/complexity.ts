@@ -71,3 +71,19 @@ export function judgePerf(spec: PerfSpec, lang: string, times: number[]): PerfVe
   else message = `Correct, but time grows ${growth}. The target is ${spec.target}: look for a way to avoid the repeated work.`;
   return { pass, exponent: k, growth, sizes, times, limitMs, stoppedEarly, message };
 }
+
+/**
+ * Whether a failed verdict could plausibly be timing noise: the growth is close
+ * to the allowed exponent and the last size is not far over the limit. Clearly
+ * slow code (quadratic where linear is wanted, or many times over) is not.
+ */
+export function nearMiss(maxExponent: number, v: PerfVerdict): boolean {
+  if (v.pass) return false;
+  const last = v.times[v.times.length - 1] ?? 0;
+  return (v.exponent === null || v.exponent <= maxExponent + 0.3) && last <= v.limitMs * 1.5;
+}
+
+/** Combine two timing runs by keeping the faster time at each size (noise only adds time). */
+export function fastestEach(a: number[], b: number[]): number[] {
+  return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => Math.min(a[i] ?? Infinity, b[i] ?? Infinity));
+}

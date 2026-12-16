@@ -48,7 +48,7 @@ export class UniverseEngine {
   private scene = new THREE.Scene();
   private camera: THREE.PerspectiveCamera;
   private controls: OrbitControls;
-  private clock = new THREE.Clock();
+  private clock = new THREE.Timer();
   private raf = 0;
   private disposed = false;
   private ro: ResizeObserver;
@@ -764,8 +764,9 @@ export class UniverseEngine {
   private loop = () => {
     if (this.disposed) return;
     this.raf = requestAnimationFrame(this.loop);
+    this.clock.update();
     const dt = Math.min(0.05, this.clock.getDelta());
-    const time = this.clock.elapsedTime;
+    const time = this.clock.getElapsed();
     const motion = this.opts.reducedMotion ? 0 : 1;
 
     if (this.fly) {

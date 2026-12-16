@@ -15,9 +15,11 @@ export const GET = route(async (_req, { userId }) => {
 /** Build a practice exam: interleaved problems across concepts, harder and transfer items included. */
 export const POST = route(async (req, { userId }) => {
   const { conceptIds, count = 8, minutes = 30, title } = await body<{ conceptIds: string[]; count?: number; minutes?: number; title?: string }>(req);
-  const pool = conceptIds.filter((id) => CONCEPT_BY_ID[id] && templatesFor(id).length);
+  const pool = (Array.isArray(conceptIds) ? conceptIds : []).filter((id) => CONCEPT_BY_ID[id] && templatesFor(id).length);
   if (!pool.length) throw new Error("Choose at least one concept with practice problems.");
-  const n = Math.max(3, Math.min(20, count));
+  const n = Math.max(3, Math.min(20, Math.round(Number(count)) || 8));
+  // 0 means untimed; otherwise a whole number of minutes, at most three hours.
+  const mins = Number.isFinite(Number(minutes)) ? Math.max(0, Math.min(180, Math.round(Number(minutes)))) : 30;
   const items: { templateId: string; seed: number; conceptId: string }[] = [];
   const used = new Set<string>();
   for (let i = 0; items.length < n && i < n * 6; i++) {
@@ -33,7 +35,7 @@ export const POST = route(async (req, { userId }) => {
   const db = await getDb();
   const [exam] = await db
     .insert(schema.exams)
-    .values({ userId, title: title || `Practice exam: ${pool.map((id) => CONCEPT_BY_ID[id].title).slice(0, 3).join(", ")}${pool.length > 3 ? "…" : ""}`, config: { conceptIds: pool, minutes, count: n }, items })
+    .values({ userId, title: (typeof title === "string" && title.trim().slice(0, 200)) || `Practice exam: ${pool.map((id) => CONCEPT_BY_ID[id].title).slice(0, 3).join(", ")}${pool.length > 3 ? "…" : ""}`, config: { conceptIds: pool, minutes: mins, count: n }, items })
     .returning();
   return { exam, problems: items.map((it) => problemPayload(it.templateId, it.seed)) };
 });

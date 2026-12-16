@@ -227,7 +227,8 @@ u_new[1:-1] = u[1:-1] + s*(u[2:] - 2*u[1:-1] + u[:-2])
       title: "Where this goes",
       body: md`- [[finite-differences|Finite differences]] are slices of arrays divided by the spacing.
 - [[numerical-odes|Time-stepping methods]] are loops over time steps whose inner work is vectorised.
-- [[linear-systems|Linear systems]] from discretised PDEs are solved with \`np.linalg.solve\` or sparse solvers.`,
+- [[linear-systems|Linear systems]] from discretised PDEs are solved with \`np.linalg.solve\` or sparse solvers.
+- To write and run this code yourself, the [[sci-numpy-arrays|Scientific Python]] course in the coding workspace runs NumPy, Matplotlib and SciPy in your browser and builds up to finite-difference heat and Laplace solvers.`,
     },
     { kind: "mastery", title: "Check: are you ready to move on?", templateIds: ["pn-linspace", "pn-memory", "pn-trapz"], count: 3, pass: 2 / 3 },
   ],

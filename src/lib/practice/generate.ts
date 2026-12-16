@@ -75,6 +75,8 @@ export function selectProblem(
     recentTemplateIds?: string[];
     weakErrorTypes?: string[];
     preferKinds?: string[];
+    /** Recent attempts, newest first, so the same question isn't asked again soon. */
+    recentInstances?: { templateId: string | null; seed: number | null }[];
   } = {},
 ): ProblemRef | null {
   const pool = templatesFor(conceptId);
@@ -102,5 +104,34 @@ export function selectProblem(
       best = t;
     }
   }
-  return best ? { templateId: best.id, seed: randomSeed(), conceptId } : null;
+  return best ? { templateId: best.id, seed: freshSeed(best, opts.recentInstances ?? []), conceptId } : null;
+}
+
+/**
+ * A seed whose question the learner hasn't just seen. Some templates (most
+ * conceptual ones) have only a few variants, so a random seed would often
+ * repeat the last question word for word; this prefers an unseen variant, or
+ * failing that the one seen longest ago.
+ */
+export function freshSeed(t: ProblemTemplate, recent: { templateId: string | null; seed: number | null }[], tries = 16): number {
+  const age = new Map<string, number>();
+  recent.forEach((r, i) => {
+    if (r.templateId !== t.id || r.seed == null) return;
+    const prompt = instantiate(t, r.seed).prompt;
+    if (!age.has(prompt)) age.set(prompt, i);
+  });
+  let seed = randomSeed();
+  if (!age.size) return seed;
+  let bestSeed = seed;
+  let bestAge = -1;
+  for (let k = 0; k < tries; k++) {
+    const a = age.get(instantiate(t, seed).prompt) ?? Infinity;
+    if (a === Infinity) return seed;
+    if (a > bestAge) {
+      bestAge = a;
+      bestSeed = seed;
+    }
+    seed = randomSeed();
+  }
+  return bestSeed;
 }

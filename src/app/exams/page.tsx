@@ -10,6 +10,12 @@ import { ExamBuilder } from "@/components/exams/ExamBuilder";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Practice exams" };
 
+/** A timed exam whose clock has run out without a submission. */
+function timedOut(e: { submittedAt: Date | null; startedAt: Date; config: unknown }) {
+  const minutes = (e.config as { minutes?: number } | null)?.minutes ?? 0;
+  return !e.submittedAt && minutes > 0 && Date.now() > e.startedAt.getTime() + minutes * 60_000;
+}
+
 export default async function ExamsPage() {
   const userId = await currentUserId();
   const db = await getDb();
@@ -33,6 +39,7 @@ export default async function ExamsPage() {
         score: e.score,
         startedAt: e.startedAt.toISOString(),
         submittedAt: e.submittedAt?.toISOString() ?? null,
+        expired: timedOut(e),
       }))}
     />
   );

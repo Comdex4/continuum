@@ -3,7 +3,7 @@ import type { ErrorType } from "@/content/types";
 import { createRng } from "@/lib/practice/rng";
 import type { CallResult, CodeError, Entry, PerfResult, RunResult } from "./engine";
 import { compareValues, sameOutput } from "./compare";
-import { judgePerf, perfLimit, perfSizes, type PerfVerdict } from "./complexity";
+import { fastestEach, judgePerf, nearMiss, perfLimit, perfSizes, type PerfVerdict } from "./complexity";
 import { entryFor, opsFor } from "./starter";
 
 /** What the judge needs from an execution backend (a worker in the browser, an engine in tests). */
@@ -145,10 +145,20 @@ async function judgeFunctionLike(ex: FunctionExercise | ClassExercise, lang: Cod
       return ex.type === "class" ? [opsFor(ex, lang, a[0] as string[]), a[1]] : a;
     });
     const limit = perfLimit(ex.perf, lang);
-    const pr = await runner.perf(lang, code, entry, inputs, limit);
-    if (!pr.ok && pr.error) error ??= pr.error;
-    // A timeout means the next size never finished: count it as over the limit.
-    perf = judgePerf(ex.perf, lang, pr.timeout ? [...pr.times, limit * 10] : pr.times);
+    const measure = async () => {
+      const pr = await runner.perf(lang, code, entry, inputs, limit);
+      if (!pr.ok && pr.error) error ??= pr.error;
+      // A timeout means the next size never finished: count it as over the limit.
+      return { times: pr.timeout ? [...pr.times, limit * 10] : pr.times, timeout: !!pr.timeout };
+    };
+    const first = await measure();
+    perf = judgePerf(ex.perf, lang, first.times);
+    // Noise (a garbage collection, a busy machine) only ever adds time, so a narrow
+    // failure is measured once more and the faster time at each size is kept.
+    if (!perf.pass && !first.timeout && nearMiss(ex.perf.maxExponent, perf)) {
+      const again = await measure();
+      if (!again.timeout) perf = judgePerf(ex.perf, lang, fastestEach(first.times, again.times));
+    }
   }
   return finish({ pass: allPass && (!perf || perf.pass), tests, passed, total: tests.length, perf, error, forbidden });
 }

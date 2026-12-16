@@ -27,6 +27,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // Pyodide and its wheels, copied in by scripts/copy-runtimes.mjs.
+    "public/runtimes/**",
   ]),
 ]);
 

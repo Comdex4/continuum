@@ -3,6 +3,7 @@ import type { ClassExercise, CodeExercise, CodeLesson, FunctionExercise } from "
 import * as foundations from "./python/foundations";
 import * as data from "./python/data";
 import * as practice from "./python/practice";
+import * as scientific from "./python/scientific";
 import * as algoCore from "./algorithms/core";
 import * as algoStructures from "./algorithms/structures";
 import * as algoAdvanced from "./algorithms/advanced";
@@ -10,7 +11,7 @@ import * as algoAdvanced from "./algorithms/advanced";
 /**
  * Index of coding content. Each module exports `lessons` and `exercises`.
  */
-const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice, algoCore, algoStructures, algoAdvanced];
+const MODULES: { lessons: CodeLesson[]; exercises: CodeExercise[] }[] = [foundations, data, practice, scientific, algoCore, algoStructures, algoAdvanced];
 
 export const CODE_LESSONS: Record<string, CodeLesson> = Object.fromEntries(MODULES.flatMap((m) => m.lessons).map((l) => [l.conceptId, l]));
 
@@ -18,7 +19,7 @@ export const CODE_EXERCISES: CodeExercise[] = MODULES.flatMap((m) => m.exercises
 
 export const EXERCISE_BY_ID: Record<string, CodeExercise> = Object.fromEntries(CODE_EXERCISES.map((e) => [e.id, e]));
 
-const PROGRAMMING_COURSES = new Set(["py-foundations", "py-data", "py-practice", "algorithms"]);
+const PROGRAMMING_COURSES = new Set(["py-foundations", "py-data", "py-practice", "sci-python", "algorithms"]);
 
 /** Concepts taught in the coding workspace rather than the maths/physics lesson player. */
 export function isCodeConcept(conceptId: string): boolean {

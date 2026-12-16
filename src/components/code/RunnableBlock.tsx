@@ -16,7 +16,7 @@ import { TraceViewer } from "./TraceViewer";
 export function RunnableBlock({ code: initial, language = "python", expectError = false, onRun }: { code: string; language?: CodeLanguage; expectError?: boolean; onRun?: () => void }) {
   const [code, setCode] = useState(initial);
   const [stdin, setStdin] = useState(() => defaultStdin(initial));
-  const [out, setOut] = useState<{ stdout: string; error: CodeError | null; ms: number } | null>(null);
+  const [out, setOut] = useState<{ stdout: string; error: CodeError | null; ms: number; images?: string[] } | null>(null);
   const [running, setRunning] = useState(false);
   const [trace, setTrace] = useState<TraceResult | null>(null);
   const usesInput = /\binput\(/.test(code);
@@ -88,7 +88,7 @@ export function RunnableBlock({ code: initial, language = "python", expectError 
               <textarea className="field mono min-h-[2.4rem] flex-1 text-[12.5px]" rows={Math.min(4, Math.max(1, stdin.split("\n").length - 1))} value={stdin} onChange={(e) => setStdin(e.target.value)} aria-label="Typed input, one line per input() call" />
             </label>
           )}
-          {(out || running) && <OutputPanel className="mt-2" stdout={out?.stdout} error={out?.error} running={running} ms={out?.ms} />}
+          {(out || running) && <OutputPanel className="mt-2" stdout={out?.stdout} error={out?.error} running={running} ms={out?.ms} images={out?.images} />}
         </>
       )}
     </div>

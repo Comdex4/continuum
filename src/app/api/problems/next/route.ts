@@ -7,14 +7,15 @@ export const POST = route(async (req, { userId }) => {
   const { conceptId, preferKinds, templateId } = await body<{ conceptId: string; preferKinds?: string[]; templateId?: string }>(req);
   if (templateId) return problemPayload(templateId, Math.floor(Math.random() * 2 ** 31));
   const p = await getProgress(userId, conceptId);
-  const recent = await recentAttempts(userId, conceptId, 8);
+  const recent = await recentAttempts(userId, conceptId, 24);
   const weak = Object.entries(p?.profile.errorCounts ?? {})
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
     .map(([e]) => e);
   const ref = selectProblem(conceptId, {
     accuracy: p?.profile.accuracy,
-    recentTemplateIds: recent.map((r) => r.templateId).filter(Boolean).reverse() as string[],
+    recentTemplateIds: recent.slice(0, 8).map((r) => r.templateId).filter(Boolean).reverse() as string[],
+    recentInstances: recent,
     weakErrorTypes: weak,
     preferKinds,
   });

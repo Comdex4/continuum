@@ -147,7 +147,15 @@ export function PathView({
           </Link>{" "}
           / {path.plannedBy === "ai" ? "AI-interpreted" : "Graph-matched"} · started {fmt(path.createdAt)}
         </p>
-        <h1 className="display mt-4 max-w-4xl text-5xl leading-[1.05] md:text-6xl">{path.goal}</h1>
+        <h1
+          className={clsx(
+            "display mt-4 max-w-4xl leading-[1.05]",
+            // A pasted project summary can run to several sentences; keep it from filling a phone screen.
+            path.goal.length > 140 ? "text-3xl md:text-4xl" : path.goal.length > 70 ? "text-4xl md:text-5xl" : "text-5xl md:text-6xl",
+          )}
+        >
+          {path.goal}
+        </h1>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className={clsx("chip", path.status === "active" && "border-accent/50 text-accent")}>{path.status}</span>
           {path.targets.map((t) => (

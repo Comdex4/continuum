@@ -203,6 +203,73 @@ test.describe("coding", () => {
     await expect(page.getByTestId("verdict")).toHaveAttribute("data-pass", "true", { timeout: 150_000 });
   });
 
+  test("NumPy and Matplotlib load from the app itself and the figure appears", async ({ page, request, baseURL }) => {
+    test.setTimeout(180_000);
+    // npm install downloads the wheels; CONTINUUM_SKIP_SCI=1 leaves them out.
+    const lock = await (await request.get("/runtimes/pyodide/pyodide-lock.json")).json();
+    const wheel = await request.head(`/runtimes/pyodide/${lock.packages.numpy.file_name}`);
+    test.skip(!wheel.ok(), "the scientific packages were not installed");
+
+    const errors = watchErrors(page);
+    const origin = new URL(baseURL ?? "http://localhost:3100").origin;
+    const offsite: string[] = [];
+    page.context().on("request", (r) => {
+      const url = new URL(r.url());
+      if (url.protocol.startsWith("http") && url.origin !== origin) offsite.push(r.url());
+    });
+    await page.goto("/code/playground");
+    await expect(page.getByTestId("code-window")).toBeVisible();
+    await page.getByTestId("science-sample").click();
+    await page.getByTestId("playground-run").click();
+    await expect(page.getByTestId("figures").locator("img")).toHaveCount(1, { timeout: 150_000 });
+    await expect(page.getByTestId("stdout")).toContainText("peak temperature now");
+    expect(offsite).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test("code in the sandbox cannot reach the network", async ({ page, request, baseURL }) => {
+    test.setTimeout(120_000);
+    const lock = await (await request.get("/runtimes/pyodide/pyodide-lock.json")).json();
+    // The package loader may fetch this wheel; learner code may not, even by its exact URL.
+    const wheel = new URL(`/runtimes/pyodide/${lock.packages.numpy.file_name}`, baseURL ?? "http://localhost:3100").href;
+    const gate: string[] = [];
+    page.on("worker", (w) => w.on("console", (m) => m.text().startsWith("GATE ") && gate.push(m.text())));
+
+    await page.goto("/code/playground");
+    const content = page.getByTestId("code-window").locator(".cm-content");
+    const run = async (lines: string[]) => {
+      await content.click();
+      await page.keyboard.press("Control+A");
+      await page.keyboard.insertText(lines.join("\n"));
+      await page.getByTestId("playground-run").click();
+    };
+    // Start Python first: loading the runtime legitimately fetches its own files.
+    await run(['print("ready")']);
+    await expect(page.getByTestId("stdout")).toHaveText("ready", { timeout: 90_000 });
+
+    const requests: string[] = [];
+    page.context().on("request", (r) => requests.push(r.url()));
+    await run([
+      "import js",
+      "from pyodide.ffi import create_proxy",
+      "def check(url):",
+      '    ok = create_proxy(lambda r: js.console.log("GATE allowed " + url))',
+      '    bad = create_proxy(lambda e: js.console.log("GATE blocked " + url + " " + str(e)))',
+      "    js.fetch(url).then(ok, bad)",
+      'check("https://example.com/continuum-gate-check")',
+      'check("/runtimes/pyodide/pyodide-lock.json")',
+      `check("${wheel}")`,
+      "try:",
+      "    js.XMLHttpRequest.new()",
+      "except Exception as e:",
+      '    print("XMLHttpRequest:", type(e).__name__)',
+    ]);
+    await expect(page.getByTestId("stdout")).toContainText("XMLHttpRequest: JsException");
+    await expect.poll(() => gate.length).toBe(3);
+    for (const line of gate) expect(line).toMatch(/^GATE blocked .* fetch is disabled in the code sandbox/);
+    expect(requests.filter((u) => /example\.com|pyodide-lock\.json|\.whl$/.test(u))).toEqual([]);
+  });
+
   test("settings shows what a subscription's worth of API usage buys", async ({ page }) => {
     await page.goto("/settings");
     const plans = page.getByTestId("plan-comparison");

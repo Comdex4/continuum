@@ -37,13 +37,38 @@ console.log(dist({ x: 0, y: 0 }, { x: 3, y: 4 }));
 `,
 };
 
+/** NumPy + Matplotlib: the 1-D heat equation by explicit finite differences. */
+const SCIENCE_SAMPLE = `# NumPy and Matplotlib load the first time they're imported (about 13 MB, once).
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Heat spreading along a rod: u_t = alpha * u_xx, both ends held at 0.
+n, alpha = 101, 1.0
+x = np.linspace(0, 1, n)
+dx = x[1] - x[0]
+dt = 0.4 * dx**2 / alpha          # stable while dt <= dx**2 / (2 * alpha)
+u = np.exp(-200 * (x - 0.3)**2)   # a hot spot near the left end
+
+for step in range(2001):
+    if step % 500 == 0:
+        plt.plot(x, u, label=f"t = {step * dt:.3f}")
+    u[1:-1] += alpha * dt / dx**2 * (u[2:] - 2 * u[1:-1] + u[:-2])
+
+plt.xlabel("x")
+plt.ylabel("temperature")
+plt.title("Explicit finite differences")
+plt.legend()
+plt.show()
+print(f"peak temperature now {u.max():.3f}")
+`;
+
 /** Free-form editor in any supported language, with input and (for Python) step-through. */
 export function Playground() {
   const [lang, setLang] = usePreferredLanguage();
   const [code, setCode] = useState(SAMPLES.python);
   const [loaded, setLoaded] = useState<CodeLanguage | null>(null);
   const [stdin, setStdin] = useState("Ada\n");
-  const [out, setOut] = useState<{ stdout: string; error: CodeError | null; ms: number } | null>(null);
+  const [out, setOut] = useState<{ stdout: string; error: CodeError | null; ms: number; images?: string[] } | null>(null);
   const [running, setRunning] = useState(false);
   const [trace, setTrace] = useState<TraceResult | null>(null);
 
@@ -120,6 +145,11 @@ export function Playground() {
               <button className="btn btn-ghost" onClick={() => setCode(SAMPLES[lang])}>
                 Load sample
               </button>
+              {lang === "python" && (
+                <button className="btn btn-ghost" onClick={() => setCode(SCIENCE_SAMPLE)} data-testid="science-sample">
+                  NumPy sample
+                </button>
+              )}
               <span className="flex-1" />
               <RuntimeStatus language={lang} />
               <span className="label hidden text-fg-4 md:inline">Ctrl+Enter runs</span>
@@ -131,9 +161,9 @@ export function Playground() {
               <span className="label">Input · one line per input() call</span>
               <textarea className="field mono mt-2 min-h-24 w-full text-[13px]" value={stdin} onChange={(e) => setStdin(e.target.value)} spellCheck={false} />
             </label>
-            <OutputPanel stdout={out?.stdout} error={out?.error} running={running} ms={out?.ms} />
+            <OutputPanel stdout={out?.stdout} error={out?.error} running={running} ms={out?.ms} images={out?.images} />
             <p className="text-xs leading-relaxed text-fg-4">
-              Runs in a sandboxed worker in this tab: no network, no access to the page, stopped after 8 seconds. Python is CPython 3 compiled to WebAssembly (Pyodide); its standard library is available. Your code is saved in this browser only.
+              Runs in a sandboxed worker in this tab: no network, no access to the page, stopped after 8 seconds. Python is CPython 3 compiled to WebAssembly (Pyodide); its standard library is available, and NumPy, Matplotlib and SciPy load from this site the first time you import them. Figures appear below the output. Your code is saved in this browser only.
             </p>
           </div>
         </div>

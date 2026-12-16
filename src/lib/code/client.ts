@@ -2,14 +2,17 @@
 
 import { useSyncExternalStore } from "react";
 import type { CodeLanguage } from "@/content/code/types";
-import type { CallResult, CodeError, Entry, PerfResult, RunResult, TraceResult } from "./engine";
+import type { CallResult, CodeError, Entry, PerfResult, PrepareResult, RunResult, TraceResult } from "./engine";
 import type { Runner } from "./judge";
+import { describePackages, type SciPackage } from "./packages";
 
 /**
  * Browser side of the sandbox: one worker per runtime, requests queued one at
  * a time, and a hard time limit per request. On timeout the worker is
  * terminated (the only reliable way to stop a runaway loop) and restarted on
- * the next request.
+ * the next request. Python requests are preceded by a "prepare" step that
+ * loads any scientific packages the code imports (outside the code's own time
+ * limit, which would otherwise be spent downloading).
  */
 
 type Runtime = "python" | "javascript";
@@ -37,14 +40,29 @@ function setStatus(rt: Runtime, s: RuntimeStatus) {
 }
 
 export function useRuntimeStatus(): Record<Runtime, RuntimeStatus> {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    () => statusSnapshot,
-    () => statusSnapshot,
-  );
+  return useSyncExternalStore(subscribe, () => statusSnapshot, () => statusSnapshot);
+}
+
+function subscribe(l: () => void) {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
+}
+
+/** Scientific packages being loaded into the Python runtime right now. */
+let loadingPackages: SciPackage[] | null = null;
+
+function setLoadingPackages(p: SciPackage[] | null) {
+  if (loadingPackages === p) return;
+  loadingPackages = p;
+  listeners.forEach((l) => l());
+}
+
+/** "NumPy and Matplotlib (about 13 MB, downloaded once)" while they load, else null. */
+export function usePackageStatus(): string | null {
+  const p = useSyncExternalStore(subscribe, () => loadingPackages, () => null);
+  return p && p.length ? describePackages(p) : null;
 }
 
 class Sandbox {
@@ -58,7 +76,12 @@ class Sandbox {
 
   private spawn() {
     const w = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-    w.onmessage = (e: MessageEvent<{ id: number; result?: unknown; fail?: string }>) => {
+    w.onmessage = (e: MessageEvent<{ id?: number; result?: unknown; fail?: string; progress?: { packages: SciPackage[] } }>) => {
+      if (e.data.progress) {
+        setLoadingPackages(e.data.progress.packages);
+        return;
+      }
+      if (e.data.id === undefined) return;
       const p = this.pending.get(e.data.id);
       if (!p) return;
       this.pending.delete(e.data.id);
@@ -89,6 +112,7 @@ class Sandbox {
     this.worker?.terminate();
     this.worker = null;
     this.ready = null;
+    if (this.rt === "python") setLoadingPackages(null);
     if (status[this.rt] !== "error") setStatus(this.rt, "idle");
   }
 
@@ -120,10 +144,21 @@ class Sandbox {
     });
   }
 
-  /** Queue a request; resolves to TIMEOUT if it runs past the limit. */
-  request(msg: object, timeoutMs: number): Promise<unknown> {
+  /**
+   * Queue a request; resolves to TIMEOUT if it runs past the limit. With
+   * `code`, Python first loads the packages that code imports, and the
+   * request resolves to a PrepareFailure if they can't be loaded.
+   */
+  request(msg: object, timeoutMs: number, code?: string): Promise<unknown> {
     const job = this.queue.then(async () => {
       await this.warm();
+      if (code !== undefined && this.rt === "python") {
+        const prep = await this.post({ op: "prepare", code }, LIMITS.init);
+        setLoadingPackages(null);
+        if (prep === TIMEOUT) return new PrepareFailure(packageTimeout);
+        const err = (prep as PrepareResult).error;
+        if (err) return new PrepareFailure(err);
+      }
       return this.post(msg, timeoutMs);
     });
     this.queue = job.catch(() => undefined);
@@ -132,6 +167,17 @@ class Sandbox {
 }
 
 const TIMEOUT = Symbol("timeout");
+
+class PrepareFailure {
+  constructor(readonly error: CodeError) {}
+}
+
+const packageTimeout: CodeError = {
+  type: "PackageError",
+  message: "Loading the scientific packages took too long.",
+  line: null,
+  text: `PackageError: loading the scientific packages took longer than ${LIMITS.init / 1000} s. Check your connection and run again; once loaded they stay cached by the browser.`,
+};
 const boxes: Partial<Record<Runtime, Sandbox>> = {};
 const box = (rt: Runtime) => (boxes[rt] ??= new Sandbox(rt));
 const runtimeOf = (lang: CodeLanguage): Runtime => (lang === "python" ? "python" : "javascript");
@@ -164,7 +210,8 @@ export const browserRunner: Runner & { trace(code: string, stdin?: string): Prom
   async run(lang, code, stdin = "", echo = false) {
     const p = await prepare(lang, code);
     if ("error" in p) return { stdout: "", error: p.error, ms: 0 };
-    const r = await box(runtimeOf(lang)).request({ op: "run", code: p.code, stdin, echo }, LIMITS.run);
+    const r = await box(runtimeOf(lang)).request({ op: "run", code: p.code, stdin, echo }, LIMITS.run, p.code);
+    if (r instanceof PrepareFailure) return { stdout: "", error: r.error, ms: 0 };
     if (r === TIMEOUT) return { stdout: "", error: timeoutError(`${LIMITS.run / 1000} s`), ms: LIMITS.run, timeout: true };
     return r as RunResult;
   },
@@ -172,19 +219,22 @@ export const browserRunner: Runner & { trace(code: string, stdin?: string): Prom
     const p = await prepare(lang, code);
     if ("error" in p) return { ok: false, stdout: "", error: p.error };
     const rt = runtimeOf(lang);
-    const r = await box(rt).request({ op: "call", code: p.code, entry, args }, LIMITS.call[rt]);
+    const r = await box(rt).request({ op: "call", code: p.code, entry, args }, LIMITS.call[rt], p.code);
+    if (r instanceof PrepareFailure) return { ok: false, stdout: "", error: r.error };
     if (r === TIMEOUT) return { ok: false, stdout: "", timeout: true };
     return r as CallResult;
   },
   async perf(lang, code, entry, inputs, limitMs) {
     const p = await prepare(lang, code);
     if ("error" in p) return { ok: false, times: [], error: p.error };
-    const r = await box(runtimeOf(lang)).request({ op: "perf", code: p.code, entry, inputs, limitMs }, LIMITS.perf);
+    const r = await box(runtimeOf(lang)).request({ op: "perf", code: p.code, entry, inputs, limitMs }, LIMITS.perf, p.code);
+    if (r instanceof PrepareFailure) return { ok: false, times: [], error: r.error };
     if (r === TIMEOUT) return { ok: false, times: [], timeout: true };
     return r as PerfResult;
   },
   async trace(code, stdin = "") {
-    const r = await box("python").request({ op: "trace", code, stdin, maxSteps: 600 }, LIMITS.trace);
+    const r = await box("python").request({ op: "trace", code, stdin, maxSteps: 600 }, LIMITS.trace, code);
+    if (r instanceof PrepareFailure) return { steps: [], stdout: "", error: r.error, limited: false };
     if (r === TIMEOUT) return { steps: [], stdout: "", error: timeoutError(`${LIMITS.trace / 1000} s`), limited: false, timeout: true };
     return r as TraceResult;
   },

@@ -19,6 +19,15 @@ export const GET = route(async (_req, { userId, params }) => {
   return { exam, problems: exam.items.map((it) => problemPayload(it.templateId, it.seed)) };
 });
 
+/** Discard an exam that was never submitted (e.g. one whose time ran out unanswered). */
+export const DELETE = route(async (_req, { userId, params }) => {
+  const exam = await load(userId, intParam(params.id));
+  if (exam.submittedAt) throw new HttpError(409, "Submitted exams are kept as a record.");
+  const db = await getDb();
+  await db.delete(schema.exams).where(and(eq(schema.exams.userId, userId), eq(schema.exams.id, exam.id)));
+  return { ok: true };
+});
+
 /** Submit all answers. Each is verified, recorded as exam evidence, and summarised with remediation. */
 export const POST = route(async (req, { userId, params }) => {
   const exam = await load(userId, intParam(params.id));
@@ -56,7 +65,11 @@ export const POST = route(async (req, { userId, params }) => {
   const remediation = Object.entries(byConcept)
     .filter(([, b]) => b.score / b.total < 0.6)
     .map(([id]) => ({ conceptId: id, title: CONCEPT_BY_ID[id].title }));
-  const summary = { results, byConcept, errors, remediation, elapsedMs: elapsedMs ?? null };
+  // The clock can run on while a tab sits closed; never report more than the time allowed.
+  const minutes = (exam.config as { minutes?: number } | null)?.minutes ?? 0;
+  const limitMs = minutes > 0 ? minutes * 60_000 : null;
+  const elapsed = elapsedMs == null ? null : limitMs ? Math.min(elapsedMs, limitMs) : elapsedMs;
+  const summary = { results, byConcept, errors, remediation, elapsedMs: elapsed };
   const db = await getDb();
   await db.update(schema.exams).set({ responses, results: summary, score, submittedAt: new Date() }).where(eq(schema.exams.id, exam.id));
   return { score, ...summary };

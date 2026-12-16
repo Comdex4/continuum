@@ -5,7 +5,7 @@
  * tracer can tell it apart from harness code.
  */
 export const PYTHON_HARNESS = String.raw`
-import sys, io, json, time, math, builtins, traceback, linecache
+import sys, io, os, ast, json, time, math, types, builtins, traceback, linecache
 from collections import deque
 
 _MAIN = "<main>"
@@ -143,6 +143,9 @@ def _jsonable(v):
         return _list_values(v)
     if isinstance(v, TreeNode):
         return _tree_values(v)
+    if type(v).__module__.split(".")[0] == "numpy" and hasattr(v, "tolist"):
+        # NumPy arrays and scalars cross the sandbox boundary as plain lists and numbers.
+        return _jsonable(v.tolist())
     return {"__repr__": repr(v)[:200]}
 
 
@@ -238,9 +241,110 @@ class _SetupError(Exception):
 sys.setrecursionlimit(3000)
 
 
+# ── Scientific packages ─────────────────────────────────────────────────────
+# Figures are drawn with Agg by a tiny backend whose show() captures every open
+# figure as a PNG; whatever is still open when the code finishes is captured
+# too. Images go back to the page as base64 strings.
+
+_FIGS = []
+_FIG_CAP = 6
+_MPL_DIR = "/tmp/_continuum"
+_MPL_BACKEND = """
+from matplotlib.backend_bases import _Backend, FigureManagerBase
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+
+@_Backend.export
+class _BackendContinuum(_Backend):
+    FigureCanvas = FigureCanvasAgg
+    FigureManager = FigureManagerBase
+
+    @classmethod
+    def show(cls, *args, **kwargs):
+        import _continuum
+        _continuum.capture()
+"""
+
+
+def _mpl_capture():
+    plt = sys.modules.get("matplotlib.pyplot")
+    if plt is None:
+        return
+    import warnings, base64
+    for num in plt.get_fignums():
+        fig = plt.figure(num)
+        try:
+            if len(_FIGS) < _FIG_CAP:
+                buf = io.BytesIO()
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    fig.savefig(buf, format="png", dpi=96)
+                _FIGS.append(base64.b64encode(buf.getvalue()).decode("ascii"))
+            elif len(_FIGS) == _FIG_CAP:
+                sys.stdout.write("[only the first " + str(_FIG_CAP) + " figures are shown]\n")
+                _FIGS.append(None)
+        finally:
+            plt.close(fig)
+
+
+def _mpl_discard():
+    plt = sys.modules.get("matplotlib.pyplot")
+    if plt is not None:
+        plt.close("all")
+
+
+os.makedirs(_MPL_DIR, exist_ok=True)
+with open(_MPL_DIR + "/_continuum_mpl.py", "w") as _f:
+    _f.write(_MPL_BACKEND)
+if _MPL_DIR not in sys.path:
+    sys.path.append(_MPL_DIR)
+os.environ["MPLBACKEND"] = "module://_continuum_mpl"
+_cm = types.ModuleType("_continuum")
+_cm.capture = _mpl_capture
+sys.modules["_continuum"] = _cm
+
+
+def _c_imports(code):
+    """Top-level names the code imports (so the page can load packages first)."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return "[]"
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                names.add(a.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            names.add(node.module.split(".")[0])
+    return json.dumps(sorted(names))
+
+
+def _c_warm(pkgs_json):
+    """Import freshly loaded packages once, outside any time limit (Matplotlib builds its font cache)."""
+    import warnings, importlib
+    failed = []
+    for name in json.loads(pkgs_json):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                importlib.import_module(name)
+                if name == "matplotlib":
+                    import matplotlib.pyplot as plt
+                    fig = plt.figure(figsize=(1, 1))
+                    fig.text(0.5, 0.5, "warm")
+                    fig.canvas.draw()
+                    plt.close("all")
+        except BaseException as e:
+            failed.append(name + ": " + type(e).__name__ + ": " + str(e))
+    return json.dumps(failed)
+
+
 def _c_run(code, stdin, echo):
     _register(code)
     err = None
+    _mpl_discard()
+    del _FIGS[:]
     t0 = time.perf_counter()
     with _Swap(stdin) as s:
         try:
@@ -249,7 +353,16 @@ def _c_run(code, stdin, echo):
             pass
         except BaseException as e:
             err = _error(e)
-    return json.dumps({"stdout": s.out.getvalue(), "error": err, "ms": (time.perf_counter() - t0) * 1000})
+        ms = (time.perf_counter() - t0) * 1000
+        try:
+            _mpl_capture()
+        except BaseException as e:
+            sys.stdout.write("[a figure could not be drawn: " + type(e).__name__ + ": " + str(e) + "]\n")
+    images = [f for f in _FIGS if f]
+    out = {"stdout": s.out.getvalue(), "error": err, "ms": ms}
+    if images:
+        out["images"] = images
+    return json.dumps(out)
 
 
 def _resolve(g, name, kind):
@@ -297,6 +410,7 @@ def _c_call(code, entry_json, args_json):
                 ms = (time.perf_counter() - t0) * 1000
                 m = entry.get("mutates")
                 value = _out(conv[m], types[m]) if m is not None else _out(result, entry["returns"])
+            _mpl_discard()
             return json.dumps({"ok": True, "value": value, "stdout": s.out.getvalue(), "ms": ms})
         except _SetupError as e:
             return json.dumps({"ok": False, "error": {"type": "SetupError", "message": str(e), "line": None, "text": str(e)}, "stdout": s.out.getvalue()})

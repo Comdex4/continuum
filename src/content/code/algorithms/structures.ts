@@ -387,6 +387,9 @@ class MinStack {
         return [ops, args];
       },
       sizes: [1000, 2000, 4000, 8000, 16000],
+      // Two calls per element: at the usual 8× the largest JavaScript run makes 256,000
+      // calls, enough for garbage collection to bend the curve of a correct answer.
+      jsScale: 4,
       target: "O(1) per operation",
       maxExponent: 1.4,
       limitMs: 500,

@@ -1,9 +1,21 @@
-// Copies the Pyodide runtime (Python compiled to WebAssembly) from
-// node_modules into public/runtimes so the code sandbox can load it from the
-// app's own origin, with no CDN. Runs on postinstall, predev and prebuild.
-import { cpSync, existsSync, mkdirSync, statSync } from "node:fs";
+// Prepares the Python sandbox's runtime under public/runtimes/pyodide so the
+// browser loads everything from the app's own origin:
+//
+// 1. Copies Pyodide (Python compiled to WebAssembly) from node_modules.
+// 2. Downloads the scientific packages learners may import (NumPy,
+//    Matplotlib, SciPy and their dependencies) once from the Pyodide CDN and
+//    checks every file against the SHA-256 in Pyodide's lock file. Set
+//    CONTINUUM_SKIP_SCI=1 to skip this; without the files, importing those
+//    packages in the sandbox reports that they aren't installed.
+//
+// Runs on postinstall, predev and prebuild. Network failures only warn.
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
+
+/** Keep in step with SCI_PACKAGES in src/lib/code/packages.ts. */
+const SCI_PACKAGES = ["numpy", "matplotlib", "scipy"];
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(new URL(import.meta.url).pathname), "..");
@@ -31,3 +43,41 @@ for (const f of files) {
   copied++;
 }
 if (copied) console.log(`[copy-runtimes] copied ${copied} Pyodide file(s) to public/runtimes/pyodide`);
+
+if (process.env.CONTINUUM_SKIP_SCI) process.exit(0);
+
+const version = JSON.parse(readFileSync(join(src, "package.json"), "utf8")).version;
+const lock = JSON.parse(readFileSync(join(src, "pyodide-lock.json"), "utf8"));
+const need = new Set();
+const visit = (name) => {
+  const key = name.toLowerCase();
+  if (need.has(key) || !lock.packages[key]) return;
+  need.add(key);
+  for (const d of lock.packages[key].depends ?? []) visit(d);
+};
+SCI_PACKAGES.forEach(visit);
+
+const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
+const missing = [...need].map((k) => lock.packages[k]).filter((p) => {
+  const to = join(dest, p.file_name);
+  return !existsSync(to) || sha256(readFileSync(to)) !== p.sha256;
+});
+if (!missing.length) process.exit(0);
+
+const base = `https://cdn.jsdelivr.net/pyodide/v${version}/full/`;
+console.log(`[copy-runtimes] downloading ${missing.length} scientific Python package(s) (NumPy, Matplotlib, SciPy) from ${base}`);
+let failed = 0;
+for (const p of missing) {
+  try {
+    const res = await fetch(base + p.file_name, { signal: AbortSignal.timeout(120_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (sha256(buf) !== p.sha256) throw new Error("checksum mismatch");
+    writeFileSync(join(dest, p.file_name), buf);
+  } catch (e) {
+    failed++;
+    console.warn(`[copy-runtimes] could not fetch ${p.file_name}: ${e.message}`);
+  }
+}
+if (failed) console.warn(`[copy-runtimes] ${failed} package(s) missing; NumPy/Matplotlib/SciPy imports may fail in the sandbox. Run "node scripts/copy-runtimes.mjs" again with network access.`);
+else console.log("[copy-runtimes] scientific Python packages ready");

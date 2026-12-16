@@ -15,11 +15,12 @@ export const POST = route(async (req, { userId }) => {
   const { skip = [] } = await body<{ skip?: string[] }>(req);
   const queue = (await reviewQueue(userId)).filter((q) => !skip.includes(q.conceptId));
   for (const item of queue) {
-    const recent = await recentAttempts(userId, item.conceptId, 6);
+    const recent = await recentAttempts(userId, item.conceptId, 24);
     const p = await getProgress(userId, item.conceptId);
     const ref = selectProblem(item.conceptId, {
       accuracy: p?.profile.accuracy,
-      recentTemplateIds: recent.map((r) => r.templateId).filter(Boolean).reverse() as string[],
+      recentTemplateIds: recent.slice(0, 6).map((r) => r.templateId).filter(Boolean).reverse() as string[],
+      recentInstances: recent,
     });
     if (ref) return { remaining: queue.length, item, problem: problemPayload(ref.templateId, ref.seed) };
     // Code concepts: the exercise attempted least recently (unseen ones first), so a review is never the problem just solved.

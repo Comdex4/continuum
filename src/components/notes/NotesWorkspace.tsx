@@ -253,6 +253,8 @@ export function NotesWorkspace({
             </div>
             {error && <p className="border-b border-line px-6 py-2 text-[12.5px] text-bad">{error}</p>}
             <div className="px-6 pt-6">
+              {/* The visible title is an editable field; the heading keeps the page's outline for screen readers. */}
+              <h1 className="sr-only">{title || "Untitled note"}</h1>
               <input
                 className="display w-full bg-transparent text-4xl outline-none placeholder:text-fg-4"
                 value={title}
