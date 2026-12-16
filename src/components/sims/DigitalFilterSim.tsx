@@ -134,7 +134,7 @@ export default function DigitalFilterSim({ params, locked, compact }: SimProps) 
       locked={locked}
       compact={compact}
       readouts={[
-        { label: "Gain at f₀", value: `${sig(gain, 3)} (${sig(20 * Math.log10(gain), 3)} dB)`, accent: true },
+        { label: "Gain at f₀", value: gain < 1e-9 ? "0 (an exact null)" : `${sig(gain, 3)} (${sig(20 * Math.log10(gain), 3)} dB)`, accent: true },
         { label: "Phase at f₀", value: `${sig((phase * 180) / Math.PI, 3)}°` },
         { label: "Time shift at f₀", value: shiftText },
         { label: "−3 dB frequency", value: Number.isFinite(f3) ? `${sig(f3, 3)} Hz` : "none below f_s/2" },
