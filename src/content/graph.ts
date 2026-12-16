@@ -76,6 +76,9 @@ export const COURSES: Course[] = [
   { id: "cfd", subject: "computation", order: 26, name: "Computational Fluid Dynamics", description: "Solving the flow equations on a computer." },
   { id: "applied-aero", subject: "aerospace", order: 27, name: "Applied Aerospace", description: "Lift, drag, compressibility and stability." },
   ...PROGRAMMING_COURSES,
+  // Batch P: aerospace
+  { id: "aero-propulsion", subject: "aerospace", order: 27.3, name: "Propulsion", description: "Rockets and jet engines: thrust from momentum, specific impulse and staging, propulsive efficiency and fuel consumption." },
+  { id: "flight-mechanics", subject: "aerospace", order: 27.6, name: "Flight Mechanics", description: "Finite wings and induced drag, range, endurance and gliding, and the natural oscillations of an aircraft in flight." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1225,6 +1228,107 @@ export const CONCEPTS: Concept[] = [
     keywords: ["stability", "static margin", "neutral point", "pitch", "trim", "aircraft dynamics"],
   },
   ...PROGRAMMING_CONCEPTS,
+  // Batch P: aerospace
+  {
+    id: "rocket-propulsion",
+    title: "Rocket Propulsion & Staging",
+    course: "aero-propulsion",
+    level: 4,
+    summary: "Thrust and effective exhaust velocity, specific impulse, the Tsiolkovsky rocket equation, gravity losses, and why reaching orbit takes several stages.",
+    prereqs: ["momentum-control-volume", "compressible-flow", "exponents-logarithms", "orbital-mechanics"],
+    minutes: 50,
+    keywords: ["rocket", "rockets", "rocket engine", "rocket equation", "tsiolkovsky", "specific impulse", "delta v", "multistage rocket", "rocket staging", "launch vehicle", "propellant", "exhaust velocity", "mass ratio", "payload fraction", "gravity loss", "spacecraft propulsion"],
+    check: {
+      type: "choice",
+      prompt: "A stage with an effective exhaust velocity of 3 km/s burns until its mass has fallen to a third of its starting mass. Ignoring gravity and drag, its Δv is:",
+      options: [
+        { text: "3.3 km/s (3 ln 3)", correct: true },
+        { text: "9 km/s", errorType: "conceptual" },
+        { text: "6 km/s", errorType: "conceptual" },
+        { text: "1.4 km/s (3 log₁₀ 3)", errorType: "algebraic" },
+      ],
+    },
+  },
+  {
+    id: "jet-propulsion",
+    title: "Jet Propulsion & Turbofans",
+    course: "aero-propulsion",
+    level: 4,
+    summary: "The momentum thrust equation with ram drag, propulsive, thermal and overall efficiency, turbojets against turbofans and the bypass ratio, and thrust-specific fuel consumption.",
+    prereqs: ["momentum-control-volume", "energy-equation", "second-law-entropy"],
+    minutes: 50,
+    keywords: ["jet engine", "jet engines", "jet propulsion", "turbojet", "turbofan", "turboprop", "bypass ratio", "propulsive efficiency", "thrust specific fuel consumption", "tsfc", "specific fuel consumption", "gas turbine", "ram drag", "specific thrust", "air breathing", "afterburner", "ramjet", "brayton cycle", "actuator disk", "rotor hover"],
+    check: {
+      type: "choice",
+      prompt: "An engine flying at 250 m/s produces a jet at 500 m/s. Its propulsive efficiency is:",
+      options: [
+        { text: "0.67 (2/(1 + 2))", correct: true },
+        { text: "0.5 (250/500)", errorType: "conceptual" },
+        { text: "1.0, since all the jet's momentum is thrust", errorType: "conceptual" },
+        { text: "0.33", errorType: "algebraic" },
+      ],
+    },
+  },
+  {
+    id: "finite-wings",
+    title: "Finite Wings & Lifting-Line Theory",
+    course: "flight-mechanics",
+    level: 4,
+    summary: "Trailing vortices and downwash, the induced angle and induced drag, Prandtl's lifting line, elliptic loading, span efficiency and the reduced lift slope of a wing of finite aspect ratio.",
+    prereqs: ["lift-drag-coefficients", "potential-flow"],
+    minutes: 50,
+    keywords: ["finite wing", "lifting line", "lifting line theory", "downwash", "wingtip vortex", "wingtip vortices", "tip vortices", "trailing vortex", "trailing vortices", "horseshoe vortex", "elliptic loading", "elliptical lift distribution", "elliptical wing", "span efficiency", "oswald", "oswald efficiency", "wing aspect ratio", "winglet", "wake vortex", "wake turbulence", "span loading", "taper ratio", "washout"],
+    check: {
+      type: "choice",
+      prompt: "Two wings have the same span and carry the same lift at the same speed, but one has twice the area. Their induced drags are:",
+      options: [
+        { text: "Equal: induced drag depends on span loading, not area", correct: true },
+        { text: "Halved for the larger wing", errorType: "conceptual" },
+        { text: "Doubled for the larger wing", errorType: "conceptual" },
+        { text: "Quartered for the larger wing", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "aircraft-performance",
+    title: "Aircraft Performance",
+    course: "flight-mechanics",
+    level: 4,
+    summary: "Drag and power required against speed, minimum-drag and minimum-power speeds, climb from excess power, Breguet range and endurance for jets and propeller aircraft, and gliding.",
+    prereqs: ["finite-wings", "jet-propulsion", "work-energy"],
+    minutes: 55,
+    keywords: ["aircraft performance", "aircraft range", "flight range", "breguet", "breguet range", "range equation", "flight endurance", "maximum endurance", "power required", "power available", "thrust required", "rate of climb", "climb rate", "service ceiling", "absolute ceiling", "minimum sink", "sink rate", "best glide speed", "minimum drag speed", "fuel burn"],
+    check: {
+      type: "choice",
+      prompt: "A piston-engined aircraft wants to stay airborne as long as possible. It should fly at:",
+      options: [
+        { text: "The minimum-power speed, below the best-L/D speed", correct: true },
+        { text: "The best-L/D (minimum-drag) speed", errorType: "conceptual" },
+        { text: "Its top speed", errorType: "conceptual" },
+        { text: "The stall speed", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "dynamic-stability",
+    title: "Dynamic Stability: Phugoid & Short Period",
+    course: "flight-mechanics",
+    level: 4,
+    summary: "The longitudinal modes of free flight: Lanchester's phugoid, the short-period pitching mode, their frequency and damping from eigenvalues, and flying-qualities requirements.",
+    prereqs: ["aircraft-stability", "eigenvalues", "second-order-odes"],
+    minutes: 50,
+    keywords: ["phugoid", "short period", "short period mode", "dynamic stability", "lanchester", "longitudinal modes", "flight dynamics", "dutch roll", "spiral mode", "flying qualities", "handling qualities", "stability derivatives", "stability augmentation", "pitch damper"],
+    check: {
+      type: "choice",
+      prompt: "An aircraft trimmed at 100 m/s is disturbed. Its phugoid period is roughly:",
+      options: [
+        { text: "45 s (π√2·V₀/g)", correct: true },
+        { text: "3 s", errorType: "conceptual" },
+        { text: "64 s (2πV₀/g)", errorType: "algebraic" },
+        { text: "10 s", errorType: "conceptual" },
+      ],
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -75,4 +75,10 @@ export const SIM_LIST: SimMeta[] = [
   { id: "shock", title: "Normal and oblique shocks", subject: "Aerospace", conceptId: "shock-waves", model: "exact", description: "Shock jump conditions, the θ–β–M diagram, and the detached bow shock on a wedge that turns the flow too far." },
   { id: "pitch-stability", title: "Pitch stability", subject: "Aerospace", conceptId: "aircraft-stability", model: "illustrative", description: "Move the centre of gravity past the neutral point and watch the aircraft's response to a gust change from damped oscillation to divergence." },
   { id: "orbit", title: "Two-body orbit", subject: "Aerospace", conceptId: "orbital-mechanics", model: "numerical", description: "Change the periapsis speed: circle, ellipse, escape." },
+  // Batch P: aerospace
+  { id: "rocket-staging", title: "Staging and Δv", subject: "Aerospace", conceptId: "rocket-propulsion", model: "exact", description: "Choose specific impulse, structural fraction and the number of stages, and see what fraction of a launcher can reach orbit as payload." },
+  { id: "propulsive-efficiency", title: "Propulsive efficiency and bypass ratio", subject: "Aerospace", conceptId: "jet-propulsion", model: "exact", description: "Add a fan to the same core: slower, bigger jets raise propulsive efficiency and cut fuel burn per unit thrust." },
+  { id: "lifting-line", title: "Lifting-line wing", subject: "Aerospace", conceptId: "finite-wings", model: "numerical", description: "Solve Prandtl's lifting line for tapered, twisted or elliptical wings: spanwise loading, downwash, span efficiency and where stall begins." },
+  { id: "power-curves", title: "Power required and available", subject: "Aerospace", conceptId: "aircraft-performance", model: "exact", description: "Power curves for a light aircraft and a business jet, a sailplane's sink polar, and the speeds for endurance, range, climb and best glide." },
+  { id: "phugoid", title: "Phugoid", subject: "Aerospace", conceptId: "dynamic-stability", model: "numerical", description: "Disturb a trimmed aircraft and watch it trade height for speed; compare the simulation with Lanchester's period and damping." },
 ];

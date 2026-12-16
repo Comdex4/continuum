@@ -46,6 +46,9 @@ export const COURSE_TASKS: Record<string, string> = {
   "py-practice": "Turn your project's calculation into a small, tested module with functions and docstrings.",
   algorithms: "Find the slowest part of your project's code and improve its complexity, measuring the speed-up.",
   "sci-python": "Reproduce one calculation from your project in NumPy, plot it with labelled axes and units, and check it against a hand estimate or a known solution.",
+  // Batch P: aerospace
+  "aero-propulsion": "Size the propulsion for your project: estimate the thrust it needs, then the propellant or fuel flow from specific impulse or TSFC, and check the mass this implies.",
+  "flight-mechanics": "Draw the drag and power-required curves for your vehicle, mark the speeds for best range and endurance, and estimate how its phugoid and short-period modes would behave.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

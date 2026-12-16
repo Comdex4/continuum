@@ -95,13 +95,19 @@ import * as dimensional from "./dimensional-analysis";
 import * as potentialFlow from "./potential-flow";
 import * as laplaceT from "./laplace-transform";
 import * as feedback from "./feedback-control";
+// Batch P: aerospace
+import * as rocketPropulsion from "./rocket-propulsion";
+import * as jetPropulsion from "./jet-propulsion";
+import * as finiteWings from "./finite-wings";
+import * as aircraftPerformance from "./aircraft-performance";
+import * as dynamicStability from "./dynamic-stability";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
  * Every concept here has a 10-stage lesson, problem templates with
  * misconception models, and an interactive instrument.
  */
-const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, pyNumerics, finiteDiff, numOdes, stability, finiteVolume, pvCoupling, cfdWorkflow, lift, liftDrag, compressible, shocks, stabilityAero, probability, randomVars, normalDist, uncertainty, leastSquares, complexNums, complexExp, fourier, forced, waves, rotation, secondLaw, conduction, convection, radiation, eField, ePotential, dcCircuits, rcCircuits, magnetism, dimensional, potentialFlow, laplaceT, feedback];
+const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot, cross, limits, derivative, diffRules, linApprox, definite, ftc, techniques, multivariable, partialDerivative, gradient, multiple, matrices, linearSystems, eigen, ode1, ode2, pdeIntro, diffusion, advection, divergence, curl, laplacian, divTheorem, kinematics, newton, momentum, workEnergy, orbits, heat, idealGas, firstLaw, densityPressure, hydrostatic, buoyancy, velocityField, materialDerivative, continuity, continuityDiff, bernoulli, momentumCV, euler, energyEq, viscosity, navierStokes, poiseuille, reynolds, vorticity, boundaryLayer, separation, turbulence, rans, pyNumerics, finiteDiff, numOdes, stability, finiteVolume, pvCoupling, cfdWorkflow, lift, liftDrag, compressible, shocks, stabilityAero, probability, randomVars, normalDist, uncertainty, leastSquares, complexNums, complexExp, fourier, forced, waves, rotation, secondLaw, conduction, convection, radiation, eField, ePotential, dcCircuits, rcCircuits, magnetism, dimensional, potentialFlow, laplaceT, feedback, /* Batch P: aerospace */ rocketPropulsion, jetPropulsion, finiteWings, aircraftPerformance, dynamicStability];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
 
