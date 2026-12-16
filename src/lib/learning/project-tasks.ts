@@ -65,6 +65,9 @@ export const COURSE_TASKS: Record<string, string> = {
   "modern-physics": "Find the fastest, smallest or most energetic component of your project, compute its Lorentz factor, de Broglie wavelength or photon energies, and decide with numbers whether classical physics is good enough there.",
   // Batch S: numerical analysis
   "numerical-analysis": "Pick the key computed number in your project, compute it on three systematically refined grids or step sizes, and report its observed order, Richardson-extrapolated value and grid convergence index; then name the slowest numerical kernel underneath it (a root solve, a linear solve or an optimisation) and check that it has converged too.",
+  // Batch P: aerospace
+  "aero-propulsion": "Size the propulsion for your project: estimate the thrust it needs, then the propellant or fuel flow from specific impulse or TSFC, and check the mass this implies.",
+  "flight-mechanics": "Draw the drag and power-required curves for your vehicle, mark the speeds for best range and endurance, and estimate how its phugoid and short-period modes would behave.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

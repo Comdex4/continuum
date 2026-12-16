@@ -110,6 +110,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "gradient-descent-contour": dynamic(() => import("./GradientDescentSim"), { ssr: false, loading }),
   "grid-convergence-richardson": dynamic(() => import("./GridConvergenceSim"), { ssr: false, loading }),
   "linear-system-conditioning": dynamic(() => import("./LinearSystemSim"), { ssr: false, loading }),
+  // Batch P: aerospace
+  "rocket-staging": dynamic(() => import("./RocketStagingSim"), { ssr: false, loading }),
+  "propulsive-efficiency": dynamic(() => import("./PropulsiveEfficiencySim"), { ssr: false, loading }),
+  "lifting-line": dynamic(() => import("./LiftingLineSim"), { ssr: false, loading }),
+  "power-curves": dynamic(() => import("./PowerCurvesSim"), { ssr: false, loading }),
+  phugoid: dynamic(() => import("./PhugoidSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

@@ -133,6 +133,12 @@ import * as interpolation from "./interpolation";
 import * as numericalLinearAlgebra from "./numerical-linear-algebra";
 import * as numericalOptimization from "./numerical-optimization";
 import * as verificationGridConvergence from "./verification-grid-convergence";
+// Batch P: aerospace
+import * as rocketPropulsion from "./rocket-propulsion";
+import * as jetPropulsion from "./jet-propulsion";
+import * as finiteWings from "./finite-wings";
+import * as aircraftPerformance from "./aircraft-performance";
+import * as dynamicStability from "./dynamic-stability";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -152,6 +158,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   geometricOptics, waveOptics, specialRelativity, quantumFoundations, quantumBoundStates,
   // Batch S: numerical analysis
   rootFinding, interpolation, numericalLinearAlgebra, numericalOptimization, verificationGridConvergence,
+  // Batch P: aerospace
+  rocketPropulsion, jetPropulsion, finiteWings, aircraftPerformance, dynamicStability,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
