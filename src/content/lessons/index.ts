@@ -114,6 +114,12 @@ import * as hotWireAnemometry from "./hot-wire-anemometry";
 import * as pivLesson from "./piv";
 import * as wakesVortexShedding from "./wakes-vortex-shedding";
 import * as windTunnelTesting from "./wind-tunnel-testing";
+// Batch S: numerical analysis
+import * as rootFinding from "./root-finding";
+import * as interpolation from "./interpolation";
+import * as numericalLinearAlgebra from "./numerical-linear-algebra";
+import * as numericalOptimization from "./numerical-optimization";
+import * as verificationGridConvergence from "./verification-grid-convergence";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -127,6 +133,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   odeSystems, complexAnalysis, conformalMapping, indexNotation, tensors,
   // Batch R: experimental fluid mechanics
   flowMeasurement, hotWireAnemometry, pivLesson, wakesVortexShedding, windTunnelTesting,
+  // Batch S: numerical analysis
+  rootFinding, interpolation, numericalLinearAlgebra, numericalOptimization, verificationGridConvergence,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
