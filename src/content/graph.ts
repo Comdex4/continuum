@@ -81,6 +81,8 @@ export const COURSES: Course[] = [
   ...PROGRAMMING_COURSES,
   // Batch O: signals and spectral analysis
   { id: "signals", subject: "mathematics", order: 7.9, name: "Signals & Spectral Analysis", description: "Sampling, transforms, spectra, filters and correlation: turning measured signals into frequencies, time scales and delays." },
+  // Batch R: experimental fluid mechanics
+  { id: "experimental-fluids", subject: "fluids", order: 24.5, name: "Experimental Fluid Mechanics", description: "Measuring real flows: pressure probes and flow meters, hot wires, PIV, wakes and wind tunnels." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1450,6 +1452,107 @@ export const CONCEPTS: Concept[] = [
         { text: "0.125 m/s", errorType: "algebraic" },
         { text: "0.005 m/s", errorType: "algebraic" },
         { text: "16 m/s", errorType: "arithmetic" },
+      ],
+    },
+  },
+  // Batch R: experimental fluid mechanics
+  {
+    id: "flow-measurement",
+    title: "Flow Measurement",
+    course: "experimental-fluids",
+    level: 3,
+    summary: "Measuring pressure, speed and flow rate: manometers, pitot-static probes and their errors, the compressibility correction, and Venturi and orifice meters with their discharge coefficients.",
+    prereqs: ["bernoulli", "hydrostatic-pressure", "measurement-uncertainty"],
+    minutes: 45,
+    keywords: ["flow measurement", "flow meter", "flowmeter", "orifice plate", "orifice meter", "discharge coefficient", "inclined manometer", "micromanometer", "pitot-static", "prandtl tube", "pressure transducer", "flow nozzle"],
+    check: {
+      type: "choice",
+      prompt: "A pitot-static probe reads $p_0 - p = 240$ Pa in air of density $1.2$ kg/m³. The speed is:",
+      options: [
+        { text: "20 m/s", correct: true },
+        { text: "200 m/s", errorType: "algebraic" },
+        { text: "14 m/s", errorType: "algebraic" },
+        { text: "400 m/s", errorType: "algebraic" },
+      ],
+    },
+  },
+  {
+    id: "hot-wire-anemometry",
+    title: "Hot-Wire Anemometry",
+    course: "experimental-fluids",
+    level: 4,
+    summary: "A heated wire's cooling measures velocity: the constant-temperature anemometer, King's-law calibration, frequency response, and the mean, RMS and turbulence intensity of the signal.",
+    prereqs: ["flow-measurement", "turbulence-intro", "convective-heat-transfer", "least-squares", "power-spectra"],
+    minutes: 50,
+    keywords: ["hot wire", "hot-wire", "hot film", "anemometer", "anemometry", "constant temperature anemometer", "king's law", "overheat ratio", "x-wire"],
+    check: {
+      type: "choice",
+      prompt: "King's law for a hot wire is $E^2 = A + BU^n$. Doubling the flow speed:",
+      options: [
+        { text: "Raises the voltage by much less than a factor of two", correct: true },
+        { text: "Doubles the voltage", errorType: "conceptual" },
+        { text: "Doubles the square of the voltage", errorType: "conceptual" },
+        { text: "Lowers the voltage, because the wire cools", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "piv",
+    title: "Particle Image Velocimetry (PIV)",
+    course: "experimental-fluids",
+    level: 4,
+    summary: "Velocity fields from images of tracer particles: seeding and the Stokes number, laser sheet and pulse timing, interrogation windows, and the cross-correlation peak that gives each displacement.",
+    prereqs: ["velocity-field", "viscosity", "measurement-uncertainty", "correlation"],
+    minutes: 50,
+    keywords: ["piv", "particle image velocimetry", "particle tracking velocimetry", "ptv", "interrogation window", "laser sheet", "seeding particles", "tracer particles", "stokes number", "peak locking"],
+    check: {
+      type: "choice",
+      prompt: "In PIV, the correlation peak of one window lies 4 px from the origin. Each pixel sees 50 μm of the flow and the pulses are 100 μs apart. The speed is:",
+      options: [
+        { text: "2 m/s", correct: true },
+        { text: "0.5 m/s", errorType: "algebraic" },
+        { text: "0.002 m/s", errorType: "unit" },
+        { text: "200 m/s", errorType: "unit" },
+      ],
+    },
+  },
+  {
+    id: "wakes-vortex-shedding",
+    title: "Wakes & Vortex Shedding",
+    course: "experimental-fluids",
+    level: 4,
+    summary: "The Kármán vortex street behind bluff bodies: the Strouhal number, the wake regimes of a circular cylinder, lock-in and vortex-induced vibration.",
+    prereqs: ["flow-separation", "dimensional-analysis", "forced-oscillations", "power-spectra"],
+    minutes: 45,
+    keywords: ["karman vortex street", "kármán vortex street", "vortex street", "vortex-induced vibration", "vortex induced vibration", "viv", "aeolian tone", "reduced velocity", "scruton number", "helical strakes", "vortex flowmeter"],
+    check: {
+      type: "choice",
+      prompt: "A 20 mm cylinder sits in a 5 m/s air stream (Re ≈ 7000). Taking St = 0.2, it sheds vortices at about:",
+      options: [
+        { text: "50 Hz", correct: true },
+        { text: "250 Hz", errorType: "conceptual" },
+        { text: "0.05 Hz", errorType: "unit" },
+        { text: "0.0008 Hz", errorType: "algebraic" },
+      ],
+    },
+  },
+  {
+    id: "wind-tunnel-testing",
+    title: "Wind-Tunnel Testing",
+    course: "experimental-fluids",
+    level: 4,
+    summary: "Testing models in wind tunnels: test-section design, blockage and wall corrections, Reynolds-number mismatch, force balances, and the uncertainty budget of a measured coefficient.",
+    prereqs: ["flow-measurement", "dimensional-analysis", "lift-drag-coefficients"],
+    minutes: 50,
+    keywords: ["wind tunnel", "test section", "blockage correction", "wall correction", "wall interference", "force balance", "strain gauge balance", "contraction ratio", "settling chamber", "trip strip", "maskell"],
+    check: {
+      type: "choice",
+      prompt: "A bluff model fills 5% of a closed test section. Compared with free air at the same upstream speed, its measured drag is:",
+      options: [
+        { text: "Too high, because the walls speed up the flow around it", correct: true },
+        { text: "Too low, because the walls shelter it", errorType: "conceptual" },
+        { text: "Exact, if the speed is measured upstream", errorType: "conceptual" },
+        { text: "Too high by exactly 5%", errorType: "conceptual" },
       ],
     },
   },

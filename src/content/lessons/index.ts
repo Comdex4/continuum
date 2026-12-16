@@ -108,6 +108,12 @@ import * as complexAnalysis from "./complex-analysis";
 import * as conformalMapping from "./conformal-mapping";
 import * as indexNotation from "./index-notation";
 import * as tensors from "./tensors";
+// Batch R: experimental fluid mechanics
+import * as flowMeasurement from "./flow-measurement";
+import * as hotWireAnemometry from "./hot-wire-anemometry";
+import * as pivLesson from "./piv";
+import * as wakesVortexShedding from "./wakes-vortex-shedding";
+import * as windTunnelTesting from "./wind-tunnel-testing";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -119,6 +125,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   samplingAliasing, fourierTransform, dftFft, powerSpectra, digitalFilters, correlation,
   // Batch T: ODE systems, complex analysis, conformal mapping, index notation, tensors
   odeSystems, complexAnalysis, conformalMapping, indexNotation, tensors,
+  // Batch R: experimental fluid mechanics
+  flowMeasurement, hotWireAnemometry, pivLesson, wakesVortexShedding, windTunnelTesting,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

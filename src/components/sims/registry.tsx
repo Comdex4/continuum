@@ -85,6 +85,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "conformal-map": dynamic(() => import("./ConformalMapSim"), { ssr: false, loading }),
   "einstein-summation": dynamic(() => import("./EinsteinSummationSim"), { ssr: false, loading }),
   "tensor-mohr": dynamic(() => import("./TensorMohrSim"), { ssr: false, loading }),
+  // Batch R: experimental fluid mechanics
+  "pitot-manometer": dynamic(() => import("./PitotManometerSim"), { ssr: false, loading }),
+  "hot-wire-calibration": dynamic(() => import("./HotWireCalibrationSim"), { ssr: false, loading }),
+  "piv-correlation": dynamic(() => import("./PivCorrelationSim"), { ssr: false, loading }),
+  "vortex-shedding": dynamic(() => import("./VortexSheddingSim"), { ssr: false, loading }),
+  "tunnel-corrections": dynamic(() => import("./TunnelCorrectionsSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

@@ -39,7 +39,9 @@ describe("project tasks", () => {
 describe("topics beyond the catalogue", () => {
   it("detects acronyms the catalogue doesn't teach", () => {
     const u = uncoveredTerms("For my research project I will measure vortex shedding behind a cylinder with PIV and compare LES and DNS results");
-    expect(u).toEqual(expect.arrayContaining(["PIV", "LES", "DNS"]));
+    expect(u).toEqual(expect.arrayContaining(["LES", "DNS"]));
+    // PIV has its own concept (Batch R), so it is no longer outside the catalogue.
+    expect(u).not.toContain("PIV");
   });
   it("keeps plurals whole and skips acronyms it teaches or that are common", () => {
     const u = uncoveredTerms("Compare RANS and LES models for a UAV wing using CFD, as a PhD project in the USA");

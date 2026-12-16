@@ -51,6 +51,8 @@ export const COURSE_TASKS: Record<string, string> = {
   // Batch T: complex analysis, index notation and tensors
   "complex-variables": "Find a two-dimensional region of your project where the flow or field is close to ideal, write a complex potential for it, and check its stagnation points or field lines against a sketch or a measurement.",
   "tensor-calculus": "Write the governing equation or constitutive law your project relies on in index notation, then evaluate its stress or strain-rate tensor at one point and find the principal values and directions.",
+  // Batch R: experimental fluid mechanics
+  "experimental-fluids": "Plan one measurement for your project: choose the instrument (a pressure probe, hot wire, PIV or a force balance), estimate the signal you expect, list the corrections it needs, and write its uncertainty budget before taking any data.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";
