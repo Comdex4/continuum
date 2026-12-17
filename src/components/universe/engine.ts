@@ -34,6 +34,8 @@ export interface EngineCallbacks {
 
 export interface EngineOptions {
   reducedMotion: boolean;
+  /** Let the mouse wheel zoom the view (default true). Off where the page itself must scroll. */
+  wheelZoom?: boolean;
 }
 
 interface LabelNode {
@@ -112,6 +114,7 @@ export class UniverseEngine {
     this.controls.rotateSpeed = 0.55;
     this.controls.zoomSpeed = 0.9;
     this.controls.autoRotate = !opts.reducedMotion;
+    this.controls.enableZoom = opts.wheelZoom ?? true;
     this.controls.autoRotateSpeed = 0.12;
     this.controls.addEventListener("start", () => {
       this.controls.autoRotate = false;
@@ -740,11 +743,23 @@ export class UniverseEngine {
   // -------------------------------------------------------------------------
 
   private inset = 0;
+  private insetSide: "left" | "right" = "right";
 
   /** Keep the view centred in the area not covered by a side panel. */
-  setInset(px: number) {
+  setInset(px: number, side: "left" | "right" = "right") {
     this.inset = px;
+    this.insetSide = side;
     this.resize();
+  }
+
+  private paused = false;
+
+  /** Stop drawing while the canvas is out of sight, and pick up where it left off. */
+  setPaused(paused: boolean) {
+    if (paused === this.paused || this.disposed) return;
+    this.paused = paused;
+    if (paused) cancelAnimationFrame(this.raf);
+    else this.loop();
   }
 
   private resize() {
@@ -756,13 +771,13 @@ export class UniverseEngine {
     this.renderer.domElement.style.height = `${h}px`;
     const inset = this.inset < w * 0.6 ? this.inset : 0;
     this.camera.aspect = (w + inset) / h;
-    if (inset > 0) this.camera.setViewOffset(w + inset, h, inset, 0, w, h);
+    if (inset > 0) this.camera.setViewOffset(w + inset, h, this.insetSide === "right" ? inset : 0, 0, w, h);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
   }
 
   private loop = () => {
-    if (this.disposed) return;
+    if (this.disposed || this.paused) return;
     this.raf = requestAnimationFrame(this.loop);
     this.clock.update();
     const dt = Math.min(0.05, this.clock.getDelta());

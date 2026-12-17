@@ -29,7 +29,7 @@ The persistent progress record for Continuum: what exists, what is demonstration
 | Dashboard | Done | Today's plan, forgetting, struggles, learned, goal progress, forecasts |
 | Settings and data | Done | Keys, routing, costs, budget, learning preferences, export, reset |
 | Tests | Unit: engines and content. E2E: main flows | See `tests/` |
-| Showcase site | Done | Static page in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml` |
+| Showcase site | Done | Static page in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml`. The hero is the app's universe engine bundled with the real concept graph and a labelled sample learner; `npm run site:build` (scripts/build-site.ts) regenerates it along with every count and the course map |
 | Coding workspace | Done | Python track, Scientific Python, CFD in Python, pandas, SymPy and scikit-learn courses (69 lessons, 439 exercises, 74-problem set), VS Code-style editor, sandboxed Web Worker runners for Python, JavaScript and TypeScript; NumPy, Matplotlib, SciPy, pandas, SymPy and scikit-learn load on first import and figures render under the output |
 | Accounts | Not started | Data model is multi-user ready |
 
@@ -45,7 +45,7 @@ Concepts without an authored lesson show their summary, prerequisites and positi
 
 1. **No authentication.** Single local user. Do not expose a deployment publicly without an authenticating proxy (see [DEPLOYMENT.md](DEPLOYMENT.md)).
 2. **AI-generated items are not machine-verified.** Authored lessons and templates are; lessons or questions an AI provider generates (for uploaded documents or new goals) are labelled as such.
-3. **Code runs and is graded in the browser.** Python (Pyodide), JavaScript and TypeScript run in a Web Worker per language with the network blocked and a time limit that terminates the worker; nothing runs on the server. Because grading is client-side, a determined learner can fake a pass on their own machine. Memory is not hard-capped beyond the browser's own limits. The scientific packages are limited to NumPy, Matplotlib and SciPy (with their dependencies); nothing else can be installed, and long simulations must fit the 8-second run limit.
+3. **Code runs and is graded in the browser.** Python (Pyodide), JavaScript and TypeScript run in a Web Worker per language with the network blocked and a time limit that terminates the worker; nothing runs on the server. Because grading is client-side, a determined learner can fake a pass on their own machine. Memory is not hard-capped beyond the browser's own limits. The scientific packages are limited to NumPy, Matplotlib, SciPy, pandas, SymPy and scikit-learn (with their dependencies); nothing else can be installed, and long simulations must fit the 8-second run limit.
 4. **Expression checking is numerical**, by random evaluation. It is robust for algebraic equivalence but does not check form (for example "simplified") and can be fooled by expressions that agree only on the sampled domain.
 5. **PDF extraction is text-only.** Equations in PDFs often extract poorly; scanned PDFs without a text layer are not OCR'd.
 6. **Document search is lexical (BM25)**, not semantic. Synonyms and paraphrases can be missed.

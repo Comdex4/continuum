@@ -144,7 +144,7 @@ Everything except the AI features works with no key and no account. To turn AI o
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running in production, Postgres, secrets, backups |
 | [docs/PROJECT.md](docs/PROJECT.md) | Progress, roadmap and known limitations |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development workflow and conventions |
-| [site/](site/) | The showcase site, published to GitHub Pages |
+| [site/](site/) | The showcase site, published to GitHub Pages. Its hero runs the app's own universe engine on the real concept graph; `npm run site:build` regenerates the bundle, the counts and the course map from the content |
 
 ## Stack
 

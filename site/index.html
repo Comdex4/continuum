@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Continuum · Endless, interconnected learning</title>
 <meta name="description" content="An open-source learning environment for difficult technical subjects: a live map of what you know, verified practice, spaced review, simulations and an AI tutor that works with your own key.">
 <meta name="theme-color" content="#000000">
@@ -16,6 +16,9 @@
 <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script type="module" src="universe.js"></script>
+<script src="main.js" defer></script>
 </head>
 <body>
 
@@ -27,40 +30,90 @@
     </a>
     <nav aria-label="Sections">
       <a href="#universe">Universe</a>
+      <a href="#curriculum">Curriculum</a>
       <a href="#learn">Learn</a>
       <a href="#retain">Retain</a>
       <a href="#instruments">Instruments</a>
       <a href="#code">Code</a>
-      <a href="#science">Science</a>
       <a href="#ai">AI</a>
       <a href="#start">Start</a>
     </nav>
-    <a class="btn btn-sm" href="https://github.com/Comdex4/continuum">GitHub ↗</a>
+    <a class="btn btn-sm gh" href="https://github.com/Comdex4/continuum">GitHub ↗</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span></summary>
+      <div class="menu-panel">
+        <a href="#universe">Universe</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#learn">Learn</a>
+        <a href="#retain">Retain</a>
+        <a href="#instruments">Instruments</a>
+        <a href="#code">Code</a>
+        <a href="#science">Science</a>
+        <a href="#ai">AI</a>
+        <a href="#start">Start</a>
+        <a href="https://github.com/Comdex4/continuum">GitHub ↗</a>
+      </div>
+    </details>
   </div>
 </header>
 
 <main>
-<div class="hero">
-  <canvas id="galaxy" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="label kicker">Open source · Runs on your machine</p>
-    <h1 class="display">Endless, <em>interconnected</em> learning.</h1>
-    <p class="lede">Continuum is a learning environment for difficult technical subjects. It takes you from secondary-school mathematics, one verified step at a time, toward graduate-level understanding, and keeps a live map of what you know, how it connects, and what you are starting to forget.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#start">Run it locally</a>
-      <a class="btn" href="https://github.com/Comdex4/continuum">View the source ↗</a>
+<section id="hero" class="hero" aria-label="Introduction">
+  <div class="u-stage">
+    <div id="u-host" class="u-host" role="img" aria-label="The knowledge universe from the app, running live: a black hole at the core of a galaxy of concepts. Bright stars are mastered, faint ones unseen, amber ones due for review, and a sample learning path is drawn as a curve. Drag to orbit, click a star."></div>
+    <div id="u-labels" class="u-labels" aria-hidden="true"></div>
+    <img class="u-fallback" src="screenshots/universe.webp" width="2880" height="1800" alt="" aria-hidden="true">
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <div id="hero-copy" class="hero-copy">
+      <p class="label kicker">Open source · Runs on your machine</p>
+      <h1 class="display">Endless, <em>interconnected</em> learning.</h1>
+      <p class="lede">Continuum is a learning environment for difficult technical subjects. It takes you from secondary-school mathematics, one verified step at a time, toward graduate-level understanding, and keeps a live map of what you know, how it connects, and what you are starting to forget.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#start">Run it locally</a>
+        <a class="btn" href="https://github.com/Comdex4/continuum">View the source ↗</a>
+      </div>
     </div>
-    <div class="stats">
-      <div><b>133</b><span class="label">Concepts in the graph</span></div>
-      <div><b>133</b><span class="label">Authored lessons</span></div>
-      <div><b>762</b><span class="label">Problem templates</span></div>
-      <div><b>101</b><span class="label">Instruments</span></div>
-      <div><b>0</b><span class="label">Keys needed to start</span></div>
+  </div>
+
+  <div class="u-hud">
+    <p class="label">Knowledge universe · live</p>
+    <p class="u-count"><span data-count="concepts">202</span> concepts, <em><span data-count="lit">17</span> lit</em></p>
+    <div class="chips" role="group" aria-label="Light up one galaxy">
+      <button type="button" data-galaxy="mathematics" aria-pressed="false">Mathematics</button>
+      <button type="button" data-galaxy="physics" aria-pressed="false">Physics</button>
+      <button type="button" data-galaxy="fluids" aria-pressed="false">Fluids</button>
+      <button type="button" data-galaxy="computation" aria-pressed="false">Computation</button>
+      <button type="button" data-galaxy="aerospace" aria-pressed="false">Aerospace</button>
+      <button type="button" data-galaxy="programming" aria-pressed="false">Programming</button>
     </div>
-    <figure class="shot hero-shot reveal">
-      <img src="screenshots/universe.webp" width="2880" height="1800" alt="The knowledge universe: a dark galaxy of concepts in which bright stars are mastered, faint stars are unseen, amber stars are due for review, and the active learning path is drawn as a curve.">
-      <figcaption><span class="label">Knowledge universe</span><span class="label">Brightness is mastery · amber is due</span></figcaption>
-    </figure>
+  </div>
+
+  <aside id="u-card" class="u-card" hidden aria-live="polite">
+    <button type="button" id="u-close" class="u-close" aria-label="Close">×</button>
+    <p class="label" data-f="where"></p>
+    <h3 data-f="title"></h3>
+    <p class="u-summary" data-f="summary"></p>
+    <p class="label u-state" data-f="state"></p>
+    <p class="label" data-f="links"></p>
+  </aside>
+
+  <div class="u-foot">
+    <p class="label">Sample learner, <span data-count="path-steps">18</span> steps toward “how wings generate lift”</p>
+    <p class="label u-hint">Drag to orbit · click a star · <button type="button" id="u-reset">Reset view</button></p>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="wrap stats">
+    <div><b data-count="concepts">202</b><span class="label">Concepts in one graph</span></div>
+    <div><b data-count="courses">53</b><span class="label">Courses</span></div>
+    <div><b data-count="templates">762</b><span class="label">Verified problem templates</span></div>
+    <div><b data-count="instruments">101</b><span class="label">Instruments</span></div>
+    <div><b data-count="exercises">439</b><span class="label">Coding exercises</span></div>
+    <div><b>0</b><span class="label">Keys needed to start</span></div>
   </div>
 </div>
 
@@ -101,9 +154,27 @@
   </div>
 </section>
 
+<section id="curriculum">
+  <div class="wrap">
+    <p class="label kicker">02 · The curriculum</p>
+    <h2><span data-count="subjects">6</span> galaxies.<br><span data-count="courses">53</span> courses, one graph.</h2>
+    <p class="intro">Every course is a ring of stars in one of six galaxies, and every star is tied to the ideas it needs. Ask for the Navier–Stokes equations, a phugoid, a lid-driven cavity or a Fourier transform and the route back to algebra is already drawn. This map is generated from the app's own content, so it is always the current catalogue.</p>
+    <div class="galaxies reveal">
+      <!-- curriculum -->
+      <div class="galaxy" data-subject="mathematics"><p class="label">16 courses · 53 concepts</p><h3>Mathematics</h3><ul><li><span>Algebra &amp; Trigonometry</span><span class="n">4</span></li><li><span>Functions &amp; Graphing</span><span class="n">2</span></li><li><span>Vectors</span><span class="n">3</span></li><li><span>Differential Calculus</span><span class="n">4</span></li><li><span>Integral Calculus</span><span class="n">3</span></li><li><span>Multivariable Calculus</span><span class="n">4</span></li><li><span>Linear Algebra</span><span class="n">3</span></li><li><span>Probability &amp; Statistics</span><span class="n">5</span></li><li><span>Complex Numbers &amp; Fourier Analysis</span><span class="n">3</span></li><li><span>Signals &amp; Spectral Analysis</span><span class="n">6</span></li><li><span>Ordinary Differential Equations</span><span class="n">3</span></li><li><span>Laplace Transforms &amp; Control</span><span class="n">2</span></li><li><span>Partial Differential Equations</span><span class="n">3</span></li><li><span>Vector Calculus</span><span class="n">4</span></li><li><span>Complex Analysis</span><span class="n">2</span></li><li><span>Index Notation &amp; Tensors</span><span class="n">2</span></li></ul></div>
+      <div class="galaxy" data-subject="physics"><p class="label">9 courses · 31 concepts</p><h3>Physics</h3><ul><li><span>Classical Mechanics</span><span class="n">6</span></li><li><span>Oscillations &amp; Waves</span><span class="n">2</span></li><li><span>Statics</span><span class="n">2</span></li><li><span>Mechanics of Materials</span><span class="n">4</span></li><li><span>Thermodynamics</span><span class="n">4</span></li><li><span>Heat Transfer</span><span class="n">3</span></li><li><span>Electricity &amp; Magnetism</span><span class="n">5</span></li><li><span>Optics</span><span class="n">2</span></li><li><span>Modern Physics</span><span class="n">3</span></li></ul></div>
+      <div class="galaxy" data-subject="fluids"><p class="label">13 courses · 27 concepts</p><h3>Fluid Dynamics</h3><ul><li><span>Fluid Properties</span><span class="n">1</span></li><li><span>Fluid Statics</span><span class="n">2</span></li><li><span>Fluid Kinematics</span><span class="n">2</span></li><li><span>Conservation of Mass</span><span class="n">2</span></li><li><span>Conservation of Momentum</span><span class="n">2</span></li><li><span>Conservation of Energy</span><span class="n">1</span></li><li><span>Bernoulli &amp; Potential Flow</span><span class="n">2</span></li><li><span>Viscosity</span><span class="n">1</span></li><li><span>Reynolds Number &amp; Similarity</span><span class="n">2</span></li><li><span>Navier–Stokes Equations</span><span class="n">3</span></li><li><span>Boundary Layer Theory</span><span class="n">2</span></li><li><span>Turbulence</span><span class="n">2</span></li><li><span>Experimental Fluid Mechanics</span><span class="n">5</span></li></ul></div>
+      <div class="galaxy" data-subject="computation"><p class="label">3 courses · 12 concepts</p><h3>Computation</h3><ul><li><span>Numerical Methods</span><span class="n">4</span></li><li><span>Numerical Analysis</span><span class="n">5</span></li><li><span>Computational Fluid Dynamics</span><span class="n">3</span></li></ul></div>
+      <div class="galaxy" data-subject="aerospace"><p class="label">3 courses · 10 concepts</p><h3>Aerospace</h3><ul><li><span>Applied Aerospace</span><span class="n">5</span></li><li><span>Propulsion</span><span class="n">2</span></li><li><span>Flight Mechanics</span><span class="n">3</span></li></ul></div>
+      <div class="galaxy" data-subject="programming"><p class="label">9 courses · 69 concepts</p><h3>Programming</h3><ul><li><span>Python Foundations</span><span class="n">7</span></li><li><span>Python Data Structures</span><span class="n">6</span></li><li><span>Writing Real Python</span><span class="n">8</span></li><li><span>Algorithms &amp; Data Structures</span><span class="n">16</span></li><li><span>Scientific Python</span><span class="n">8</span></li><li><span>CFD in Python</span><span class="n">6</span></li><li><span>Data Analysis with pandas</span><span class="n">7</span></li><li><span>Symbolic Maths with SymPy</span><span class="n">6</span></li><li><span>Machine Learning with scikit-learn</span><span class="n">5</span></li></ul></div>
+      <!-- /curriculum -->
+    </div>
+  </div>
+</section>
+
 <section id="learn">
   <div class="wrap">
-    <p class="label kicker">02 · Learn</p>
+    <p class="label kicker">03 · Learn</p>
     <h2>Ten stages. Prediction first.<br>Checked by code.</h2>
     <p class="intro">Lessons move from a hook and an intuition, through a simulation you must predict before you touch, to worked examples, guided and independent problems, an explanation in your own words, an application and a mastery check. Finishing a lesson does not mark a concept mastered.</p>
 
@@ -162,7 +233,7 @@
 
 <section id="retain">
   <div class="wrap">
-    <p class="label kicker">03 · Retain</p>
+    <p class="label kicker">04 · Retain</p>
     <h2>Remember it next year,<br>not just next week.</h2>
     <p class="intro">FSRS schedules every concept and every flashcard against a target retention you choose. A review shows a new problem, not the one you saw before, so you recall the idea rather than the answer. Mastered means correct recall at least three days later; a failed review drops the state back.</p>
 
@@ -198,8 +269,8 @@
 
 <section id="instruments">
   <div class="wrap">
-    <p class="label kicker">04 · Instruments</p>
-    <h2>Sixty-four instruments.<br>Each states its assumptions.</h2>
+    <p class="label kicker">05 · Instruments</p>
+    <h2><span data-count="instruments">101</span> instruments.<br>Each states its assumptions.</h2>
     <p class="intro">From a secant line turning into a tangent, Taylor polynomials and Fourier series, through resonance, a Carnot cycle and PID control, to Reynolds' pipe experiment, an airfoil in potential flow, a Joukowski map, a truss solver, a PIV correlation peak, a lifting-line wing, a double slit and a converging–diverging nozzle. Inside a lesson each one waits for your prediction; on its own page it is free to explore. Every instrument says which model it uses and where that model breaks.</p>
 
     <div class="feature wide reveal">
@@ -223,9 +294,9 @@
 
 <section id="code">
   <div class="wrap">
-    <p class="label kicker">05 · Code</p>
+    <p class="label kicker">06 · Code</p>
     <h2>Learn to program by running programs.<br>Python to NumPy.</h2>
-    <p class="intro">A Python track from a first program to interview problems, a Scientific Python course that runs NumPy, Matplotlib and SciPy in your browser, CFD in Python up to pressure projection and a lid-driven cavity, and courses on pandas, SymPy and scikit-learn, with a phrasebook for MATLAB users. 69 lessons and 439 exercises where you predict the output, fix the bug, put the lines in order and write the function. Every exercise and reference solution runs in the project's tests.</p>
+    <p class="intro">A Python track from a first program to interview problems, a Scientific Python course that runs NumPy, Matplotlib and SciPy in your browser, CFD in Python up to pressure projection and a lid-driven cavity, and courses on pandas, SymPy and scikit-learn, with a phrasebook for MATLAB users. <span data-count="code-lessons">69</span> lessons and <span data-count="exercises">439</span> exercises where you predict the output, fix the bug, put the lines in order and write the function. Every exercise and reference solution runs in the project's tests.</p>
 
     <div class="feature reveal">
       <div class="copy">
@@ -263,7 +334,7 @@
 
 <section id="science">
   <div class="wrap">
-    <p class="label kicker">06 · Learning science</p>
+    <p class="label kicker">07 · Learning science</p>
     <h2>Built from the evidence,<br>one mechanic per finding.</h2>
     <p class="intro">Each feature exists because a body of research says it helps people learn hard material. The full reasoning, the references and what we deliberately avoid are in <a href="https://github.com/Comdex4/continuum/blob/HEAD/docs/RESEARCH.md">RESEARCH.md</a>.</p>
     <div class="panel reveal" style="margin-top:48px">
@@ -293,12 +364,12 @@
 
 <section id="honest">
   <div class="wrap">
-    <p class="label kicker">07 · Honest by design</p>
+    <p class="label kicker">08 · Honest by design</p>
     <h2>It says what it is.</h2>
     <div class="split reveal">
       <div>
         <p class="label">Demonstration content vs. capability</p>
-        <p>The demonstration curriculum, from algebra, calculus, statistics, signals and control through statics, mechanics of materials, waves, optics, modern physics, heat transfer and electromagnetism to experimental fluid mechanics, potential flow, propulsion, flight mechanics, numerical analysis and CFD, is hand-written demonstration content: 133 concepts, 133 lessons, 762 templates, 101 instruments, plus 69 coding lessons with 439 exercises. Scheduling, mastery, verification, paths, notes, documents, exams, the universe and the AI layer are general machinery that works for any subject.</p>
+        <p>The demonstration curriculum, from algebra, calculus, statistics, signals and control through statics, mechanics of materials, waves, optics, modern physics, heat transfer and electromagnetism to experimental fluid mechanics, potential flow, propulsion, flight mechanics, numerical analysis and CFD, is hand-written demonstration content: <span data-count="stem-concepts">133</span> concepts, <span data-count="stem-lessons">133</span> lessons, <span data-count="templates">762</span> templates, <span data-count="instruments">101</span> instruments, plus <span data-count="code-lessons">69</span> coding lessons with <span data-count="exercises">439</span> exercises. Scheduling, mastery, verification, paths, notes, documents, exams, the universe and the AI layer are general machinery that works for any subject.</p>
       </div>
       <div>
         <p class="label">AI output is labelled</p>
@@ -310,7 +381,7 @@
 
 <section id="ai">
   <div class="wrap">
-    <p class="label kicker">08 · AI, on your terms</p>
+    <p class="label kicker">09 · AI, on your terms</p>
     <h2>Bring your own key.<br>See what it costs.</h2>
     <p class="intro">The core works with no AI at all. Connect a provider and you get a tutor with nine modes, explanations of any selected text, generated lessons for unauthored concepts, graded explanations and questions about your documents with page citations. Claude (<span class="mono">claude-opus-5-5</span>) is the default; OpenAI, Gemini, OpenRouter and local Ollama also work, routed per task.</p>
 
@@ -344,7 +415,7 @@
 
 <section id="start">
   <div class="wrap">
-    <p class="label kicker">09 · Start</p>
+    <p class="label kicker">10 · Start</p>
     <h2>Three commands.<br>No account, no key.</h2>
     <p class="intro">Node.js 20.9 or newer is all you need. The database is embedded Postgres stored in a local folder; set <span class="mono">DATABASE_URL</span> to use a server instead.</p>
     <div class="grid2" style="align-items:start">
@@ -376,7 +447,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.7" transform="rotate(-24 12 12)"/><circle cx="21.2" cy="8.1" r="0.9" fill="currentColor"/></svg>
         <span>CONTINUUM</span>
       </a>
-      <p>Screenshots show a demonstration learner profile, created by scripting the app's own API: a path, some practice, a few notes, an uploaded primer and one exam. Nothing in them is mocked up.</p>
+      <p>The universe at the top of this page is the app's own engine running on the real concept graph; the progress in it belongs to a sample learner. Screenshots show a demonstration profile created by scripting the app's own API: a path, some practice, a few notes, an uploaded primer and one exam. Nothing in them is mocked up.</p>
     </div>
     <div>
       <p class="label">Project</p>
@@ -398,6 +469,5 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""></div>
-<script src="main.js" defer></script>
 </body>
 </html>

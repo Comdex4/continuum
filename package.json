@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "db:generate": "drizzle-kit generate",
-    "postinstall": "node scripts/copy-runtimes.mjs"
+    "postinstall": "node scripts/copy-runtimes.mjs",
+    "site:build": "tsx scripts/build-site.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -61,6 +62,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
