@@ -121,6 +121,11 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "magnetostatics-field-explorer": dynamic(() => import("./MagnetostaticsFieldSim"), { ssr: false, loading }),
   "rlc-phasor-resonance": dynamic(() => import("./RlcPhasorSim"), { ssr: false, loading }),
   "em-plane-wave": dynamic(() => import("./EmPlaneWaveSim"), { ssr: false, loading }),
+  // Batch X: gas dynamics and combustion
+  "shock-expansion-airfoil": dynamic(() => import("./ShockExpansionAirfoilSim"), { ssr: false, loading }),
+  "fanno-rayleigh-duct": dynamic(() => import("./FannoRayleighSim"), { ssr: false, loading }),
+  "adiabatic-flame-calculator": dynamic(() => import("./AdiabaticFlameSim"), { ssr: false, loading }),
+  "rocket-nozzle-performance-calc": dynamic(() => import("./RocketNozzleSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

@@ -145,6 +145,12 @@ import * as magnetostatics from "./magnetostatics";
 import * as acCircuits from "./ac-circuits";
 import * as maxwellEquations from "./maxwell-equations";
 import * as electromagneticWaves from "./electromagnetic-waves";
+// Batch X: gas dynamics and combustion
+import * as isentropicNozzleFlow from "./isentropic-nozzle-flow";
+import * as obliqueShocksExpansion from "./oblique-shocks-expansion";
+import * as fannoRayleighFlow from "./fanno-rayleigh-flow";
+import * as combustionThermochemistry from "./combustion-thermochemistry";
+import * as rocketNozzlePerformance from "./rocket-nozzle-performance";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -168,6 +174,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   rocketPropulsion, jetPropulsion, finiteWings, aircraftPerformance, dynamicStability,
   // Batch AC: electrodynamics
   gaussLaw, magnetostatics, acCircuits, maxwellEquations, electromagneticWaves,
+  // Batch X: gas dynamics and combustion
+  isentropicNozzleFlow, obliqueShocksExpansion, fannoRayleighFlow, combustionThermochemistry, rocketNozzlePerformance,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

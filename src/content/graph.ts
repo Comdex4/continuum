@@ -96,6 +96,9 @@ export const COURSES: Course[] = [
   { id: "flight-mechanics", subject: "aerospace", order: 27.6, name: "Flight Mechanics", description: "Finite wings and induced drag, range, endurance and gliding, and the natural oscillations of an aircraft in flight." },
   // Batch AC: electrodynamics
   { id: "electrodynamics", subject: "physics", order: 12.82, name: "Electrodynamics", description: "Gauss's and Ampère's laws, AC circuits and resonance, Maxwell's equations, and the electromagnetic waves they predict." },
+  // Batch X: gas dynamics and combustion
+  { id: "gas-dynamics", subject: "aerospace", order: 27.1, name: "Gas Dynamics", description: "Compressible flow in depth: converging–diverging nozzles on and off design, oblique shocks and expansion fans, and duct flow choked by friction or heat." },
+  { id: "combustion", subject: "aerospace", order: 27.45, name: "Combustion", description: "Stoichiometry, heating values and flame temperature, and how chamber chemistry and the nozzle together set a rocket's performance." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -2091,6 +2094,107 @@ export const CONCEPTS: Concept[] = [
         { text: "26.5 W/m²", errorType: "conceptual" },
         { text: "4.4 × 10⁻⁸ W/m²", errorType: "conceptual" },
         { text: "3.8 × 10⁴ W/m²", errorType: "algebraic" },
+      ],
+    },
+  },
+  // Batch X: gas dynamics and combustion
+  {
+    id: "isentropic-nozzle-flow",
+    title: "Converging–Diverging Nozzles",
+    course: "gas-dynamics",
+    level: 4,
+    summary: "The area–Mach relation and its two roots, choking and the maximum mass flow, a converging–diverging nozzle on and off design, over- and under-expansion, and a normal shock standing in the diverging section.",
+    prereqs: ["compressible-flow", "shock-waves", "ideal-gas"],
+    minutes: 55,
+    keywords: ["converging diverging nozzle", "convergent divergent nozzle", "de laval nozzle", "laval nozzle", "area mach relation", "choked flow", "choked nozzle", "critical pressure ratio", "back pressure", "overexpanded", "over expanded", "underexpanded", "under expanded", "nozzle design condition", "supersonic wind tunnel", "blowdown tunnel", "sonic throat", "critical flow venturi"],
+    check: {
+      type: "choice",
+      prompt: "A converging–diverging nozzle is choked. Lowering the back pressure further makes the mass flow:",
+      options: [
+        { text: "Stay the same", correct: true },
+        { text: "Increase in proportion to the pressure drop", errorType: "conceptual" },
+        { text: "Increase until the design back pressure", errorType: "conceptual" },
+        { text: "Fall, because a shock forms", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "oblique-shocks-expansion",
+    title: "Shock–Expansion Theory",
+    course: "gas-dynamics",
+    level: 4,
+    summary: "The θ–β–M relation with its weak and strong branches and detachment, Prandtl–Meyer expansion fans, and shock–expansion theory for the lift and wave drag of a supersonic flat plate or diamond aerofoil.",
+    prereqs: ["shock-waves", "root-finding", "lift-drag-coefficients"],
+    minutes: 55,
+    keywords: ["theta beta mach", "shock angle", "weak shock", "strong shock", "detached shock", "shock detachment", "bow shock", "prandtl meyer", "prandtl meyer function", "expansion fan", "expansion fans", "expansion wave", "mach wave", "mach angle", "shock expansion", "shock expansion theory", "diamond airfoil", "diamond aerofoil", "double wedge", "supersonic airfoil", "supersonic aerofoil", "supersonic wave drag", "ackeret"],
+    check: {
+      type: "choice",
+      prompt: "A Mach 2 stream is turned 10° away from itself around a convex corner. Behind the corner its Mach number is:",
+      options: [
+        { text: "About 2.38: an expansion fan raises the Mach number", correct: true },
+        { text: "About 1.64: the turn compresses the flow", errorType: "sign" },
+        { text: "Still 2: turning alone changes nothing", errorType: "conceptual" },
+        { text: "Subsonic", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "fanno-rayleigh-flow",
+    title: "Duct Flow with Friction or Heating (Fanno and Rayleigh)",
+    course: "gas-dynamics",
+    level: 4,
+    summary: "Adiabatic constant-area flow with friction (Fanno) and frictionless flow with heat addition (Rayleigh): both drive the Mach number toward 1, choke when the duct is too long or too much heat is added, and raise entropy along their lines.",
+    prereqs: ["isentropic-nozzle-flow", "momentum-control-volume", "first-law-thermo", "second-law-entropy"],
+    minutes: 55,
+    keywords: ["fanno", "fanno flow", "fanno line", "rayleigh flow", "rayleigh line", "thermal choking", "frictional choking", "choking by friction", "heat addition", "duct friction", "compressible pipe flow", "gas pipeline", "constant area duct", "heated duct"],
+    check: {
+      type: "choice",
+      prompt: "Air enters a long insulated pipe at Mach 0.3. Friction makes its Mach number:",
+      options: [
+        { text: "Rise toward 1", correct: true },
+        { text: "Fall toward 0, as friction slows the flow", errorType: "conceptual" },
+        { text: "Stay at 0.3, since the area is constant", errorType: "conceptual" },
+        { text: "Rise past 1 if the pipe is long enough", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "combustion-thermochemistry",
+    title: "Combustion Thermochemistry & Flame Temperature",
+    course: "combustion",
+    level: 3,
+    summary: "Balancing combustion reactions, the stoichiometric air–fuel ratio and the equivalence ratio, heats of formation and the lower and higher heating values, and the adiabatic flame temperature with its simplifications and why real flames run cooler.",
+    prereqs: ["first-law-thermo", "ideal-gas"],
+    minutes: 50,
+    keywords: ["stoichiometry", "stoichiometric", "air fuel ratio", "equivalence ratio", "lean mixture", "rich mixture", "heat of formation", "enthalpy of formation", "heating value", "lower heating value", "higher heating value", "calorific value", "adiabatic flame temperature", "flame temperature", "dissociation", "combustion chemistry", "thermochemistry", "methane", "propane", "kerosene", "octane"],
+    check: {
+      type: "choice",
+      prompt: "Methane burns in air with an equivalence ratio of 0.8. The mixture contains:",
+      options: [
+        { text: "25% more air than stoichiometric", correct: true },
+        { text: "20% more fuel than stoichiometric", errorType: "conceptual" },
+        { text: "20% less air than stoichiometric", errorType: "conceptual" },
+        { text: "80% of the fuel burns and the rest is left over", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "rocket-nozzle-performance",
+    title: "Rocket Nozzle Performance",
+    course: "combustion",
+    level: 4,
+    summary: "Characteristic velocity c* from chamber temperature and molar mass, the thrust coefficient and its pressure term, specific impulse as c*·C_F/g₀, the optimum expansion ratio at matched pressure, and how altitude changes thrust.",
+    prereqs: ["isentropic-nozzle-flow", "rocket-propulsion", "combustion-thermochemistry"],
+    minutes: 55,
+    keywords: ["characteristic velocity", "c star", "thrust coefficient", "expansion ratio", "optimum expansion", "nozzle expansion ratio", "altitude compensation", "vacuum specific impulse", "sea level specific impulse", "chamber pressure", "combustion chamber", "bell nozzle", "aerospike", "nozzle extension"],
+    check: {
+      type: "choice",
+      prompt: "A rocket nozzle gives the most thrust at a given altitude when its exit pressure:",
+      options: [
+        { text: "Equals the ambient pressure there", correct: true },
+        { text: "Is as low as possible (the largest nozzle)", errorType: "conceptual" },
+        { text: "Equals the chamber pressure", errorType: "conceptual" },
+        { text: "Is twice the ambient pressure", errorType: "conceptual" },
       ],
     },
   },
