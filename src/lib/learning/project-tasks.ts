@@ -70,6 +70,8 @@ export const COURSE_TASKS: Record<string, string> = {
   "flight-mechanics": "Draw the drag and power-required curves for your vehicle, mark the speeds for best range and endurance, and estimate how its phugoid and short-period modes would behave.",
   // Batch W: CFD in Python
   "cfd-python": "Write a small NumPy solver for a simplified version of your project's flow (1-D or 2-D), run it on three grids refined by 2, and report the observed order of accuracy and a Richardson-extrapolated value of the quantity you care most about.",
+  // Batch AC: electrodynamics
+  electrodynamics: "Pick the strongest electric or magnetic field, or the highest frequency, in your project: estimate it with Gauss's or Ampère's law (or the RLC resonance, or the radiated intensity), then decide with numbers whether the static, lumped-circuit picture is enough or whether displacement currents and wave effects matter at that size and frequency.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

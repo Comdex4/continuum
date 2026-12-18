@@ -139,6 +139,12 @@ import * as jetPropulsion from "./jet-propulsion";
 import * as finiteWings from "./finite-wings";
 import * as aircraftPerformance from "./aircraft-performance";
 import * as dynamicStability from "./dynamic-stability";
+// Batch AC: electrodynamics
+import * as gaussLaw from "./gauss-law";
+import * as magnetostatics from "./magnetostatics";
+import * as acCircuits from "./ac-circuits";
+import * as maxwellEquations from "./maxwell-equations";
+import * as electromagneticWaves from "./electromagnetic-waves";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -160,6 +166,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   rootFinding, interpolation, numericalLinearAlgebra, numericalOptimization, verificationGridConvergence,
   // Batch P: aerospace
   rocketPropulsion, jetPropulsion, finiteWings, aircraftPerformance, dynamicStability,
+  // Batch AC: electrodynamics
+  gaussLaw, magnetostatics, acCircuits, maxwellEquations, electromagneticWaves,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

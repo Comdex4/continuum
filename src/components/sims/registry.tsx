@@ -116,6 +116,11 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "lifting-line": dynamic(() => import("./LiftingLineSim"), { ssr: false, loading }),
   "power-curves": dynamic(() => import("./PowerCurvesSim"), { ssr: false, loading }),
   phugoid: dynamic(() => import("./PhugoidSim"), { ssr: false, loading }),
+  // Batch AC: electrodynamics
+  "gauss-surface-explorer": dynamic(() => import("./GaussSurfaceSim"), { ssr: false, loading }),
+  "magnetostatics-field-explorer": dynamic(() => import("./MagnetostaticsFieldSim"), { ssr: false, loading }),
+  "rlc-phasor-resonance": dynamic(() => import("./RlcPhasorSim"), { ssr: false, loading }),
+  "em-plane-wave": dynamic(() => import("./EmPlaneWaveSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

@@ -94,6 +94,8 @@ export const COURSES: Course[] = [
   // Batch P: aerospace
   { id: "aero-propulsion", subject: "aerospace", order: 27.3, name: "Propulsion", description: "Rockets and jet engines: thrust from momentum, specific impulse and staging, propulsive efficiency and fuel consumption." },
   { id: "flight-mechanics", subject: "aerospace", order: 27.6, name: "Flight Mechanics", description: "Finite wings and induced drag, range, endurance and gliding, and the natural oscillations of an aircraft in flight." },
+  // Batch AC: electrodynamics
+  { id: "electrodynamics", subject: "physics", order: 12.82, name: "Electrodynamics", description: "Gauss's and Ampère's laws, AC circuits and resonance, Maxwell's equations, and the electromagnetic waves they predict." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1988,6 +1990,107 @@ export const CONCEPTS: Concept[] = [
         { text: "3 s", errorType: "conceptual" },
         { text: "64 s (2πV₀/g)", errorType: "algebraic" },
         { text: "10 s", errorType: "conceptual" },
+      ],
+    },
+  },
+  // Batch AC: electrodynamics
+  {
+    id: "gauss-law",
+    title: "Gauss's Law",
+    course: "electrodynamics",
+    level: 3,
+    summary: "Electric flux, Gauss's law in integral and differential form, fields of spheres, lines and planes from symmetry, and conductors in electrostatic equilibrium.",
+    prereqs: ["electric-field", "divergence-theorem"],
+    minutes: 50,
+    keywords: ["gauss's law", "gauss law", "electric flux", "gaussian surface", "enclosed charge", "charge density", "surface charge density", "line charge", "charged sphere", "charged plate", "faraday cage", "electrostatic shielding", "conductors in equilibrium"],
+    check: {
+      type: "choice",
+      prompt: "A charge of 8.854 nC sits somewhere inside a closed, irregularly shaped surface. The net electric flux out through the surface is:",
+      options: [
+        { text: "1000 N m²/C", correct: true },
+        { text: "79.6 N m²/C", errorType: "algebraic" },
+        { text: "It depends on where the charge sits", errorType: "conceptual" },
+        { text: "It can't be found without symmetry", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "magnetostatics",
+    title: "Magnetostatics: Biot–Savart & Ampère's Law",
+    course: "electrodynamics",
+    level: 3,
+    summary: "Magnetic fields of steady currents from the Biot–Savart law; Ampère's law and when symmetry makes it usable; wires, loops, solenoids and the force between parallel currents.",
+    prereqs: ["magnetism-induction", "curl"],
+    minutes: 50,
+    keywords: ["magnetostatics", "biot-savart", "biot-savart law", "biot savart", "ampère's law", "ampere's law", "ampere law", "solenoid", "toroid", "current loop", "parallel currents", "field of a wire", "helmholtz coil", "permeability of free space"],
+    check: {
+      type: "choice",
+      prompt: "What is the magnetic field 1.0 cm from a long straight wire carrying 10 A?",
+      options: [
+        { text: "200 μT", correct: true },
+        { text: "628 μT", errorType: "conceptual" },
+        { text: "100 μT", errorType: "algebraic" },
+        { text: "2 μT", errorType: "unit" },
+      ],
+    },
+  },
+  {
+    id: "ac-circuits",
+    title: "AC Circuits: Phasors & Impedance",
+    course: "electrodynamics",
+    level: 3,
+    summary: "Phasors and complex impedance of R, L and C; series RLC resonance, quality factor and bandwidth; average power and power factor.",
+    prereqs: ["rc-circuits", "magnetism-induction", "complex-exponential", "forced-oscillations"],
+    minutes: 55,
+    keywords: ["alternating current", "phasor diagram", "reactance", "inductive reactance", "capacitive reactance", "rlc circuit", "series rlc", "lc circuit", "tuned circuit", "q factor", "resonance bandwidth", "half-power bandwidth", "power factor", "rms voltage", "rms current", "mains electricity", "inductor"],
+    check: {
+      type: "choice",
+      prompt: "A series circuit has L = 10 mH and C = 1.0 μF. At what frequency does it resonate?",
+      options: [
+        { text: "1.59 kHz", correct: true },
+        { text: "10.0 kHz", errorType: "unit" },
+        { text: "15.9 MHz", errorType: "algebraic" },
+        { text: "It depends on the resistance", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "maxwell-equations",
+    title: "Maxwell's Equations",
+    course: "electrodynamics",
+    level: 4,
+    summary: "The displacement current and why Ampère's law needs it; the four equations in integral and differential form, what each says, and the charge conservation they imply.",
+    prereqs: ["gauss-law", "magnetostatics", "magnetism-induction"],
+    minutes: 55,
+    keywords: ["maxwell's equations", "maxwell equations", "displacement current", "ampère-maxwell law", "ampere-maxwell law", "maxwell-ampere law", "charge conservation", "conservation of charge", "magnetic monopole", "gauss's law for magnetism", "electrodynamics", "classical electrodynamics"],
+    check: {
+      type: "choice",
+      prompt: "Which term did Maxwell add to Ampère's law?",
+      options: [
+        { text: "μ0ε0 ∂E/∂t, the displacement current", correct: true },
+        { text: "−∂B/∂t", errorType: "conceptual" },
+        { text: "μ0J", errorType: "conceptual" },
+        { text: "ρ/ε0", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "electromagnetic-waves",
+    title: "Electromagnetic Waves",
+    course: "electrodynamics",
+    level: 4,
+    summary: "The wave equation from Maxwell's equations, c = 1/√(μ0ε0) and E = cB, the Poynting vector, intensity and radiation pressure, and polarisation.",
+    prereqs: ["maxwell-equations", "wave-equation", "laplacian"],
+    minutes: 55,
+    keywords: ["electromagnetic wave", "electromagnetic waves", "electromagnetic radiation", "poynting vector", "radiation pressure", "polarization", "polarisation", "polarizer", "polariser", "polarizing filter", "malus's law", "circular polarization", "plane wave", "solar sail", "radio waves", "microwaves", "electromagnetic spectrum", "antenna"],
+    check: {
+      type: "choice",
+      prompt: "A plane wave in vacuum has an electric-field amplitude of 100 V/m. Its intensity is about:",
+      options: [
+        { text: "13.3 W/m²", correct: true },
+        { text: "26.5 W/m²", errorType: "conceptual" },
+        { text: "4.4 × 10⁻⁸ W/m²", errorType: "conceptual" },
+        { text: "3.8 × 10⁴ W/m²", errorType: "algebraic" },
       ],
     },
   },
