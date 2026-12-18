@@ -75,6 +75,8 @@ export const COURSE_TASKS: Record<string, string> = {
   // Batch X: gas dynamics and combustion
   "gas-dynamics": "Find the compressible parts of your project: estimate the highest Mach number in it, check whether any throat, duct or passage could choke (by area, friction or heating), and if any flow turns supersonically, sketch where its shocks and expansion fans sit and estimate their pressure ratios.",
   "combustion": "Write the balanced reaction and equivalence ratio for whatever burns in your project, estimate its adiabatic flame temperature while stating each simplification, and, if it drives a nozzle, work out c*, the thrust coefficient at your operating pressure and the specific impulse that follow.",
+  // Batch Y: aerospace structures
+  "aero-structures": "Idealise the main load-carrying structure in your project as a thin-walled section, find its shear centre and its bending and torsional stiffness, then check its skin panels for buckling and estimate the fatigue life or critical crack length at its worst stress concentration.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

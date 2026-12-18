@@ -126,6 +126,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "fanno-rayleigh-duct": dynamic(() => import("./FannoRayleighSim"), { ssr: false, loading }),
   "adiabatic-flame-calculator": dynamic(() => import("./AdiabaticFlameSim"), { ssr: false, loading }),
   "rocket-nozzle-performance-calc": dynamic(() => import("./RocketNozzleSim"), { ssr: false, loading }),
+  // Batch Y: aerospace structures
+  "thin-walled-section": dynamic(() => import("./ThinWalledSectionSim"), { ssr: false, loading }),
+  "open-closed-torsion": dynamic(() => import("./OpenClosedTorsionSim"), { ssr: false, loading }),
+  "plate-buckling-panel": dynamic(() => import("./PlateBucklingSim"), { ssr: false, loading }),
+  "laminate-stiffness": dynamic(() => import("./LaminateStiffnessSim"), { ssr: false, loading }),
+  "crack-growth-life": dynamic(() => import("./CrackGrowthSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

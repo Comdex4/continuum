@@ -151,6 +151,13 @@ import * as obliqueShocksExpansion from "./oblique-shocks-expansion";
 import * as fannoRayleighFlow from "./fanno-rayleigh-flow";
 import * as combustionThermochemistry from "./combustion-thermochemistry";
 import * as rocketNozzlePerformance from "./rocket-nozzle-performance";
+// Batch Y: aerospace structures
+import * as unsymmetricBending from "./unsymmetric-bending";
+import * as thinWalledShearFlow from "./thin-walled-shear-flow";
+import * as closedSectionTorsion from "./closed-section-torsion";
+import * as plateBuckling from "./plate-buckling";
+import * as compositeLaminates from "./composite-laminates";
+import * as fatigueFracture from "./fatigue-fracture";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -176,6 +183,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   gaussLaw, magnetostatics, acCircuits, maxwellEquations, electromagneticWaves,
   // Batch X: gas dynamics and combustion
   isentropicNozzleFlow, obliqueShocksExpansion, fannoRayleighFlow, combustionThermochemistry, rocketNozzlePerformance,
+  // Batch Y: aerospace structures
+  unsymmetricBending, thinWalledShearFlow, closedSectionTorsion, plateBuckling, compositeLaminates, fatigueFracture,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
