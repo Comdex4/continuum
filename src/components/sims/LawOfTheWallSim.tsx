@@ -129,7 +129,7 @@ export default function LawOfTheWallSim({ params, locked, compact }: SimProps) {
         label(ctx, "— Colebrook (smooth)", b.left + b.width - 6, b.top + 12, INK.good, "right");
         label(ctx, "- - Haaland", b.left + b.width - 6, b.top + 24, INK.cool, "right");
         label(ctx, "— log law integrated", b.left + b.width - 6, b.top + 36, INK.accent, "right");
-        label(ctx, "64/Re (laminar)", b.left + 6, b.top + 12, INK.fg3);
+        label(ctx, "— 64/Re (laminar)", b.left + 6, b.top + 26, INK.fg3);
       }}
     />
   );
