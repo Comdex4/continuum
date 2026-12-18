@@ -116,6 +116,12 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "lifting-line": dynamic(() => import("./LiftingLineSim"), { ssr: false, loading }),
   "power-curves": dynamic(() => import("./PowerCurvesSim"), { ssr: false, loading }),
   phugoid: dynamic(() => import("./PhugoidSim"), { ssr: false, loading }),
+  // Batch Y: aerospace structures
+  "thin-walled-section": dynamic(() => import("./ThinWalledSectionSim"), { ssr: false, loading }),
+  "open-closed-torsion": dynamic(() => import("./OpenClosedTorsionSim"), { ssr: false, loading }),
+  "plate-buckling-panel": dynamic(() => import("./PlateBucklingSim"), { ssr: false, loading }),
+  "laminate-stiffness": dynamic(() => import("./LaminateStiffnessSim"), { ssr: false, loading }),
+  "crack-growth-life": dynamic(() => import("./CrackGrowthSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

@@ -139,6 +139,13 @@ import * as jetPropulsion from "./jet-propulsion";
 import * as finiteWings from "./finite-wings";
 import * as aircraftPerformance from "./aircraft-performance";
 import * as dynamicStability from "./dynamic-stability";
+// Batch Y: aerospace structures
+import * as unsymmetricBending from "./unsymmetric-bending";
+import * as thinWalledShearFlow from "./thin-walled-shear-flow";
+import * as closedSectionTorsion from "./closed-section-torsion";
+import * as plateBuckling from "./plate-buckling";
+import * as compositeLaminates from "./composite-laminates";
+import * as fatigueFracture from "./fatigue-fracture";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -160,6 +167,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   rootFinding, interpolation, numericalLinearAlgebra, numericalOptimization, verificationGridConvergence,
   // Batch P: aerospace
   rocketPropulsion, jetPropulsion, finiteWings, aircraftPerformance, dynamicStability,
+  // Batch Y: aerospace structures
+  unsymmetricBending, thinWalledShearFlow, closedSectionTorsion, plateBuckling, compositeLaminates, fatigueFracture,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));
