@@ -15,7 +15,7 @@ import { DEG, diamondAerofoil, ackeret, type FaceState } from "./gasdyn";
 const SPECS: ParamSpec[] = [
   { key: "M", label: "Free-stream Mach number M∞", min: 1.3, max: 5, step: 0.05, format: (v) => v.toFixed(2) },
   { key: "alpha", label: "Angle of attack α", min: -10, max: 15, step: 0.5, format: (v) => `${v.toFixed(1)}°` },
-  { key: "tc", label: "Thickness ratio t/c (0 = flat plate)", min: 0, max: 0.15, step: 0.005, format: (v) => v.toFixed(3) },
+  { key: "tc", label: "Thickness t/c (0 = plate)", min: 0, max: 0.15, step: 0.005, format: (v) => v.toFixed(3) },
 ];
 
 const ALPHAS = Array.from({ length: 51 }, (_, i) => -10 + i * 0.5);
@@ -83,6 +83,11 @@ export default function ShockExpansionAirfoilSim({ params, locked, compact }: Si
         const TE = P(1, 0);
         const US = P(0.5, half);
         const LS = P(0.5, -half);
+        // Keep the waves inside the flow field, clear of the charts and caption below.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, w, topH - 18);
+        ctx.clip();
         // free-stream arrows
         for (let k = 0; k < 4; k++) {
           const yy = 22 + k * ((topH - 44) / 3);
@@ -115,6 +120,7 @@ export default function ShockExpansionAirfoilSim({ params, locked, compact }: Si
           ctx.arc(LE[0] - 4, LE[1], 34, Math.PI / 2, (3 * Math.PI) / 2);
           ctx.stroke();
           ctx.lineWidth = 1;
+          ctx.restore();
           label(ctx, "detached bow shock: shock–expansion theory does not apply", x0 - 60, topH - 10, INK.bad);
         } else {
           const len = Math.min(w, topH) * 0.9;
@@ -178,6 +184,7 @@ export default function ShockExpansionAirfoilSim({ params, locked, compact }: Si
           if (p.tc > 0) label(ctx, sig(res.ur.p, 3), m2[0], m2[1] - 10, INK.fg2, "center");
           label(ctx, sig(res.lf.p, 3), m3[0], m3[1] + 18, INK.fg2, "center");
           if (p.tc > 0) label(ctx, sig(res.lr.p, 3), m4[0], m4[1] + 18, INK.fg2, "center");
+          ctx.restore();
           label(ctx, "face colour and labels: p/p∞ (amber above, blue below free stream)   red: shock   blue rays: expansion fan", 10, topH - 6, INK.fg3);
         }
 
@@ -188,11 +195,11 @@ export default function ShockExpansionAirfoilSim({ params, locked, compact }: Si
         const halfW = w / 2;
         const clVals = sweep.flatMap((s) => [s.cl, s.clLin]).filter(Number.isFinite);
         const clMax = Math.max(0.05, ...clVals.map(Math.abs)) * 1.1;
-        const A1 = axes(halfW, ph, -10, 15, -clMax, clMax, { l: 46, r: 10, t: 10, b: 28 });
+        const A1 = axes(halfW, ph, -10, 15, -clMax, clMax, { l: 46, r: 10, t: 26, b: 28 });
         drawGrid(ctx, A1, { xLabel: "α (deg)", yLabel: "c_l" });
         const cdVals = sweep.flatMap((s) => [s.cd, s.cdLin]).filter(Number.isFinite);
         const cdMax = Math.max(0.01, ...cdVals) * 1.1;
-        const A2 = axes(halfW, ph, -10, 15, 0, cdMax, { l: 46, r: 10, t: 10, b: 28 });
+        const A2 = axes(halfW, ph, -10, 15, 0, cdMax, { l: 46, r: 10, t: 26, b: 28 });
         const curve = (Ax: typeof A1, key: "cl" | "clLin" | "cd" | "cdLin", color: string, dash: number[]) => {
           ctx.strokeStyle = color;
           ctx.setLineDash(dash);
@@ -223,7 +230,7 @@ export default function ShockExpansionAirfoilSim({ params, locked, compact }: Si
           ctx.arc(A1.X(p.alpha), A1.Y(res.cl), 4, 0, 2 * Math.PI);
           ctx.fill();
         }
-        label(ctx, "solid: shock–expansion   dashed: Ackeret", A1.left + 6, A1.top + 10, INK.fg3);
+        label(ctx, "solid: shock–expansion   dashed: Ackeret", A1.left + A1.width, A1.top - 10, INK.fg3, "right");
         ctx.translate(halfW, 0);
         drawGrid(ctx, A2, { xLabel: "α (deg)", yLabel: "c_d (wave)" });
         curve(A2, "cdLin", INK.fg3, [5, 4]);
@@ -234,7 +241,7 @@ export default function ShockExpansionAirfoilSim({ params, locked, compact }: Si
           ctx.arc(A2.X(p.alpha), A2.Y(res.cd), 4, 0, 2 * Math.PI);
           ctx.fill();
         }
-        label(ctx, "gaps: shock detached", A2.left + 6, A2.top + 10, INK.fg3);
+        label(ctx, "gaps: shock detached", A2.left + A2.width, A2.top - 10, INK.fg3, "right");
         ctx.restore();
       }}
     />
