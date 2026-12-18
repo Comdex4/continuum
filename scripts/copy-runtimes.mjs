@@ -14,12 +14,15 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 /** Keep in step with SCI_PACKAGES in src/lib/code/packages.ts. */
 const SCI_PACKAGES = ["numpy", "matplotlib", "scipy", "pandas", "sympy", "scikit-learn"];
 
 const require = createRequire(import.meta.url);
-const root = join(dirname(new URL(import.meta.url).pathname), "..");
+// fileURLToPath, not URL.pathname: on Windows the pathname is "/C:/…", which Node
+// turns into "C:\C:\…" on mkdir.
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const files = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 
 let src;
