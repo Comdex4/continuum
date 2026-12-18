@@ -38,17 +38,19 @@ describe("project tasks", () => {
 
 describe("topics beyond the catalogue", () => {
   it("detects acronyms the catalogue doesn't teach", () => {
-    const u = uncoveredTerms("For my research project I will measure vortex shedding behind a cylinder with PIV and compare LES and DNS results");
-    expect(u).toEqual(expect.arrayContaining(["LES", "DNS"]));
-    // PIV has its own concept (Batch R), so it is no longer outside the catalogue.
+    const u = uncoveredTerms("For my research project I will measure vortex shedding behind a cylinder with PIV and compare LES, DNS and LBM results");
+    expect(u).toContain("LBM");
+    // PIV (Batch R) and LES and DNS (Batch AB) have their own concepts, so they are no longer outside the catalogue.
     expect(u).not.toContain("PIV");
+    expect(u).not.toContain("LES");
+    expect(u).not.toContain("DNS");
   });
   it("keeps plurals whole and skips acronyms it teaches or that are common", () => {
-    const u = uncoveredTerms("Compare RANS and LES models for a UAV wing using CFD, as a PhD project in the USA");
+    const u = uncoveredTerms("Compare RANS and DES models for a UAV wing using CFD, as a PhD project in the USA");
     expect(u).not.toContain("RAN");
     expect(u).not.toContain("CFD");
     expect(u).not.toContain("PhD");
     expect(u).not.toContain("USA");
-    expect(u).toContain("LES");
+    expect(u).toContain("DES");
   });
 });

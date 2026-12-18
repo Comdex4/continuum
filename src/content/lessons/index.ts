@@ -139,6 +139,12 @@ import * as jetPropulsion from "./jet-propulsion";
 import * as finiteWings from "./finite-wings";
 import * as aircraftPerformance from "./aircraft-performance";
 import * as dynamicStability from "./dynamic-stability";
+// Batch AB: turbulent flows
+import * as turbulenceStatistics from "./turbulence-statistics";
+import * as turbulentEnergySpectrum from "./turbulent-energy-spectrum";
+import * as wallTurbulence from "./wall-turbulence";
+import * as lesAndDns from "./les-and-dns";
+import * as turbulenceMeasurement from "./turbulence-measurement";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -160,6 +166,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   rootFinding, interpolation, numericalLinearAlgebra, numericalOptimization, verificationGridConvergence,
   // Batch P: aerospace
   rocketPropulsion, jetPropulsion, finiteWings, aircraftPerformance, dynamicStability,
+  // Batch AB: turbulent flows
+  turbulenceStatistics, turbulentEnergySpectrum, wallTurbulence, lesAndDns, turbulenceMeasurement,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

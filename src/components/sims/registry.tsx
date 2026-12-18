@@ -116,6 +116,11 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "lifting-line": dynamic(() => import("./LiftingLineSim"), { ssr: false, loading }),
   "power-curves": dynamic(() => import("./PowerCurvesSim"), { ssr: false, loading }),
   phugoid: dynamic(() => import("./PhugoidSim"), { ssr: false, loading }),
+  // Batch AB: turbulent flows
+  "turbulence-model-spectrum": dynamic(() => import("./TurbulenceModelSpectrumSim"), { ssr: false, loading }),
+  "law-of-the-wall-profile": dynamic(() => import("./LawOfTheWallSim"), { ssr: false, loading }),
+  "synthetic-turbulent-signal": dynamic(() => import("./SyntheticTurbulenceSignalSim"), { ssr: false, loading }),
+  "turbulence-simulation-cost": dynamic(() => import("./TurbulenceCostSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */

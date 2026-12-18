@@ -94,6 +94,8 @@ export const COURSES: Course[] = [
   // Batch P: aerospace
   { id: "aero-propulsion", subject: "aerospace", order: 27.3, name: "Propulsion", description: "Rockets and jet engines: thrust from momentum, specific impulse and staging, propulsive efficiency and fuel consumption." },
   { id: "flight-mechanics", subject: "aerospace", order: 27.6, name: "Flight Mechanics", description: "Finite wings and induced drag, range, endurance and gliding, and the natural oscillations of an aircraft in flight." },
+  // Batch AB: turbulent flows
+  { id: "turbulent-flows", subject: "fluids", order: 24.7, name: "Turbulent Flows", description: "Turbulence in depth and how it is measured: statistics and convergence, the energy spectrum and Kolmogorov's scales, the law of the wall, LES and DNS, and turning hot-wire and PIV data into trustworthy statistics." },
 ];
 
 export const CONCEPTS: Concept[] = [
@@ -1988,6 +1990,107 @@ export const CONCEPTS: Concept[] = [
         { text: "3 s", errorType: "conceptual" },
         { text: "64 s (2πV₀/g)", errorType: "algebraic" },
         { text: "10 s", errorType: "conceptual" },
+      ],
+    },
+  },
+  // Batch AB: turbulent flows
+  {
+    id: "turbulence-statistics",
+    title: "Turbulence Statistics",
+    course: "turbulent-flows",
+    level: 4,
+    summary: "Describing a random velocity field: Reynolds decomposition, ensemble and time averages, RMS and turbulence intensity, skewness and flatness, autocorrelation and the integral time and length scales, Taylor's frozen-turbulence hypothesis, and how many independent samples a converged mean needs.",
+    prereqs: ["turbulence-intro", "correlation", "normal-distribution", "measurement-uncertainty"],
+    minutes: 50,
+    keywords: ["reynolds decomposition", "reynolds averaging", "ensemble average", "ensemble averaging", "ergodicity", "ergodic hypothesis", "turbulence intensity", "skewness", "flatness factor", "kurtosis", "two point correlation", "integral length scale", "taylor's hypothesis", "taylor's frozen turbulence", "frozen turbulence", "statistical convergence", "independent samples"],
+    check: {
+      type: "choice",
+      prompt: "A hot wire samples at 10 kHz for 2 s in a flow whose integral time scale is 5 ms. Roughly how many statistically independent samples does the record hold?",
+      options: [
+        { text: "About 200, T/(2T_I)", correct: true },
+        { text: "20 000, one per sample", errorType: "conceptual" },
+        { text: "About 400, T/T_I", errorType: "algebraic" },
+        { text: "About 14, the square root of 200", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "turbulent-energy-spectrum",
+    title: "Turbulent Energy Spectrum",
+    course: "turbulent-flows",
+    level: 5,
+    summary: "How turbulent kinetic energy is spread over eddy sizes: the energy-containing, inertial and dissipation ranges, Kolmogorov's scales η, τ and v from ε and ν, the −5/3 law, estimating ε from a measured spectrum or from u′³/L, and the scale separation L/η ~ Re^(3/4).",
+    prereqs: ["turbulence-statistics", "power-spectra"],
+    minutes: 55,
+    keywords: ["energy spectrum", "turbulent energy spectrum", "turbulence spectrum", "inertial range", "inertial subrange", "dissipation range", "energy containing range", "kolmogorov microscale", "kolmogorov constant", "five thirds law", "minus five thirds", "dissipation rate", "pope spectrum", "model spectrum", "compensated spectrum", "scale separation"],
+    check: {
+      type: "choice",
+      prompt: "At fixed viscosity, the dissipation rate ε of a flow rises 16-fold. Its Kolmogorov length η:",
+      options: [
+        { text: "Halves, since η = (ν³/ε)^(1/4)", correct: true },
+        { text: "Falls to a quarter", errorType: "algebraic" },
+        { text: "Falls 16-fold", errorType: "algebraic" },
+        { text: "Doubles", errorType: "sign" },
+      ],
+    },
+  },
+  {
+    id: "wall-turbulence",
+    title: "Wall-Bounded Turbulence",
+    course: "turbulent-flows",
+    level: 5,
+    summary: "The inner layer of turbulent wall flows in wall units: friction velocity, the viscous sublayer, buffer layer and log law with its empirical constants κ ≈ 0.41 and B ≈ 5.0, y⁺ for meshing, and turbulent pipe friction from the log law compared with the Colebrook and Haaland correlations.",
+    prereqs: ["boundary-layer", "turbulence-statistics"],
+    minutes: 55,
+    keywords: ["law of the wall", "log law", "logarithmic law", "log layer", "wall units", "friction velocity", "viscous sublayer", "buffer layer", "von karman constant", "von kármán constant", "y plus", "first cell height", "colebrook", "colebrook equation", "colebrook white", "haaland", "moody diagram", "darcy friction factor", "friction factor", "turbulent pipe friction", "spalding"],
+    check: {
+      type: "choice",
+      prompt: "Water (ν = 1.0 × 10⁻⁶ m²/s) flows through a pipe with friction velocity u_τ = 0.1 m/s. The viscous sublayer, y⁺ < 5, is about how thick?",
+      options: [
+        { text: "50 μm", correct: true },
+        { text: "10 μm", errorType: "conceptual" },
+        { text: "0.5 mm", errorType: "unit" },
+        { text: "5 mm", errorType: "unit" },
+      ],
+    },
+  },
+  {
+    id: "les-and-dns",
+    title: "Large-Eddy and Direct Numerical Simulation",
+    course: "turbulent-flows",
+    level: 5,
+    summary: "Resolving turbulence instead of modelling all of it: DNS resolves every eddy at a cost growing like Re³, LES filters the equations, resolves the large eddies and models the rest with a subgrid model such as Smagorinsky's, and each trades accuracy for cost differently from RANS.",
+    prereqs: ["rans-modeling", "turbulent-energy-spectrum", "navier-stokes"],
+    minutes: 55,
+    keywords: ["les", "dns", "large eddy simulation", "direct numerical simulation", "smagorinsky", "smagorinsky model", "subgrid scale", "subgrid model", "sgs model", "filtered navier stokes", "wall modelled les", "wall modeled les", "dynamic smagorinsky", "germano"],
+    check: {
+      type: "choice",
+      prompt: "Doubling the Reynolds number of a DNS of isotropic turbulence multiplies its computing cost by about:",
+      options: [
+        { text: "8, since cost grows like Re³", correct: true },
+        { text: "2", errorType: "conceptual" },
+        { text: "4.8, the growth of the grid alone (Re^(9/4))", errorType: "conceptual" },
+        { text: "1.7, the growth of L/η (Re^(3/4))", errorType: "conceptual" },
+      ],
+    },
+  },
+  {
+    id: "turbulence-measurement",
+    title: "Measuring Turbulence",
+    course: "turbulent-flows",
+    level: 5,
+    summary: "Getting turbulence statistics and spectra from hot-wire and PIV data: sampling rate and record length, spatial filtering by a finite wire or interrogation window, convergence of moments, Taylor's hypothesis applied to a measured spectrum, and the noise floor.",
+    prereqs: ["turbulence-statistics", "turbulent-energy-spectrum", "hot-wire-anemometry", "piv"],
+    minutes: 55,
+    keywords: ["turbulence measurement", "turbulence measurements", "measuring turbulence", "spatial filtering", "spatial resolution", "wire length", "spatial averaging", "record length", "convergence of moments", "kolmogorov frequency", "wyngaard correction", "dissipation estimate"],
+    check: {
+      type: "choice",
+      prompt: "A hot wire 1 mm long measures in a flow where η = 0.1 mm. Its spectrum will:",
+      options: [
+        { text: "Fall below the true spectrum at high wavenumbers, because the wire averages over about ten Kolmogorov lengths", correct: true },
+        { text: "Be unaffected, because a constant-temperature anemometer responds to tens of kilohertz", errorType: "conceptual" },
+        { text: "Rise above the true spectrum at high wavenumbers, through aliasing", errorType: "conceptual" },
+        { text: "Be unaffected, because the wire is thinner than η", errorType: "assumption" },
       ],
     },
   },
