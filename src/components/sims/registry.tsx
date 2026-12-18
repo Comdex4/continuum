@@ -116,6 +116,11 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "lifting-line": dynamic(() => import("./LiftingLineSim"), { ssr: false, loading }),
   "power-curves": dynamic(() => import("./PowerCurvesSim"), { ssr: false, loading }),
   phugoid: dynamic(() => import("./PhugoidSim"), { ssr: false, loading }),
+  // Batch X: gas dynamics and combustion
+  "shock-expansion-airfoil": dynamic(() => import("./ShockExpansionAirfoilSim"), { ssr: false, loading }),
+  "fanno-rayleigh-duct": dynamic(() => import("./FannoRayleighSim"), { ssr: false, loading }),
+  "adiabatic-flame-calculator": dynamic(() => import("./AdiabaticFlameSim"), { ssr: false, loading }),
+  "rocket-nozzle-performance-calc": dynamic(() => import("./RocketNozzleSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */
