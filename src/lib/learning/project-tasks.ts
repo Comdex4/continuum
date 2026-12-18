@@ -77,6 +77,8 @@ export const COURSE_TASKS: Record<string, string> = {
   "combustion": "Write the balanced reaction and equivalence ratio for whatever burns in your project, estimate its adiabatic flame temperature while stating each simplification, and, if it drives a nozzle, work out c*, the thrust coefficient at your operating pressure and the specific impulse that follow.",
   // Batch Y: aerospace structures
   "aero-structures": "Idealise the main load-carrying structure in your project as a thin-walled section, find its shear centre and its bending and torsional stiffness, then check its skin panels for buckling and estimate the fatigue life or critical crack length at its worst stress concentration.",
+  // Batch AB: turbulent flows
+  "turbulent-flows": "Estimate your flow's integral scale, Kolmogorov scale and (if there is a wall) viscous length from u′, L, ε and ν, then use them to choose either a measurement plan (sampling rate, record length for converged statistics, probe or window size) or a simulation approach (RANS, LES or DNS, with its grid spacing and first-cell y⁺), and state the uncertainty you expect in the result.",
 };
 
 const FALLBACK_TASK = "Write a paragraph explaining how this milestone's ideas apply to your project, and one question it leaves open.";

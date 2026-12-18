@@ -158,6 +158,12 @@ import * as closedSectionTorsion from "./closed-section-torsion";
 import * as plateBuckling from "./plate-buckling";
 import * as compositeLaminates from "./composite-laminates";
 import * as fatigueFracture from "./fatigue-fracture";
+// Batch AB: turbulent flows
+import * as turbulenceStatistics from "./turbulence-statistics";
+import * as turbulentEnergySpectrum from "./turbulent-energy-spectrum";
+import * as wallTurbulence from "./wall-turbulence";
+import * as lesAndDns from "./les-and-dns";
+import * as turbulenceMeasurement from "./turbulence-measurement";
 
 /**
  * Authored lessons: the fully developed section of the demonstration course.
@@ -185,6 +191,8 @@ const MODULES = [algebra, exponents, trig, units, functions, rate, vectors, dot,
   isentropicNozzleFlow, obliqueShocksExpansion, fannoRayleighFlow, combustionThermochemistry, rocketNozzlePerformance,
   // Batch Y: aerospace structures
   unsymmetricBending, thinWalledShearFlow, closedSectionTorsion, plateBuckling, compositeLaminates, fatigueFracture,
+  // Batch AB: turbulent flows
+  turbulenceStatistics, turbulentEnergySpectrum, wallTurbulence, lesAndDns, turbulenceMeasurement,
 ];
 
 export const LESSONS: Record<string, Lesson> = Object.fromEntries(MODULES.map((m) => [m.lesson.conceptId, m.lesson]));

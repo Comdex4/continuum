@@ -132,6 +132,11 @@ const COMPONENTS: Record<string, ComponentType<SimProps>> = {
   "plate-buckling-panel": dynamic(() => import("./PlateBucklingSim"), { ssr: false, loading }),
   "laminate-stiffness": dynamic(() => import("./LaminateStiffnessSim"), { ssr: false, loading }),
   "crack-growth-life": dynamic(() => import("./CrackGrowthSim"), { ssr: false, loading }),
+  // Batch AB: turbulent flows
+  "turbulence-model-spectrum": dynamic(() => import("./TurbulenceModelSpectrumSim"), { ssr: false, loading }),
+  "law-of-the-wall-profile": dynamic(() => import("./LawOfTheWallSim"), { ssr: false, loading }),
+  "synthetic-turbulent-signal": dynamic(() => import("./SyntheticTurbulenceSignalSim"), { ssr: false, loading }),
+  "turbulence-simulation-cost": dynamic(() => import("./TurbulenceCostSim"), { ssr: false, loading }),
 };
 
 /** Every instrument in the catalogue (meta.ts) with its component. */
